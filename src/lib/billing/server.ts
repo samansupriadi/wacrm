@@ -163,6 +163,24 @@ export async function aiAllowed(accountId: string): Promise<boolean> {
   }
 }
 
+/**
+ * Background paths (webhook bots, cron). Fails OPEN: a transient read
+ * error must not silence every tenant's bots — suspension is a manual,
+ * rare state, unlike the paid-feature checks above which fail closed.
+ */
+export async function isAccountSuspended(accountId: string): Promise<boolean> {
+  try {
+    const { data } = await supabaseAdmin()
+      .from('account_subscriptions')
+      .select('status')
+      .eq('account_id', accountId)
+      .maybeSingle();
+    return data?.status === 'suspended';
+  } catch {
+    return false;
+  }
+}
+
 export async function apiAccessAllowed(accountId: string): Promise<boolean> {
   const ent = await getEntitlements(accountId);
   return !ent.suspended && ent.plan.api_enabled;

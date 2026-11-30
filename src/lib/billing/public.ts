@@ -2,7 +2,7 @@
 // tables: `plans`, `billing_settings`). Never throws: a misconfigured
 // database renders the page without prices instead of a 500.
 
-import { createClient } from '@/lib/supabase/server';
+import { createClient } from '@supabase/supabase-js';
 import { PLAN_COLUMNS, type Plan } from './plans';
 
 export interface PublicPricing {
@@ -13,7 +13,14 @@ export interface PublicPricing {
 
 export async function getPublicPricing(): Promise<PublicPricing> {
   try {
-    const db = await createClient();
+    // Cookie-less anon client: the data is public (RLS allows anon
+    // SELECT) and reading cookies here would make Next treat every
+    // caller's catch block as swallowing its dynamic-rendering signal.
+    const db = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      { auth: { persistSession: false, autoRefreshToken: false } }
+    );
     const [plansRes, cfgRes] = await Promise.all([
       db
         .from('plans')

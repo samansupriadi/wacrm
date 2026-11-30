@@ -1962,7 +1962,20 @@
       "phoneNumberIdNotNumeric": "Phone Number ID hanya boleh berisi angka. Salin ID numerik dari Meta → WhatsApp → API Setup, bukan nomor teleponnya.",
       "wabaIdNotNumeric": "WhatsApp Business Account ID hanya boleh berisi angka. Salin dari Meta → WhatsApp → API Setup.",
       "wabaSubscribed": "Akun WhatsApp Business sudah berlangganan ke aplikasi ini — webhook masuk dapat dikirimkan.",
-      "wabaNotSubscribed": "Akun WhatsApp Business belum berlangganan ke aplikasi ini, sehingga Meta tidak akan mengirimkan webhook masuk. Masukkan ulang access token lalu simpan lagi untuk mendaftarkannya."
+      "wabaNotSubscribed": "Akun WhatsApp Business belum berlangganan ke aplikasi ini, sehingga Meta tidak akan mengirimkan webhook masuk. Masukkan ulang access token lalu simpan lagi untuk mendaftarkannya.",
+      "embeddedSignup": {
+        "title": "Hubungkan dengan Facebook (disarankan)",
+        "description": "Masuk dengan Facebook, pilih atau buat akun WhatsApp Business dan nomornya — sisanya kami atur otomatis. Tidak perlu menyalin token.",
+        "button": "Hubungkan WhatsApp",
+        "connecting": "Menunggu Facebook…",
+        "connected": "WhatsApp terhubung dan siap menerima pesan.",
+        "connectedNotRegistered": "WhatsApp terhubung, tetapi nomor belum terdaftar untuk menerima pesan masuk. Lihat status di bawah.",
+        "failed": "Gagal menghubungkan WhatsApp. Coba lagi atau gunakan form manual di bawah.",
+        "sdkFailed": "Gagal memuat Facebook. Matikan ad blocker untuk halaman ini lalu coba lagi.",
+        "adminOnly": "Hanya pemilik akun atau admin yang dapat menghubungkan WhatsApp.",
+        "pinNotice": "PIN verifikasi dua langkah nomor Anda adalah {pin}. Simpan baik-baik — Meta akan memintanya jika nomor ini dipindahkan.",
+        "manualHint": "Ingin memasukkan kredensial sendiri? Gunakan form di bawah."
+      }
     },
     "sections": {
       "overview": "Ringkasan",
@@ -2986,6 +2999,12 @@
       "submitFailed": "Gagal mengajukan template.",
       "metaApiStatus": "Kesalahan Meta API: {status}",
       "syncFailed": "Gagal menyinkronkan template"
+    },
+    "embeddedSignup": {
+      "notConfigured": "Fitur hubungkan WhatsApp sekali klik belum dikonfigurasi di server ini.",
+      "missingCode": "Login Facebook belum selesai. Silakan coba lagi.",
+      "missingIds": "Facebook tidak mengirimkan nomor WhatsApp. Selesaikan semua langkah di popup lalu coba lagi.",
+      "exchangeFailed": "Facebook menolak proses login. Silakan coba lagi."
     }
   },
   "Billing": {

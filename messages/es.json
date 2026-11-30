@@ -1962,7 +1962,20 @@
       "phoneNumberIdNotNumeric": "El Phone Number ID debe contener solo dígitos. Copia el id numérico desde Meta → WhatsApp → Configuración de la API, no el número de teléfono en sí.",
       "wabaIdNotNumeric": "El ID de la cuenta de WhatsApp Business debe contener solo dígitos. Cópialo desde Meta → WhatsApp → Configuración de la API.",
       "wabaSubscribed": "La cuenta de WhatsApp Business está suscrita a esta app: los webhooks entrantes pueden entregarse.",
-      "wabaNotSubscribed": "La cuenta de WhatsApp Business no está suscrita a esta app, así que Meta no entregará webhooks entrantes. Vuelve a ingresar el token de acceso y guarda de nuevo para suscribirla."
+      "wabaNotSubscribed": "La cuenta de WhatsApp Business no está suscrita a esta app, así que Meta no entregará webhooks entrantes. Vuelve a ingresar el token de acceso y guarda de nuevo para suscribirla.",
+      "embeddedSignup": {
+        "title": "Connect with Facebook (recommended)",
+        "description": "Sign in with Facebook, pick or create your WhatsApp Business account and number — we set up the rest automatically. No tokens to copy.",
+        "button": "Connect WhatsApp",
+        "connecting": "Waiting for Facebook…",
+        "connected": "WhatsApp connected and ready to receive messages.",
+        "connectedNotRegistered": "WhatsApp connected, but the number is not registered for incoming messages yet. See the status below.",
+        "failed": "Couldn't connect WhatsApp. Please try again or use the manual form below.",
+        "sdkFailed": "Couldn't load Facebook. Disable ad blockers for this page and try again.",
+        "adminOnly": "Only the account owner or an admin can connect WhatsApp.",
+        "pinNotice": "Your number's two-step verification PIN is {pin}. Save it somewhere safe — Meta asks for it if you ever move this number.",
+        "manualHint": "Prefer to paste credentials yourself? Use the form below."
+      }
     },
     "sections": {
       "overview": "Resumen",
@@ -2986,6 +2999,12 @@
       "submitFailed": "Error al enviar la plantilla.",
       "metaApiStatus": "Error de la API de Meta: {status}",
       "syncFailed": "Error al sincronizar las plantillas"
+    },
+    "embeddedSignup": {
+      "notConfigured": "One-click WhatsApp connect is not configured on this server.",
+      "missingCode": "The Facebook sign-in did not complete. Please try again.",
+      "missingIds": "Facebook did not return a WhatsApp number. Finish every step in the popup and try again.",
+      "exchangeFailed": "Facebook rejected the sign-in. Please try again."
     }
   },
   "Billing": {

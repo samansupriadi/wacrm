@@ -5,6 +5,9 @@ import { getPublicPricing } from '@/lib/billing/public';
 import { MarketingShell } from '@/components/marketing/marketing-shell';
 import { PricingGrid } from '@/components/marketing/pricing-grid';
 
+// Prices change from the admin panel; always read them fresh.
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('Landing.pricing');
   return {

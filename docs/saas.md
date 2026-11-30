@@ -25,7 +25,9 @@ landing page, halaman harga, branding, dan Bahasa Indonesia.
 - **Trial otomatis.** Akun baru mendapat trial paket Pro selama 14 hari. Setelah
   trial habis, akun otomatis turun ke batasan paket Free (data tidak dihapus).
 - **Akun ditangguhkan** (status `suspended`) hanya bisa melihat layar
-  "Akun ditangguhkan" dan tidak bisa mengirim pesan.
+  "Akun ditangguhkan". Pesan masuk tetap disimpan, tetapi tidak ada yang
+  terkirim: inbox, broadcast, flow, automation, dan balasan AI berhenti
+  sampai akun dipulihkan.
 
 ## Langkah setup
 
@@ -124,17 +126,45 @@ karena itu paket cadangan saat langganan berakhir.
   diarahkan ke dashboard).
 - `/pricing`: halaman harga, diambil langsung dari tabel `plans`.
 
+## Hubungkan WhatsApp sekali klik (Meta Embedded Signup)
+
+Dengan fitur ini pelanggan cukup klik **Hubungkan WhatsApp** di
+_Pengaturan → WhatsApp_, login Facebook, lalu memilih atau membuat akun
+WhatsApp Business dan nomornya. Token, subscribe webhook, dan registrasi
+nomor diurus otomatis. Form manual tetap tersedia sebagai cadangan.
+
+Syarat di sisi Meta (dilakukan sekali oleh Anda sebagai pengelola):
+
+1. Meta App bertipe **Business** dengan produk **WhatsApp** dan
+   **Facebook Login for Business**.
+2. App Anda terdaftar sebagai **Tech Provider** (atau Solution Partner) dan
+   lolos App Review untuk izin `whatsapp_business_management` dan
+   `whatsapp_business_messaging`.
+3. Di _Facebook Login for Business → Configurations_, buat konfigurasi
+   bertipe **WhatsApp Embedded Signup**, lalu salin **Configuration ID**.
+4. Tambahkan domain aplikasi Anda di _Allowed domains_ (Facebook Login for
+   Business → Settings) dan _App Domains_ (Settings → Basic).
+5. Di _WhatsApp → Configuration_, isi Callback URL
+   `https://<domain-anda>/api/whatsapp/webhook` dan Verify Token yang sama
+   dengan `META_WEBHOOK_VERIFY_TOKEN`, lalu subscribe field `messages`.
+
+Environment variable:
+
+| Variabel                                     | Keterangan                                                  |
+| -------------------------------------------- | ----------------------------------------------------------- |
+| `NEXT_PUBLIC_META_APP_ID`                    | App ID Meta                                                 |
+| `NEXT_PUBLIC_META_EMBEDDED_SIGNUP_CONFIG_ID` | Configuration ID dari langkah 3                             |
+| `META_APP_SECRET`                            | App Secret (entri pertama dipakai untuk menukar kode login) |
+| `META_WEBHOOK_VERIFY_TOKEN`                  | Token verifikasi webhook tingkat platform                   |
+
+Tombol hanya muncul jika kedua variabel `NEXT_PUBLIC_*` terisi (build
+ulang setelah mengubahnya). Setelah terhubung, aplikasi membuat PIN
+verifikasi dua langkah 6 digit untuk nomor tersebut dan menampilkannya sekali
+ke admin pelanggan. Minta pelanggan menyimpannya.
+
 ## Yang belum termasuk
 
-- **Meta Embedded Signup** (pelanggan menghubungkan WhatsApp dengan sekali
-  klik). Saat ini pelanggan masih memasukkan Phone Number ID dan token sendiri di
-  _Pengaturan → WhatsApp_. Embedded Signup membutuhkan Meta App Anda terdaftar
-  sebagai _Tech Provider_ dan melewati App Review Meta.
 - **Faktur PDF / e-Faktur pajak.** Riwayat pembayaran tampil di aplikasi, dan
   bukti pembayaran dikirim oleh Midtrans.
 - **Refund dan chargeback** tidak memengaruhi langganan secara otomatis.
   Tangani manual lewat panel admin.
-- **Pengiriman otomatis oleh akun yang ditangguhkan.** Akun yang ditangguhkan
-  tidak bisa mengirim pesan dari inbox atau broadcast, dan auto-reply AI-nya
-  berhenti. Tetapi automation dan flow non-AI yang dipicu pesan masuk masih
-  bisa berjalan.
