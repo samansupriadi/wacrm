@@ -21,6 +21,14 @@ The marketing site and self-host docs live in a separate repo:
 ([wacrm.tech](https://wacrm.tech)). This repo is the product —
 clone or fork it to run your own CRM.
 
+## Running it as a SaaS (Indonesian)
+
+This fork adds plans, usage limits, Midtrans checkout, a platform-admin
+panel, a public landing + pricing page, configurable branding
+(`NEXT_PUBLIC_APP_NAME`) and a full Indonesian UI
+(`NEXT_PUBLIC_APP_LOCALE=id`). Setup guide (Bahasa Indonesia):
+[docs/saas.md](./docs/saas.md).
+
 ## What you get out of the box
 
 - **Shared inbox** on the official WhatsApp Business API — multiple

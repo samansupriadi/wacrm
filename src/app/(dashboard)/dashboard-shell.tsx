@@ -9,13 +9,16 @@ import { Header } from "@/components/layout/header";
 import { AccountAccessAlert } from "@/components/layout/account-access-alert";
 import { PresenceHeartbeat } from "@/components/presence/presence-heartbeat";
 import { BrowserNotificationsListener } from "@/components/notifications/browser-notifications-listener";
+import { BillingProvider, useBilling } from "@/hooks/use-billing";
+import { SubscriptionBanner, SuspendedScreen } from "@/components/billing/subscription-banner";
 
 // Auth-gated dashboard shell. Extracted from the layout so the layout
 // itself can stay a server component and export metadata (noindex) —
 // client components can't export Next's metadata object.
 
 function DashboardShellInner({ children }: { children: React.ReactNode }) {
-  const { user, loading } = useAuth();
+  const { user, loading, signOut } = useAuth();
+  const { billing } = useBilling();
   const router = useRouter();
   const t = useTranslations("DashboardShell");
 
@@ -43,6 +46,12 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
 
   if (!user) return null;
 
+  // Suspended SaaS tenant: nothing but an explanation and sign-out.
+  // (The platform operator keeps access so they can fix it.)
+  if (billing?.suspended && !billing.isPlatformAdmin) {
+    return <SuspendedScreen onSignOut={() => void signOut()} />;
+  }
+
   return (
     <div className="flex h-screen overflow-hidden bg-background">
       {/* Reports this tab's online/away presence once we know a user is
@@ -59,6 +68,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
           {/* Above every page: writes are being rejected and here's why.
               Renders nothing unless the account/role failed to resolve. */}
           <AccountAccessAlert />
+          <SubscriptionBanner />
           {children}
         </main>
       </div>
@@ -69,7 +79,9 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   return (
     <AuthProvider>
-      <DashboardShellInner>{children}</DashboardShellInner>
+      <BillingProvider>
+        <DashboardShellInner>{children}</DashboardShellInner>
+      </BillingProvider>
     </AuthProvider>
   );
 }

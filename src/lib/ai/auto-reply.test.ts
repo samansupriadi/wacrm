@@ -21,6 +21,16 @@ const h = vi.hoisted(() => ({
   },
 }))
 
+// SaaS plan guards (migration 061) are covered in src/lib/billing; here
+// every account is entitled so the route logic under test runs as before.
+vi.mock('@/lib/billing/server', () => ({
+  aiGuard: async () => null,
+  aiAllowed: async () => true,
+  suspendedGuard: async () => null,
+  apiAccessAllowed: async () => true,
+  memberSeatGuard: async () => null,
+}))
+
 vi.mock('./config', () => ({ loadAiConfig: h.loadAiConfig }))
 vi.mock('./context', () => ({ buildConversationContext: h.buildConversationContext }))
 vi.mock('./knowledge', () => ({ retrieveKnowledge: h.retrieveKnowledge }))

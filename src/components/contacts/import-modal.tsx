@@ -1,5 +1,7 @@
 'use client';
 
+import { usePlanLimitToast } from '@/components/billing/use-plan-limit-toast';
+import { planLimitFromError } from '@/lib/billing/limits';
 import { useMemo, useRef, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
@@ -127,6 +129,7 @@ export function ImportModal({
   onImported,
 }: ImportModalProps) {
   const t = useTranslations('Contacts.importModal');
+  const showPlanLimit = usePlanLimitToast();
   const supabase = createClient();
   const { accountId, canEditSettings } = useAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -279,8 +282,11 @@ export function ImportModal({
       //    unique index is the backstop: a 23505 (race, or a format
       //    that normalizes equal) counts as skipped, not failed.
       const chunkSize = 50;
+      // Set once the plan's contact limit (migration 061) rejects a row:
+      // every later row would fail the same way, so stop there.
+      let planLimitErr: unknown = null;
 
-      for (let i = 0; i < toInsert.length; i += chunkSize) {
+      for (let i = 0; i < toInsert.length && !planLimitErr; i += chunkSize) {
         const chunk = toInsert.slice(i, i + chunkSize);
         const rows = chunk.map((row) => ({
           user_id: user.id,
@@ -318,6 +324,10 @@ export function ImportModal({
               }
             } else if (isUniqueViolation(singleErr)) {
               skipped++;
+            } else if (planLimitFromError(singleErr)) {
+              planLimitErr = singleErr;
+              failed += rows.length - j + Math.max(0, toInsert.length - (i + chunkSize));
+              break;
             } else {
               failed++;
               // Keep the actual DB error instead of discarding it —
@@ -354,6 +364,8 @@ export function ImportModal({
           }
         }
       }
+
+      if (planLimitErr) showPlanLimit(planLimitErr);
 
       // 5) Wire tags onto the contacts we just created. Failure here must
       //    not mask a successful contact import.

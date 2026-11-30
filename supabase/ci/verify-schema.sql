@@ -164,6 +164,17 @@ BEGIN
   END IF;
 
   RAISE NOTICE 'schema verification passed';
+
+  -- SaaS billing (061): the free plan is the fallback every limit check
+  -- resolves to, and new accounts need the subscription trigger.
+  IF NOT EXISTS (SELECT 1 FROM public.plans WHERE id = 'free') THEN
+    RAISE EXCEPTION 'the free plan row is missing — migration 061 did not apply';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger WHERE tgname = 'create_initial_subscription'
+  ) THEN
+    RAISE EXCEPTION 'create_initial_subscription trigger is missing — migration 061 did not apply';
+  END IF;
 END
 $$;
 

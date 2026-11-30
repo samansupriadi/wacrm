@@ -7,6 +7,16 @@ import { __resetRateLimitForTests, RATE_LIMITS } from "@/lib/rate-limit";
 
 // Mock the service-role client factory — requireApiKey only stashes
 // the returned client in the context; tests never call through it.
+// SaaS plan guards (migration 061) are covered in src/lib/billing; here
+// every account is entitled so the route logic under test runs as before.
+vi.mock('@/lib/billing/server', () => ({
+  aiGuard: async () => null,
+  aiAllowed: async () => true,
+  suspendedGuard: async () => null,
+  apiAccessAllowed: async () => true,
+  memberSeatGuard: async () => null,
+}))
+
 vi.mock("@/lib/flows/admin-client", () => ({
   supabaseAdmin: () => ({ __isMockAdminClient: true }),
 }));

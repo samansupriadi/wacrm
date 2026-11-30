@@ -1,5 +1,6 @@
 'use client';
 
+import { usePlanLimitToast } from '@/components/billing/use-plan-limit-toast';
 import { useState, useEffect } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
@@ -48,6 +49,7 @@ export function ContactForm({
   onViewExisting,
 }: ContactFormProps) {
   const t = useTranslations('Contacts.form');
+  const showPlanLimit = usePlanLimitToast();
   const supabase = createClient();
   const { accountId } = useAuth();
   const isEdit = !!contact;
@@ -226,6 +228,7 @@ export function ContactForm({
         }
         return;
       }
+      if (showPlanLimit(err)) return;
       const message = err instanceof Error ? err.message : t('toastError');
       toast.error(message);
     } finally {

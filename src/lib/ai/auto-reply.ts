@@ -1,4 +1,5 @@
 import { supabaseAdmin } from './admin-client'
+import { aiAllowed } from '@/lib/billing/server'
 import { loadAiConfig } from './config'
 import { buildConversationContext } from './context'
 import { retrieveKnowledge } from './knowledge'
@@ -63,6 +64,8 @@ export async function dispatchInboundToAiReply(
 
     const config = await loadAiConfig(db, accountId)
     if (!config || !config.autoReplyEnabled) return
+    // SaaS: the account's current plan must include AI (migration 061).
+    if (!(await aiAllowed(accountId))) return
 
     // Deterministic, user-configured responders win over the LLM — the
     // caller already excludes messages a Flow consumed. Message-level
