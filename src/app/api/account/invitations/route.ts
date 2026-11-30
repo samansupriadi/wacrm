@@ -18,6 +18,7 @@
 // ============================================================
 
 import { NextResponse } from "next/server";
+import { memberSeatGuard } from "@/lib/billing/server";
 
 import { requireRole, toErrorResponse } from "@/lib/auth/account";
 import {
@@ -180,6 +181,10 @@ export async function POST(request: Request) {
       RATE_LIMITS.adminAction,
     );
     if (!limit.success) return rateLimitResponse(limit);
+
+    // SaaS plan seat limit (members + pending invites), migration 061.
+    const seatBlocked = await memberSeatGuard(ctx.accountId);
+    if (seatBlocked) return seatBlocked;
 
     const body = (await request.json().catch(() => null)) as
       | { role?: unknown; expiresInDays?: unknown; label?: unknown }

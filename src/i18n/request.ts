@@ -1,6 +1,7 @@
 import { getRequestConfig } from 'next-intl/server';
+import { brandMessages } from '@/lib/brand';
 
-const SUPPORTED_LOCALES = ['en', 'pt', 'es', 'ko'] as const;
+const SUPPORTED_LOCALES = ['en', 'pt', 'es', 'ko', 'id'] as const;
 
 export default getRequestConfig(async () => {
   // Keep the runtime locale in sync with the build-time catalogue alias.
@@ -23,6 +24,6 @@ export default getRequestConfig(async () => {
 
   return {
     locale,
-    messages,
+    messages: brandMessages(messages),
   };
 });

@@ -1,0 +1,234 @@
+# Menjalankan wacrm sebagai SaaS (Bahasa Indonesia)
+
+Panduan ini menjelaskan fitur SaaS yang ditambahkan di migrasi `061_saas_billing.sql`:
+paket langganan, batasan pemakaian, pembayaran Midtrans, panel admin platform,
+landing page, halaman harga, branding, dan Bahasa Indonesia.
+
+## Ringkasan arsitektur
+
+- **Satu instalasi untuk banyak pelanggan (tenant).** Setiap orang yang mendaftar
+  mendapat _akun_ sendiri (sudah ada sejak migrasi 017). Data antar-akun
+  dipisahkan oleh RLS di Postgres.
+- **WhatsApp per akun.** Tiap akun menghubungkan nomor WhatsApp Business-nya
+  sendiri di _Pengaturan → WhatsApp_. Anda cukup punya **satu Meta App**
+  (lihat `docs/multi-waba.md`, Setup A).
+- **Paket & batasan** disimpan di tabel `plans`. Langganan tiap akun ada di
+  `account_subscriptions`, dan pembayaran di `billing_invoices`.
+- **Batasan ditegakkan di database** (trigger), jadi tidak bisa dilewati dari
+  browser:
+  - jumlah kontak (`max_contacts`)
+  - broadcast per bulan (`max_broadcasts_per_month`)
+  - anggota tim (`max_members`), dicek saat undangan dibuat dan saat diterima
+  - fitur AI (`ai_enabled`) dan REST API publik (`api_enabled`), dicek di API
+- **Pesan masuk dari pelanggan tidak pernah diblokir.** Kontak baru dari webhook
+  WhatsApp tetap dibuat walaupun kuota kontak penuh.
+- **Trial otomatis.** Akun baru mendapat trial paket Pro selama 14 hari. Setelah
+  trial habis, akun otomatis turun ke batasan paket Free (data tidak dihapus).
+- **Akun ditangguhkan** (status `suspended`) hanya bisa melihat layar
+  "Akun ditangguhkan". Pesan masuk tetap disimpan, tetapi tidak ada yang
+  terkirim: inbox, broadcast, flow, automation, dan balasan AI berhenti
+  sampai akun dipulihkan.
+
+## Langkah setup
+
+### 1. Jalankan migrasi database
+
+Jalankan semua file di `supabase/migrations/` secara berurutan (termasuk
+`061_saas_billing.sql`) di Supabase SQL Editor, atau dengan
+`supabase db push`. Migrasi ini idempoten, jadi aman dijalankan ulang.
+
+Akun yang sudah ada sebelum migrasi otomatis mendapat trial.
+
+### 2. Atur environment variable
+
+Selain variabel wajib di `.env.local.example`, tambahkan:
+
+| Variabel                    | Contoh                    | Keterangan                                                         |
+| --------------------------- | ------------------------- | ------------------------------------------------------------------ |
+| `NEXT_PUBLIC_APP_LOCALE`    | `id`                      | Bahasa antarmuka. `id` = Bahasa Indonesia                          |
+| `NEXT_PUBLIC_APP_NAME`      | `KontakKu`                | Nama brand Anda (menggantikan "wacrm" di UI)                       |
+| `NEXT_PUBLIC_SUPPORT_EMAIL` | `halo@kontakku.id`        | Email dukungan di footer landing page                              |
+| `NEXT_PUBLIC_SITE_URL`      | `https://app.kontakku.id` | URL publik aplikasi (dipakai untuk redirect pembayaran)            |
+| `PLATFORM_ADMIN_EMAILS`     | `anda@kontakku.id`        | Email pengelola SaaS (boleh lebih dari satu, pisahkan dengan koma) |
+| `MIDTRANS_SERVER_KEY`       | `SB-Mid-server-…`         | Server key Midtrans                                                |
+| `MIDTRANS_IS_PRODUCTION`    | `false`                   | Isi `true` untuk pembayaran sungguhan                              |
+
+Variabel `NEXT_PUBLIC_*` dimasukkan saat build, jadi **build ulang** setelah
+mengubahnya.
+
+### 3. Konfigurasi Midtrans
+
+1. Daftar di [midtrans.com](https://midtrans.com) dan buka Dashboard.
+2. **Settings → Access Keys**: salin _Server Key_ ke `MIDTRANS_SERVER_KEY`.
+   Pakai key Sandbox (`SB-Mid-server-…`) dulu untuk uji coba.
+3. **Settings → Payment → Notification URL**: isi
+   `https://<domain-anda>/api/billing/midtrans/notification`.
+4. Untuk production, ganti ke key Production dan set
+   `MIDTRANS_IS_PRODUCTION=true`.
+
+Alur pembayaran:
+
+1. Pelanggan membuka _Pengaturan → Paket & tagihan_, memilih paket dan periode
+   (1, 3, 6, atau 12 bulan; tahunan = bayar 10 bulan).
+2. Pelanggan diarahkan ke halaman pembayaran Midtrans (QRIS, VA bank, e-wallet,
+   kartu).
+3. Midtrans mengirim notifikasi ke server Anda. Server memverifikasi signature,
+   mengecek ulang status ke API Midtrans, mencocokkan nominal, lalu
+   memperpanjang langganan secara otomatis.
+
+Kalau membayar lebih awal untuk paket yang sama, masa aktif ditambahkan dari
+tanggal berakhir yang lama, jadi tidak ada hari yang hilang.
+
+### 4. Jadikan diri Anda admin platform
+
+1. Daftar akun di aplikasi dengan email yang ada di `PLATFORM_ADMIN_EMAILS`.
+2. **Konfirmasi email tersebut.** Admin platform wajib punya email yang sudah
+   terkonfirmasi.
+3. Menu **Admin platform** muncul di sidebar. Dari sana Anda bisa:
+   - melihat semua akun pelanggan, pemakaian, MRR, dan pendapatan bulan ini
+   - mengubah paket atau status akun, misalnya untuk pembayaran manual lewat
+     transfer bank, memperpanjang trial, atau menangguhkan akun
+   - mengubah harga dan batasan setiap paket
+
+Daftarkan email admin Anda **sebelum** membuka pendaftaran untuk umum.
+
+### 5. Atur trial (opsional)
+
+Pengaturan trial ada di tabel `billing_settings`:
+
+```sql
+-- Trial paket Starter selama 7 hari
+UPDATE billing_settings SET trial_plan_id = 'starter', trial_days = 7;
+
+-- Tanpa trial: akun baru langsung di paket Free
+UPDATE billing_settings SET trial_days = 0;
+```
+
+### 6. Ubah paket
+
+Paket bisa diubah lewat panel admin, atau dengan SQL:
+
+```sql
+UPDATE plans SET price_monthly_idr = 199000, max_contacts = 10000 WHERE id = 'starter';
+
+-- Paket khusus (tidak tampil di halaman harga, hanya bisa diberikan admin)
+INSERT INTO plans (id, name, price_monthly_idr, max_members, max_contacts,
+                   max_broadcasts_per_month, ai_enabled, api_enabled, is_public, sort_order)
+VALUES ('enterprise', 'Enterprise', 0, NULL, NULL, NULL, TRUE, TRUE, FALSE, 9);
+```
+
+Batasan berisi `NULL` berarti tanpa batas. Paket dengan ID `free` wajib ada,
+karena itu paket cadangan saat langganan berakhir.
+
+## Halaman publik
+
+- `/`: landing page untuk pengunjung yang belum login (yang sudah login langsung
+  diarahkan ke dashboard).
+- `/pricing`: halaman harga, diambil langsung dari tabel `plans`.
+
+## Hubungkan WhatsApp sekali klik (Meta Embedded Signup)
+
+Dengan fitur ini pelanggan cukup klik **Hubungkan WhatsApp** di
+_Pengaturan → WhatsApp_, login Facebook, lalu memilih atau membuat akun
+WhatsApp Business dan nomornya. Token, subscribe webhook, dan registrasi
+nomor diurus otomatis. Form manual tetap tersedia sebagai cadangan.
+
+Syarat di sisi Meta (dilakukan sekali oleh Anda sebagai pengelola):
+
+1. Meta App bertipe **Business** dengan produk **WhatsApp** dan
+   **Facebook Login for Business**.
+2. App Anda terdaftar sebagai **Tech Provider** (atau Solution Partner) dan
+   lolos App Review untuk izin `whatsapp_business_management` dan
+   `whatsapp_business_messaging`.
+3. Di _Facebook Login for Business → Configurations_, buat konfigurasi
+   bertipe **WhatsApp Embedded Signup**, lalu salin **Configuration ID**.
+4. Tambahkan domain aplikasi Anda di _Allowed domains_ (Facebook Login for
+   Business → Settings) dan _App Domains_ (Settings → Basic).
+5. Di _WhatsApp → Configuration_, isi Callback URL
+   `https://<domain-anda>/api/whatsapp/webhook` dan Verify Token yang sama
+   dengan `META_WEBHOOK_VERIFY_TOKEN`, lalu subscribe field `messages`.
+
+Environment variable:
+
+| Variabel                                     | Keterangan                                                  |
+| -------------------------------------------- | ----------------------------------------------------------- |
+| `NEXT_PUBLIC_META_APP_ID`                    | App ID Meta                                                 |
+| `NEXT_PUBLIC_META_EMBEDDED_SIGNUP_CONFIG_ID` | Configuration ID dari langkah 3                             |
+| `META_APP_SECRET`                            | App Secret (entri pertama dipakai untuk menukar kode login) |
+| `META_WEBHOOK_VERIFY_TOKEN`                  | Token verifikasi webhook tingkat platform                   |
+
+Tombol hanya muncul jika kedua variabel `NEXT_PUBLIC_*` terisi (build
+ulang setelah mengubahnya). Setelah terhubung, aplikasi membuat PIN
+verifikasi dua langkah 6 digit untuk nomor tersebut dan menampilkannya sekali
+ke admin pelanggan. Minta pelanggan menyimpannya.
+
+## Email pengingat tagihan
+
+Pemilik dan admin akun menerima email:
+
+- **3 hari sebelum** trial atau paket berbayar berakhir, dan
+- **saat sudah berakhir** (maksimal 7 hari setelahnya).
+
+Setiap email terkirim sekali per siklus. Kalau langganan diperpanjang, siklus
+berikutnya bisa mendapat pengingat lagi.
+
+Setup:
+
+1. Buat akun di [Resend](https://resend.com), verifikasi domain pengirim, lalu
+   isi `RESEND_API_KEY` dan `EMAIL_FROM` (misalnya
+   `KontakKu <billing@kontakku.id>`).
+2. Isi `NEXT_PUBLIC_SITE_URL` supaya tombol di email mengarah ke aplikasi Anda.
+3. Jadwalkan pemanggilan `GET /api/billing/cron` **setiap jam** dengan header
+   `x-cron-secret: <AUTOMATION_CRON_SECRET>`. Bisa memakai cron-job.org, GitHub
+   Actions, atau cron di server Anda.
+
+Endpoint yang sama juga menandai checkout yang tidak dibayar lebih dari 48 jam
+sebagai _kedaluwarsa_. Selama email belum dikonfigurasi, pengingat tidak
+dikirim dan juga tidak ditandai terkirim, jadi tetap akan dikirim setelah email
+diaktifkan (selama masih dalam jangka waktunya).
+
+## Faktur PDF
+
+Setiap pembayaran yang lunas otomatis mendapat nomor faktur berurutan
+(`INV-2026-000001`, dan seterusnya). Admin pelanggan bisa mengunduh fakturnya di
+_Pengaturan → Paket & tagihan → Riwayat pembayaran → Unduh PDF_.
+
+Data penjual di faktur diambil dari environment variable:
+
+| Variabel                  | Contoh                                                                   |
+| ------------------------- | ------------------------------------------------------------------------ |
+| `BILLING_COMPANY_NAME`    | `PT Contoh Teknologi Indonesia` (default: nama brand)                    |
+| `BILLING_COMPANY_ADDRESS` | `Jl. Sudirman No. 1\|Jakarta Selatan 12190` (pisahkan baris dengan `\|`) |
+| `BILLING_COMPANY_TAX_ID`  | NPWP, dicetak jika diisi                                                 |
+| `BILLING_INVOICE_NOTE`    | misalnya `Harga sudah termasuk PPN 11%.`                                 |
+
+Faktur ini adalah bukti pembayaran, **bukan e-Faktur pajak (Coretax/DJP)**.
+Jika Anda PKP dan pelanggan meminta Faktur Pajak, terbitkan lewat sistem DJP.
+
+## Syarat & Ketentuan dan Kebijakan Privasi
+
+Halaman publik `/terms` dan `/privacy` tersedia dalam Bahasa Indonesia, atau
+bahasa Inggris untuk locale lain. Tautannya muncul di footer dan di form
+pendaftaran. Isinya mengacu pada UU PDP No. 27/2022, kebijakan WhatsApp Business,
+dan alur pembayaran Midtrans, dan memakai `BILLING_COMPANY_NAME`,
+`BILLING_COMPANY_ADDRESS`, `NEXT_PUBLIC_SUPPORT_EMAIL`, serta
+`LEGAL_EFFECTIVE_DATE`.
+
+Untuk Meta App Review, isi di _App Settings → Basic_:
+
+- **Privacy Policy URL**: `https://<domain-anda>/privacy`
+- **Terms of Service URL**: `https://<domain-anda>/terms`
+- **User data deletion** → _Data deletion instructions URL_:
+  `https://<domain-anda>/privacy#hapus-data`
+
+> **Penting:** teks ini adalah _template_, bukan nasihat hukum. Minta konsultan
+> hukum meninjaunya sebelum dipakai, terutama bagian batasan tanggung jawab,
+> refund, dan transfer data ke luar negeri. Isinya bisa diubah di
+> `src/components/marketing/legal-content.ts`.
+
+## Yang belum termasuk
+
+- **e-Faktur pajak (Coretax/DJP).** Aplikasi hanya membuat faktur PDF sebagai
+  bukti pembayaran.
+- **Refund dan chargeback** tidak memengaruhi langganan secara otomatis.
+  Tangani manual lewat panel admin.

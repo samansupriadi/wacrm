@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { aiGuard } from '@/lib/billing/server'
 import {
   getCurrentAccount,
   requireRole,
@@ -75,6 +76,8 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const { supabase, accountId, userId } = await requireRole('admin')
+    const aiBlocked = await aiGuard(accountId)
+    if (aiBlocked) return aiBlocked
 
     const limit = checkRateLimit(`ai-config:${userId}`, RATE_LIMITS.adminAction)
     if (!limit.success) return rateLimitResponse(limit)

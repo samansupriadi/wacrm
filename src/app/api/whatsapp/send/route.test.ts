@@ -139,6 +139,16 @@ function makeSupabaseMock() {
 
 let supabaseMock = makeSupabaseMock()
 
+// SaaS plan guards (migration 061) are covered in src/lib/billing; here
+// every account is entitled so the route logic under test runs as before.
+vi.mock('@/lib/billing/server', () => ({
+  aiGuard: async () => null,
+  aiAllowed: async () => true,
+  suspendedGuard: async () => null,
+  apiAccessAllowed: async () => true,
+  memberSeatGuard: async () => null,
+}))
+
 vi.mock('@/lib/supabase/server', () => ({
   createClient: vi.fn(async () => supabaseMock),
 }))

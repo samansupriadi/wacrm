@@ -29,10 +29,16 @@ import {
 } from "@/lib/rate-limit";
 import { createClient } from "@/lib/supabase/server";
 import { getT } from "@/lib/i18n/translate";
+import { planLimitFromError } from "@/lib/billing/limits";
 
 const t = getT("Api");
+const tBilling = getT("Billing.errors");
 
 function rpcErrorToResponse(err: PostgrestError): NextResponse {
+  // The inviting account is at its plan's seat limit (migration 061).
+  if (planLimitFromError(err)?.kind === "members") {
+    return NextResponse.json({ error: tBilling("seatsFull") }, { status: 409 });
+  }
   if (err.code === "42501") {
     return NextResponse.json({ error: err.message }, { status: 401 });
   }

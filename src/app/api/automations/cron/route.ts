@@ -42,11 +42,25 @@ export async function GET(request: Request) {
   const requeued = await requeueStalledExecutions()
 
   const admin = supabaseAdmin()
-  const { data: due, error } = await admin
+
+  // Suspended SaaS tenants (migration 061): their parked runs stay
+  // pending — they resume if the account is reinstated — and are left
+  // out of the query so they can't starve everyone else's batch.
+  const { data: suspendedRows } = await admin
+    .from('account_subscriptions')
+    .select('account_id')
+    .eq('status', 'suspended')
+  const suspended = (suspendedRows ?? []).map((r) => r.account_id as string)
+
+  let dueQuery = admin
     .from('automation_pending_executions')
     .select('*')
     .eq('status', 'pending')
     .lte('run_at', new Date().toISOString())
+  if (suspended.length > 0) {
+    dueQuery = dueQuery.not('account_id', 'in', `(${suspended.join(',')})`)
+  }
+  const { data: due, error } = await dueQuery
     .order('run_at', { ascending: true })
     .limit(50)
 

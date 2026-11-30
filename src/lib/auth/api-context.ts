@@ -30,6 +30,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { supabaseAdmin } from '@/lib/flows/admin-client';
+import { apiAccessAllowed } from '@/lib/billing/server';
 import { findActiveKeyByHash, touchLastUsed } from '@/lib/api-keys/store';
 import { hashApiKey, looksLikeApiKey } from '@/lib/api-keys/keys';
 import { hasScope, type ApiScope } from '@/lib/api-keys/scopes';
@@ -101,6 +102,11 @@ export async function requireApiKey(
 
   if (scope && !hasScope(row.scopes, scope)) {
     throw forbidden(`This API key is missing the '${scope}' scope`);
+  }
+
+  // SaaS: the public API is a plan feature (migration 061).
+  if (!(await apiAccessAllowed(row.account_id))) {
+    throw forbidden('Your plan does not include API access. Upgrade under Settings → Billing.');
   }
 
   touchLastUsed(row.id);

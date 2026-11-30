@@ -1,5 +1,6 @@
 'use client';
 
+import { usePlanLimitToast } from '@/components/billing/use-plan-limit-toast';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
@@ -24,6 +25,7 @@ const steps = [
 export default function NewBroadcastPage() {
   const router = useRouter();
   const t = useTranslations('Broadcasts.new');
+  const showPlanLimit = usePlanLimitToast();
   const { accountId } = useAuth();
   const { createAndSendBroadcast, isProcessing, progress } = useBroadcastSending();
 
@@ -124,6 +126,7 @@ export default function NewBroadcastPage() {
     });
 
     if (error) {
+      if (showPlanLimit(error)) return;
       toast.error(t('toastFailedDraft', { error: error.message }));
       return;
     }
