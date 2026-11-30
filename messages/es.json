@@ -2297,7 +2297,8 @@
     "creating": "Creando cuenta...",
     "submit": "Crear cuenta",
     "haveAccount": "¿Ya tienes una cuenta?",
-    "signIn": "Iniciar sesión"
+    "signIn": "Iniciar sesión",
+    "agreeTerms": "By signing up you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
   },
   "ForgotPasswordPage": {
     "checkEmailTitle": "Revisa tu correo",
@@ -3016,7 +3017,8 @@
       "invalidPeriod": "Choose a billing period of 1, 3, 6 or 12 months.",
       "invalidPlan": "That plan can't be purchased.",
       "gatewayError": "The payment gateway could not start the payment. Please try again.",
-      "seatsFull": "The account that invited you has reached its plan's team member limit. Ask its admin to upgrade the plan."
+      "seatsFull": "The account that invited you has reached its plan's team member limit. Ask its admin to upgrade the plan.",
+      "invoiceNotFound": "Invoice not found."
     },
     "banner": {
       "trialDaysLeft": "{days, plural, =0 {Your {plan} trial ends today.} one {# day left in your {plan} trial.} other {# days left in your {plan} trial.}}",
@@ -3100,7 +3102,55 @@
       "colPlan": "Plan",
       "colAmount": "Amount",
       "colStatus": "Status",
-      "payNow": "Pay now"
+      "payNow": "Pay now",
+      "downloadPdf": "Download PDF"
+    },
+    "emails": {
+      "endingTrial": {
+        "subject": "Your {plan} trial for {account} ends {days, plural, =0 {today} one {in # day} other {in # days}}",
+        "heading": "Your free trial is almost over",
+        "body": "The {plan} trial for {account} on {brand} ends on {date}. Choose a plan to keep all {plan} features without interruption."
+      },
+      "endingPaid": {
+        "subject": "Your {plan} plan for {account} ends {days, plural, =0 {today} one {in # day} other {in # days}}",
+        "heading": "Time to renew your plan",
+        "body": "The {plan} plan for {account} on {brand} is active until {date}. Renew now so your team keeps working without interruption."
+      },
+      "expiredTrial": {
+        "subject": "Your {plan} trial for {account} has ended",
+        "heading": "Your free trial has ended",
+        "body": "The {plan} trial for {account} on {brand} ended on {date}. Your account now uses the Free plan limits."
+      },
+      "expiredPaid": {
+        "subject": "Your {plan} plan for {account} has ended",
+        "heading": "Your plan has ended",
+        "body": "The {plan} plan for {account} on {brand} ended on {date}. Your account now uses the Free plan limits."
+      },
+      "endingNote": "After it ends your data stays safe and incoming WhatsApp messages keep arriving — only the plan limits change.",
+      "expiredNote": "Nothing has been deleted. Choose a plan any time to restore your team's limits and features.",
+      "cta": "Choose a plan",
+      "footer": "You're receiving this because you are an owner or admin of {account} on {brand}."
+    },
+    "invoicePdf": {
+      "title": "INVOICE",
+      "from": "FROM",
+      "invoiceNumber": "Invoice no.",
+      "date": "Date",
+      "orderId": "Order ID",
+      "paymentMethod": "Payment method",
+      "status": "Status",
+      "paid": "PAID",
+      "billTo": "BILL TO",
+      "description": "Description",
+      "period": "Period",
+      "amount": "Amount",
+      "lineItem": "{brand} subscription - {plan} plan",
+      "months": "{months, plural, one {# month} other {# months}}",
+      "yearlyNote": "Yearly billing: 12 months for the price of 10.",
+      "total": "Total",
+      "paidNote": "This invoice has been paid in full. No further payment is required.",
+      "thanks": "Thank you for your business!",
+      "generated": "This document was generated electronically and is valid without a signature."
     }
   },
   "Admin": {
@@ -3167,7 +3217,9 @@
       "pricing": "Pricing",
       "login": "Sign in",
       "signup": "Sign up free",
-      "rights": "All rights reserved."
+      "rights": "All rights reserved.",
+      "terms": "Terms",
+      "privacy": "Privacy"
     },
     "hero": {
       "badge": "Official WhatsApp Business API",
@@ -3269,5 +3321,11 @@
       "subtitle": "Create an account in a minute. No credit card required.",
       "button": "Create a free account"
     }
+  },
+  "Legal": {
+    "effective": "Effective {date}",
+    "contents": "Contents",
+    "seeTerms": "Read our Terms of Service",
+    "seePrivacy": "Read our Privacy Policy"
   }
 }

@@ -29,7 +29,7 @@ export async function GET() {
           ? db
               .from('billing_invoices')
               .select(
-                'id, plan_id, months, amount_idr, status, order_id, redirect_url, payment_type, paid_at, created_at'
+                'id, plan_id, months, amount_idr, status, order_id, invoice_number, redirect_url, payment_type, paid_at, created_at'
               )
               .eq('account_id', ctx.accountId)
               .order('created_at', { ascending: false })

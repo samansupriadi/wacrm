@@ -162,9 +162,73 @@ ulang setelah mengubahnya). Setelah terhubung, aplikasi membuat PIN
 verifikasi dua langkah 6 digit untuk nomor tersebut dan menampilkannya sekali
 ke admin pelanggan. Minta pelanggan menyimpannya.
 
+## Email pengingat tagihan
+
+Pemilik dan admin akun menerima email:
+
+- **3 hari sebelum** trial atau paket berbayar berakhir, dan
+- **saat sudah berakhir** (maksimal 7 hari setelahnya).
+
+Setiap email terkirim sekali per siklus. Kalau langganan diperpanjang, siklus
+berikutnya bisa mendapat pengingat lagi.
+
+Setup:
+
+1. Buat akun di [Resend](https://resend.com), verifikasi domain pengirim, lalu
+   isi `RESEND_API_KEY` dan `EMAIL_FROM` (misalnya
+   `KontakKu <billing@kontakku.id>`).
+2. Isi `NEXT_PUBLIC_SITE_URL` supaya tombol di email mengarah ke aplikasi Anda.
+3. Jadwalkan pemanggilan `GET /api/billing/cron` **setiap jam** dengan header
+   `x-cron-secret: <AUTOMATION_CRON_SECRET>`. Bisa memakai cron-job.org, GitHub
+   Actions, atau cron di server Anda.
+
+Endpoint yang sama juga menandai checkout yang tidak dibayar lebih dari 48 jam
+sebagai _kedaluwarsa_. Selama email belum dikonfigurasi, pengingat tidak
+dikirim dan juga tidak ditandai terkirim, jadi tetap akan dikirim setelah email
+diaktifkan (selama masih dalam jangka waktunya).
+
+## Faktur PDF
+
+Setiap pembayaran yang lunas otomatis mendapat nomor faktur berurutan
+(`INV-2026-000001`, dan seterusnya). Admin pelanggan bisa mengunduh fakturnya di
+_Pengaturan → Paket & tagihan → Riwayat pembayaran → Unduh PDF_.
+
+Data penjual di faktur diambil dari environment variable:
+
+| Variabel                  | Contoh                                                                   |
+| ------------------------- | ------------------------------------------------------------------------ |
+| `BILLING_COMPANY_NAME`    | `PT Contoh Teknologi Indonesia` (default: nama brand)                    |
+| `BILLING_COMPANY_ADDRESS` | `Jl. Sudirman No. 1\|Jakarta Selatan 12190` (pisahkan baris dengan `\|`) |
+| `BILLING_COMPANY_TAX_ID`  | NPWP, dicetak jika diisi                                                 |
+| `BILLING_INVOICE_NOTE`    | misalnya `Harga sudah termasuk PPN 11%.`                                 |
+
+Faktur ini adalah bukti pembayaran, **bukan e-Faktur pajak (Coretax/DJP)**.
+Jika Anda PKP dan pelanggan meminta Faktur Pajak, terbitkan lewat sistem DJP.
+
+## Syarat & Ketentuan dan Kebijakan Privasi
+
+Halaman publik `/terms` dan `/privacy` tersedia dalam Bahasa Indonesia, atau
+bahasa Inggris untuk locale lain. Tautannya muncul di footer dan di form
+pendaftaran. Isinya mengacu pada UU PDP No. 27/2022, kebijakan WhatsApp Business,
+dan alur pembayaran Midtrans, dan memakai `BILLING_COMPANY_NAME`,
+`BILLING_COMPANY_ADDRESS`, `NEXT_PUBLIC_SUPPORT_EMAIL`, serta
+`LEGAL_EFFECTIVE_DATE`.
+
+Untuk Meta App Review, isi di _App Settings → Basic_:
+
+- **Privacy Policy URL**: `https://<domain-anda>/privacy`
+- **Terms of Service URL**: `https://<domain-anda>/terms`
+- **User data deletion** → _Data deletion instructions URL_:
+  `https://<domain-anda>/privacy#hapus-data`
+
+> **Penting:** teks ini adalah _template_, bukan nasihat hukum. Minta konsultan
+> hukum meninjaunya sebelum dipakai, terutama bagian batasan tanggung jawab,
+> refund, dan transfer data ke luar negeri. Isinya bisa diubah di
+> `src/components/marketing/legal-content.ts`.
+
 ## Yang belum termasuk
 
-- **Faktur PDF / e-Faktur pajak.** Riwayat pembayaran tampil di aplikasi, dan
-  bukti pembayaran dikirim oleh Midtrans.
+- **e-Faktur pajak (Coretax/DJP).** Aplikasi hanya membuat faktur PDF sebagai
+  bukti pembayaran.
 - **Refund dan chargeback** tidak memengaruhi langganan secara otomatis.
   Tangani manual lewat panel admin.

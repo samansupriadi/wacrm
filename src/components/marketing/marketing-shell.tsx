@@ -49,6 +49,14 @@ export async function MarketingShell({ children }: { children: ReactNode }) {
           <p>
             © {new Date().getFullYear()} {name}. {t('rights')}
           </p>
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            <Link href="/terms" className="hover:text-foreground">
+              {t('terms')}
+            </Link>
+            <Link href="/privacy" className="hover:text-foreground">
+              {t('privacy')}
+            </Link>
+          </div>
           {email && (
             <a href={`mailto:${email}`} className="hover:text-foreground">
               {email}

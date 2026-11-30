@@ -19,6 +19,7 @@ export interface BillingInvoice {
   amount_idr: number;
   status: 'pending' | 'paid' | 'failed' | 'expired' | 'canceled';
   order_id: string;
+  invoice_number: string | null;
   redirect_url: string | null;
   payment_type: string | null;
   paid_at: string | null;

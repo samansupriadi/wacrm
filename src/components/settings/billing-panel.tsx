@@ -351,6 +351,11 @@ export function BillingPanel() {
                       </td>
                       <td className="text-foreground px-3 py-2">
                         {tInvoice(inv.status)}
+                        {inv.invoice_number && (
+                          <span className="text-muted-foreground block text-xs">
+                            {inv.invoice_number}
+                          </span>
+                        )}
                       </td>
                       <td className="px-3 py-2 text-right">
                         {inv.status === 'pending' && inv.redirect_url && (
@@ -359,6 +364,14 @@ export function BillingPanel() {
                             className="text-primary font-medium hover:underline"
                           >
                             {t('payNow')}
+                          </a>
+                        )}
+                        {inv.status === 'paid' && inv.invoice_number && (
+                          <a
+                            href={`/api/billing/invoices/${inv.id}/pdf`}
+                            className="text-primary font-medium hover:underline"
+                          >
+                            {t('downloadPdf')}
                           </a>
                         )}
                       </td>
