@@ -12,6 +12,10 @@ services:
         NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}
         NEXT_PUBLIC_APP_LOCALE: ${NEXT_PUBLIC_APP_LOCALE:-en}
+        NEXT_PUBLIC_APP_NAME: ${NEXT_PUBLIC_APP_NAME:-}
+        NEXT_PUBLIC_SUPPORT_EMAIL: ${NEXT_PUBLIC_SUPPORT_EMAIL:-}
+        NEXT_PUBLIC_META_APP_ID: ${NEXT_PUBLIC_META_APP_ID:-}
+        NEXT_PUBLIC_META_EMBEDDED_SIGNUP_CONFIG_ID: ${NEXT_PUBLIC_META_EMBEDDED_SIGNUP_CONFIG_ID:-}
     # Runtime (server-only) secrets come from .env.local; they are
     # never baked into the image.
     env_file:
@@ -38,3 +42,22 @@ services:
       timeout: 5s
       retries: 3
       start_period: 15s
+
+  # Built-in scheduler — calls the cron endpoints on the app container so
+  # no external (paid) scheduler is needed. Every minute: automation Wait
+  # steps + flows; every hour: billing reminders / checkout cleanup.
+  # Idle until AUTOMATION_CRON_SECRET is set (the endpoints answer 503).
+  # Disable with: docker compose up --scale cron=0
+  cron:
+    image: alpine:3.20
+    env_file:
+      - .env.local
+    environment:
+      APP_URL: http://app:3000
+    entrypoint: ['/bin/sh', '/scripts/cron.sh']
+    volumes:
+      - ./scripts/cron.sh:/scripts/cron.sh:ro
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped

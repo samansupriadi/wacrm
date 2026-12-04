@@ -37,8 +37,9 @@ is included.
   build time**. They are passed as Docker build args by
   `docker-compose.yml`. If you change any of them, rebuild:
   `docker compose --env-file .env.local up --build -d`. This includes
-  `NEXT_PUBLIC_APP_LOCALE` (`en | ko | pt | es`), so the UI language is
-  fixed per image.
+  `NEXT_PUBLIC_APP_LOCALE` (`en | ko | pt | es | id`),
+  `NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_SUPPORT_EMAIL` and the
+  `NEXT_PUBLIC_META_*` Embedded Signup ids, so they are fixed per image.
 - Everything else (`SUPABASE_SERVICE_ROLE_KEY`, `ENCRYPTION_KEY`,
   `META_APP_SECRET`, …) is read at **runtime** from `.env.local` via
   `env_file` and is never baked into the image — safe to change with
@@ -68,9 +69,12 @@ docker run -d --env-file .env.local -e PORT=3000 -p 3000:3000 wacrm
   Attachment Storage; attachments received while it's off become
   unviewable once Meta drops them. Files over 16 MB (the bucket's
   limit) are never copied.
-- Nothing inside the container is scheduled. If you use automation
-  Wait steps or flows, point an external scheduler at
-  `GET /api/automations/cron` and `GET /api/flows/cron` on this
-  deployment, sending the shared secret in the `x-cron-secret` header
-  (`AUTOMATION_CRON_SECRET`, see `.env.local.example`). Both return
-  503 until that variable is set.
+- Scheduling is built in: the `cron` service in `docker-compose.yml`
+  calls `GET /api/automations/cron` and `GET /api/flows/cron` every
+  minute and `GET /api/billing/cron` every hour with the
+  `x-cron-secret` header (`AUTOMATION_CRON_SECRET`). It stays idle
+  until that variable is set; disable it with `--scale cron=0` if you
+  schedule those endpoints elsewhere.
+- Full single-server install with self-hosted Supabase, automatic
+  HTTPS (Caddy), migrations and backups: [self-host.md](./self-host.md)
+  (Bahasa Indonesia).

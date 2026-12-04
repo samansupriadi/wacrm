@@ -27,7 +27,8 @@ This fork adds plans, usage limits, Midtrans checkout, a platform-admin
 panel, a public landing + pricing page, configurable branding
 (`NEXT_PUBLIC_APP_NAME`) and a full Indonesian UI
 (`NEXT_PUBLIC_APP_LOCALE=id`). Setup guide (Bahasa Indonesia):
-[docs/saas.md](./docs/saas.md).
+[docs/saas.md](./docs/saas.md); single-server install with
+self-hosted Supabase: [docs/self-host.md](./docs/self-host.md).
 
 ## What you get out of the box
 

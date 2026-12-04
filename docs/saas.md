@@ -29,6 +29,9 @@ landing page, halaman harga, branding, dan Bahasa Indonesia.
   terkirim: inbox, broadcast, flow, automation, dan balasan AI berhenti
   sampai akun dipulihkan.
 
+> Mau memasang semuanya di server sendiri (Supabase self-hosted, HTTPS
+> gratis, cron, backup)? Ikuti [self-host.md](./self-host.md).
+
 ## Langkah setup
 
 ### 1. Jalankan migrasi database
