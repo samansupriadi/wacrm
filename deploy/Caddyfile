@@ -1,0 +1,17 @@
+# Caddy — HTTPS for the app and the self-hosted Supabase API, with free,
+# auto-renewing Let's Encrypt certificates. Both domains must point (DNS
+# A record) at this server before the first start.
+#
+#   APP_DOMAIN       e.g. app.kontakku.id  → this app
+#   SUPABASE_DOMAIN  e.g. api.kontakku.id  → Supabase gateway (REST, Auth,
+#                    Realtime, Storage; Studio dashboard behind basic auth)
+
+{$APP_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:3000
+}
+
+{$SUPABASE_DOMAIN} {
+	reverse_proxy api-gw:8000
+	header -server
+}

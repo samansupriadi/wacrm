@@ -1,0 +1,43 @@
+# Production override: put Caddy (automatic HTTPS) in front of the app and
+# of a self-hosted Supabase running on the same server.
+#
+#   docker compose --env-file .env.local \
+#     -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d --build
+#
+# Requires in .env.local: APP_DOMAIN, SUPABASE_DOMAIN (see docs/self-host.md).
+# Supabase must already be running (its Docker network `supabase_default`
+# is joined so Caddy can reach the `api-gw` service by name).
+
+services:
+  app:
+    # Only Caddy talks to the app; don't publish port 3000 publicly.
+    ports: !reset []
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?set APP_DOMAIN in .env.local}
+      SUPABASE_DOMAIN: ${SUPABASE_DOMAIN:?set SUPABASE_DOMAIN in .env.local}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - default
+      - supabase
+    depends_on:
+      - app
+
+networks:
+  supabase:
+    name: supabase_default
+    external: true
+
+volumes:
+  caddy_data:
+  caddy_config:
