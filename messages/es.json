@@ -42,7 +42,13 @@
     "menuProfile": "Perfil",
     "menuSettings": "Configuración",
     "menuSignOut": "Cerrar sesión",
-    "platformAdmin": "Platform admin"
+    "platformAdmin": "Platform admin",
+    "help": "Help",
+    "groups": {
+      "main": "Overview",
+      "crm": "CRM",
+      "engage": "Engage"
+    }
   },
   "Header": {
     "dashboard": "Panel",
@@ -60,7 +66,8 @@
     "menuProfile": "Perfil",
     "menuSettings": "Configuración",
     "menuSignOut": "Cerrar sesión",
-    "platformAdmin": "Platform admin"
+    "platformAdmin": "Platform admin",
+    "help": "Help"
   },
   "ModeToggle": {
     "switchMode": "Cambiar al modo {mode}"
@@ -328,6 +335,33 @@
         "days": "{value} d {remainder} h",
         "daysOnly": "{value} d"
       }
+    },
+    "connectHero": {
+      "title": "Connect your WhatsApp Business",
+      "subtitle": "Start replying to customers, sending broadcasts and automating support in minutes — on Meta's official WhatsApp Cloud API.",
+      "perks": {
+        "official": {
+          "title": "Official & safe",
+          "desc": "Meta's WhatsApp Business Platform — no risk of bans from unofficial tools."
+        },
+        "features": {
+          "title": "Everything in one place",
+          "desc": "Shared inbox, templates, broadcasts, automations, chatbot and AI."
+        },
+        "support": {
+          "title": "Local support",
+          "desc": "Help in Bahasa Indonesia whenever you get stuck."
+        }
+      },
+      "stepsTitle": "Connect in 3 steps",
+      "steps": {
+        "one": "Click “Connect WhatsApp”",
+        "two": "Sign in with your Facebook Business account",
+        "three": "Choose or add your number, then authorise"
+      },
+      "button": "Connect WhatsApp",
+      "askAdmin": "Ask your account owner or an admin to connect WhatsApp.",
+      "duration": "Takes about 2 minutes"
     }
   },
   "Inbox": {
@@ -3208,7 +3242,38 @@
     "cancel": "Cancel",
     "save": "Save",
     "saved": "Saved",
-    "saveFailed": "Couldn't save changes."
+    "saveFailed": "Couldn't save changes.",
+    "announcements": {
+      "title": "Announcements",
+      "new": "New announcement",
+      "empty": "No announcements yet. They appear as a banner on every customer's dashboard.",
+      "window": "{start} → {end}",
+      "levels": {
+        "info": "Info",
+        "warning": "Warning",
+        "success": "Success"
+      },
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirmDelete": "Delete “{title}”?",
+      "newTitle": "New announcement",
+      "editTitle": "Edit announcement",
+      "fieldTitle": "Title",
+      "fieldBody": "Message (optional)",
+      "fieldLinkUrl": "Link (optional)",
+      "fieldLinkLabel": "Link text",
+      "linkPlaceholder": "https://… or /settings",
+      "fieldLevel": "Type",
+      "fieldStarts": "Show from",
+      "fieldEnds": "Show until",
+      "windowHint": "Leave “Show from” empty to start now, and “Show until” empty to keep it up until you deactivate it.",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "Saved",
+      "saveFailed": "Couldn't save the announcement."
+    }
   },
   "Landing": {
     "metaTitle": "WhatsApp CRM for growing teams",
@@ -3327,5 +3392,55 @@
     "contents": "Contents",
     "seeTerms": "Read our Terms of Service",
     "seePrivacy": "Read our Privacy Policy"
+  },
+  "Announcements": {
+    "learnMore": "Learn more",
+    "dismiss": "Dismiss"
+  },
+  "Help": {
+    "title": "Help & support",
+    "description": "Answers to common questions, and how to reach us.",
+    "whatsappTitle": "Chat on WhatsApp",
+    "whatsappDesc": "Fastest way to reach our team during business hours.",
+    "whatsappAction": "Open WhatsApp",
+    "whatsappPrefill": "Hi, I need help with my account.",
+    "emailTitle": "Email",
+    "emailAction": "Send email",
+    "docsTitle": "Documentation",
+    "docsDesc": "Step-by-step guides for every feature.",
+    "docsAction": "Open docs",
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "connect": {
+        "q": "How do I connect my WhatsApp number?",
+        "a": "Go to Settings → WhatsApp and click Connect WhatsApp, then follow the Facebook pop-up. You can also paste your Phone Number ID and access token manually on the same page."
+      },
+      "template": {
+        "q": "Why do I need message templates?",
+        "a": "WhatsApp only allows business-initiated messages through templates approved by Meta. Create them under Settings → Templates; approval usually takes minutes to a few hours."
+      },
+      "window": {
+        "q": "What is the 24-hour window?",
+        "a": "After a customer messages you, you can reply freely for 24 hours. Outside that window you can only send an approved template."
+      },
+      "broadcast": {
+        "q": "Why did some broadcast messages fail?",
+        "a": "Common causes: the template isn't approved, the number isn't on WhatsApp, the customer blocked you, or Meta's daily messaging limit for your number was reached. Open the broadcast to see the reason per recipient."
+      },
+      "billing": {
+        "q": "How do plans and payment work?",
+        "a": "Choose a plan under Settings → Plan & billing and pay with QRIS, bank transfer, e-wallet or card. Your plan activates automatically once payment settles. WhatsApp conversation fees are billed by Meta separately."
+      },
+      "team": {
+        "q": "How do I add teammates?",
+        "a": "Settings → Team members → Invite. Choose a role (admin, agent or viewer) and share the invitation link."
+      }
+    },
+    "linksTitle": "Quick links",
+    "linkWhatsapp": "WhatsApp settings",
+    "linkTemplates": "Templates",
+    "linkBilling": "Plan & billing",
+    "linkTerms": "Terms of Service",
+    "linkPrivacy": "Privacy Policy"
   }
 }

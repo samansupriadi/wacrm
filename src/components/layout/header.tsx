@@ -28,6 +28,7 @@ const pageTitles: Record<string, string> = {
   "/automations": "automations",
   "/settings": "settings",
   "/admin": "platformAdmin",
+  "/help": "help",
 };
 
 function getPageTitleKey(pathname: string): string {

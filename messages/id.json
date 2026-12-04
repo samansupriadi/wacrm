@@ -42,7 +42,13 @@
     "menuProfile": "Profil",
     "menuSettings": "Pengaturan",
     "menuSignOut": "Keluar",
-    "platformAdmin": "Admin platform"
+    "platformAdmin": "Admin platform",
+    "help": "Bantuan",
+    "groups": {
+      "main": "Utama",
+      "crm": "CRM",
+      "engage": "Pemasaran"
+    }
   },
   "Header": {
     "dashboard": "Dasbor",
@@ -60,7 +66,8 @@
     "menuProfile": "Profil",
     "menuSettings": "Pengaturan",
     "menuSignOut": "Keluar",
-    "platformAdmin": "Admin platform"
+    "platformAdmin": "Admin platform",
+    "help": "Bantuan"
   },
   "ModeToggle": {
     "switchMode": "Beralih ke mode {mode}"
@@ -328,6 +335,33 @@
         "days": "{value} hr {remainder} jam",
         "daysOnly": "{value} hr"
       }
+    },
+    "connectHero": {
+      "title": "Hubungkan WhatsApp Business Anda",
+      "subtitle": "Mulai balas pelanggan, kirim broadcast, dan otomasi layanan dalam hitungan menit — dengan WhatsApp Cloud API resmi dari Meta.",
+      "perks": {
+        "official": {
+          "title": "Resmi & aman",
+          "desc": "WhatsApp Business Platform resmi dari Meta — tanpa risiko nomor diblokir seperti tools tidak resmi."
+        },
+        "features": {
+          "title": "Semua dalam satu tempat",
+          "desc": "Kotak masuk tim, template, broadcast, otomasi, chatbot, dan AI."
+        },
+        "support": {
+          "title": "Dukungan lokal",
+          "desc": "Bantuan dalam Bahasa Indonesia kapan pun Anda butuh."
+        }
+      },
+      "stepsTitle": "Hubungkan dalam 3 langkah",
+      "steps": {
+        "one": "Klik tombol “Hubungkan WhatsApp”",
+        "two": "Masuk dengan akun Facebook Business",
+        "three": "Pilih atau tambahkan nomor, lalu izinkan akses"
+      },
+      "button": "Hubungkan WhatsApp",
+      "askAdmin": "Minta pemilik akun atau admin untuk menghubungkan WhatsApp.",
+      "duration": "Hanya sekitar 2 menit"
     }
   },
   "Inbox": {
@@ -3208,7 +3242,38 @@
     "cancel": "Batal",
     "save": "Simpan",
     "saved": "Tersimpan",
-    "saveFailed": "Gagal menyimpan perubahan."
+    "saveFailed": "Gagal menyimpan perubahan.",
+    "announcements": {
+      "title": "Pengumuman",
+      "new": "Pengumuman baru",
+      "empty": "Belum ada pengumuman. Pengumuman tampil sebagai banner di dasbor semua pelanggan.",
+      "window": "{start} → {end}",
+      "levels": {
+        "info": "Info",
+        "warning": "Peringatan",
+        "success": "Kabar baik"
+      },
+      "activate": "Aktifkan",
+      "deactivate": "Nonaktifkan",
+      "edit": "Ubah",
+      "delete": "Hapus",
+      "confirmDelete": "Hapus “{title}”?",
+      "newTitle": "Pengumuman baru",
+      "editTitle": "Ubah pengumuman",
+      "fieldTitle": "Judul",
+      "fieldBody": "Pesan (opsional)",
+      "fieldLinkUrl": "Tautan (opsional)",
+      "fieldLinkLabel": "Teks tautan",
+      "linkPlaceholder": "https://… atau /settings",
+      "fieldLevel": "Jenis",
+      "fieldStarts": "Tampil mulai",
+      "fieldEnds": "Tampil sampai",
+      "windowHint": "Kosongkan “Tampil mulai” untuk langsung tampil, dan “Tampil sampai” agar tetap tampil sampai dinonaktifkan.",
+      "cancel": "Batal",
+      "save": "Simpan",
+      "saved": "Tersimpan",
+      "saveFailed": "Gagal menyimpan pengumuman."
+    }
   },
   "Landing": {
     "metaTitle": "CRM WhatsApp untuk tim yang berkembang",
@@ -3327,5 +3392,55 @@
     "contents": "Daftar isi",
     "seeTerms": "Baca Syarat & Ketentuan kami",
     "seePrivacy": "Baca Kebijakan Privasi kami"
+  },
+  "Announcements": {
+    "learnMore": "Selengkapnya",
+    "dismiss": "Tutup"
+  },
+  "Help": {
+    "title": "Bantuan & dukungan",
+    "description": "Jawaban untuk pertanyaan umum, dan cara menghubungi kami.",
+    "whatsappTitle": "Chat via WhatsApp",
+    "whatsappDesc": "Cara tercepat menghubungi tim kami di jam kerja.",
+    "whatsappAction": "Buka WhatsApp",
+    "whatsappPrefill": "Halo, saya butuh bantuan untuk akun saya.",
+    "emailTitle": "Email",
+    "emailAction": "Kirim email",
+    "docsTitle": "Dokumentasi",
+    "docsDesc": "Panduan langkah demi langkah untuk setiap fitur.",
+    "docsAction": "Buka dokumentasi",
+    "faqTitle": "Pertanyaan yang sering diajukan",
+    "faq": {
+      "connect": {
+        "q": "Bagaimana cara menghubungkan nomor WhatsApp?",
+        "a": "Buka Pengaturan → WhatsApp, klik Hubungkan WhatsApp, lalu ikuti popup Facebook. Anda juga bisa memasukkan Phone Number ID dan access token secara manual di halaman yang sama."
+      },
+      "template": {
+        "q": "Kenapa harus pakai template pesan?",
+        "a": "WhatsApp hanya mengizinkan pesan yang dimulai oleh bisnis lewat template yang disetujui Meta. Buat di Pengaturan → Template; persetujuan biasanya beberapa menit hingga beberapa jam."
+      },
+      "window": {
+        "q": "Apa itu jendela 24 jam?",
+        "a": "Setelah pelanggan mengirim pesan, Anda bebas membalas selama 24 jam. Di luar jendela itu, Anda hanya bisa mengirim template yang sudah disetujui."
+      },
+      "broadcast": {
+        "q": "Kenapa sebagian pesan broadcast gagal?",
+        "a": "Penyebab umum: template belum disetujui, nomor tidak terdaftar di WhatsApp, pelanggan memblokir Anda, atau batas pesan harian Meta untuk nomor Anda tercapai. Buka detail broadcast untuk melihat alasan per penerima."
+      },
+      "billing": {
+        "q": "Bagaimana paket dan pembayaran bekerja?",
+        "a": "Pilih paket di Pengaturan → Paket & tagihan dan bayar via QRIS, transfer bank, e-wallet, atau kartu. Paket aktif otomatis setelah pembayaran berhasil. Biaya percakapan WhatsApp ditagih terpisah oleh Meta."
+      },
+      "team": {
+        "q": "Bagaimana menambah anggota tim?",
+        "a": "Pengaturan → Anggota tim → Undang. Pilih peran (admin, agen, atau pengamat) lalu bagikan tautan undangannya."
+      }
+    },
+    "linksTitle": "Tautan cepat",
+    "linkWhatsapp": "Pengaturan WhatsApp",
+    "linkTemplates": "Template",
+    "linkBilling": "Paket & tagihan",
+    "linkTerms": "Syarat & Ketentuan",
+    "linkPrivacy": "Kebijakan Privasi"
   }
 }
