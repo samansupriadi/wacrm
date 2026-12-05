@@ -3315,6 +3315,64 @@
       "colCode": "Code",
       "colReferred": "Referred",
       "colEarned": "Earned"
+    },
+    "metaSetup": {
+      "title": "Meta connection (one-time setup)",
+      "description": "{done} of {total} required steps done. Do this once as the platform owner — afterwards customers only connect their own numbers.",
+      "lastWhatsApp": "Last WhatsApp message received",
+      "lastSocial": "Last Instagram/Messenger message received",
+      "never": "never",
+      "optional": "optional",
+      "notSet": "not set on the server",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyFailed": "Couldn't copy.",
+      "reveal": "Show / hide",
+      "fields": {
+        "appDomain": "App domain",
+        "privacyUrl": "Privacy Policy URL",
+        "termsUrl": "Terms of Service URL",
+        "dataDeletionUrl": "Data deletion instructions URL",
+        "callbackUrl": "Callback URL",
+        "verifyToken": "Verify token"
+      },
+      "steps": {
+        "createApp": {
+          "title": "Create a Meta App",
+          "body": "In Meta for Developers: Create App → use case \"Connect with customers through WhatsApp\" → choose your business portfolio.\nThen put the App ID in .env.local as NEXT_PUBLIC_META_APP_ID and rebuild — this page will then link straight into your app.",
+          "link": "Open Meta for Developers"
+        },
+        "appSecret": {
+          "title": "Put the App Secret and verify token on the server",
+          "body": "App settings → Basic → App secret → Show. Paste it into .env.local as META_APP_SECRET (never into chat), then run: docker compose up -d.\nMETA_WEBHOOK_VERIFY_TOKEN must also be set (scripts/gen-secrets.mjs creates one).",
+          "link": "Open App settings → Basic"
+        },
+        "basicSettings": {
+          "title": "Fill in the app's basic settings",
+          "body": "App settings → Basic: paste these values, choose a category and an app icon, then Save. Meta needs them before the app can go live or pass App Review.",
+          "link": "Open App settings → Basic"
+        },
+        "whatsappWebhook": {
+          "title": "Register the WhatsApp webhook",
+          "body": "WhatsApp use case → Configuration (or Step 2. Production setup) → Webhook → Edit: paste the callback URL and verify token, click Verify and save, then Subscribe the \"messages\" field.\nDone when a message from a customer shows up below as \"last message received\".",
+          "link": "Open the WhatsApp use case"
+        },
+        "testNumber": {
+          "title": "Connect a number to an account",
+          "body": "API Setup / Step 1. Try it out: copy the Phone number ID and WhatsApp Business Account ID, generate an access token, and enter them under Settings → WhatsApp in your own account.\nThe free +1 555 test number cannot message Indonesian numbers (error 130497) — register a real number under Step 2. Production setup to send.",
+          "link": "Open API Setup"
+        },
+        "socialWebhook": {
+          "title": "Instagram & Messenger webhooks",
+          "body": "Add the Messenger and Instagram products. In each product's Webhooks section paste this callback URL and the same verify token; subscribe \"messages\" (and \"messaging_postbacks\" for Messenger).",
+          "link": "Open the app's use cases"
+        },
+        "techProvider": {
+          "title": "One-click \"Connect WhatsApp\" for customers (Tech Provider)",
+          "body": "1) Verify your business portfolio (Business settings → Security Center).\n2) In the app dashboard click \"Become a Tech Provider\" and finish the steps.\n3) Facebook Login for Business → Configurations → create a \"WhatsApp Embedded Signup\" configuration.\n4) Put its Configuration ID in .env.local as NEXT_PUBLIC_META_EMBEDDED_SIGNUP_CONFIG_ID and rebuild. Customers then get the \"Connect WhatsApp\" button.",
+          "link": "Open Business verification"
+        }
+      }
     }
   },
   "Landing": {
