@@ -2171,7 +2171,7 @@
     },
     "apiKeys": {
       "title": "Claves de API",
-      "description": "Las claves autentican la API REST pública (<apiCode>/api/v1</apiCode>) para que construyas tus propias automatizaciones. Envíalas como <headerCode>Authorization: Bearer &lt;key&gt;</headerCode>.",
+      "description": "Las claves autentican la API REST pública (<apiCode>/api/v1</apiCode>) para que construyas tus propias automatizaciones. Envíalas como <headerCode>Authorization: Bearer API_KEY</headerCode>.",
       "newApiKey": "Nueva clave de API",
       "noApiKeys": "Aún no hay claves de API.",
       "createOneHint": "Haz clic en <bold>Nueva clave de API</bold> para crear una.",
@@ -2205,7 +2205,12 @@
       "newKeyTitle": "Nueva clave de API",
       "newKeyDesc": "Nómbrala según la integración que la usará y concede solo los alcances que necesite.",
       "done": "Listo",
-      "networkError": "No se pudo conectar con el servidor"
+      "networkError": "No se pudo conectar con el servidor",
+      "restBaseUrl": "REST API base URL",
+      "mcpUrl": "MCP server URL",
+      "copyUrl": "Copy URL",
+      "urlCopied": "URL copied.",
+      "mcpHint": "Add the MCP URL as a custom connector in Claude, ChatGPT or another MCP client, with header Authorization: Bearer API_KEY. The tools available follow the key’s scopes."
     },
     "deals": {
       "title": "Negocios y moneda",
@@ -3826,7 +3831,138 @@
       "noInstagram": "This Page has no Instagram professional account linked.",
       "captionBriefRequired": "Describe the post or write a caption first.",
       "aiKeyUnreadable": "The saved AI key can't be read — re-enter it under AI agent.",
-      "aiNotConfigured": "Set up your AI agent (provider and key) first."
+      "aiNotConfigured": "Set up your AI agent (provider and key) first.",
+      "commentNotFound": "Comment not found.",
+      "accountDisconnected": "The social account for this comment is no longer connected.",
+      "replyInvalid": "Write a reply (up to 2000 characters).",
+      "metaRejected": "Meta request failed: {message}"
+    },
+    "nav": {
+      "posts": "Posts",
+      "comments": "Comments",
+      "analytics": "Analytics",
+      "link": "Link in bio"
+    },
+    "comments": {
+      "title": "Comments",
+      "description": "Comments on the Facebook and Instagram posts published from here — reply, hide, or mark done.",
+      "syncNow": "Sync now",
+      "syncFailed": "Couldn't sync comments.",
+      "syncPartial": "{synced} posts synced, {failed} failed: {reason}",
+      "synced": "{count} posts synced.",
+      "loadFailed": "Couldn't load comments.",
+      "actionFailed": "Action failed.",
+      "replied": "Reply sent.",
+      "filter": {
+        "new": "New",
+        "done": "Done",
+        "all": "All"
+      },
+      "platform": {
+        "all": "All",
+        "facebook": "Facebook",
+        "instagram": "Instagram"
+      },
+      "emptyNew": "No new comments.",
+      "empty": "No comments yet.",
+      "emptyHint": "Comments on posts from the last 30 days sync automatically about every 15 minutes. Telegram isn't supported.",
+      "someone": "Someone",
+      "hidden": "Hidden",
+      "done": "Done",
+      "onPost": "On post",
+      "openPost": "Open post",
+      "replyPlaceholder": "Write a reply…",
+      "send": "Send",
+      "suggest": "AI suggestion",
+      "cancel": "Cancel",
+      "reply": "Reply",
+      "hide": "Hide",
+      "unhide": "Unhide",
+      "markDone": "Mark done",
+      "reopen": "Reopen"
+    },
+    "analytics": {
+      "title": "Analytics",
+      "description": "How the posts published from here are doing.",
+      "lastDays": "{days} days",
+      "metric": {
+        "posts": "Posts published",
+        "likes": "Likes",
+        "comments": "Comments",
+        "shares": "Shares",
+        "reach": "Reach"
+      },
+      "statusLine": "{published} published · {partial} partial · {failed} failed",
+      "lastSync": "metrics updated {when}",
+      "neverSynced": "metrics not synced yet",
+      "empty": "No posts published in this period.",
+      "platform": "Platform",
+      "platformName": {
+        "facebook": "Facebook Page",
+        "instagram": "Instagram",
+        "telegram": "Telegram"
+      },
+      "topPosts": "Top posts",
+      "noMetrics": "No metrics yet — wait for the next sync.",
+      "post": "Post",
+      "openPost": "Open post",
+      "mediaOnly": "(media only)",
+      "footnote": "Facebook and Instagram metrics refresh automatically for posts from the last 30 days. Reach needs insights permission; Telegram provides no statistics."
+    },
+    "bio": {
+      "title": "Link in bio",
+      "description": "One page with all your links — put it in your Instagram, TikTok or any bio.",
+      "copyLink": "Copy link",
+      "copied": "Link copied.",
+      "open": "Open",
+      "save": "Save",
+      "saved": "Link in bio saved.",
+      "saveFailed": "Couldn't save.",
+      "adminOnly": "Only admins can edit the link in bio.",
+      "published": "Live",
+      "publishedHint": "When off, the page can't be opened publicly.",
+      "slug": "Address",
+      "slugHint": "Lowercase letters, numbers and dashes (3–40 characters).",
+      "name": "Name",
+      "bioLabel": "Short description",
+      "avatar": "Profile picture",
+      "pickImage": "Choose",
+      "theme": "Theme",
+      "themes": {
+        "violet": "Violet",
+        "emerald": "Green",
+        "rose": "Pink",
+        "amber": "Orange",
+        "slate": "Dark"
+      },
+      "whatsappTitle": "WhatsApp button",
+      "whatsappNumber": "WhatsApp number",
+      "whatsappText": "Opening message",
+      "whatsappTextPlaceholder": "Hi, I'd like to ask…",
+      "whatsappHint": "Visitors chat this number directly and land in your Inbox. Leave empty to hide the button.",
+      "links": "Links",
+      "addLink": "Add link",
+      "noLinks": "No links yet.",
+      "linkTitle": "Button title",
+      "clicks": "{count} clicks",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "removeLink": "Remove link",
+      "views": "Views",
+      "totalClicks": "Total clicks",
+      "preview": "Preview",
+      "tip": "Use this link in your social media bio. Every button click is counted.",
+      "imageOnly": "Choose an image.",
+      "errors": {
+        "badRequest": "Incomplete data.",
+        "slugInvalid": "The address may only contain lowercase letters, numbers and dashes (3–40 characters).",
+        "titleRequired": "Enter a page name.",
+        "linkInvalid": "Every link needs a title and a valid http(s) address.",
+        "tooManyLinks": "Up to 30 links.",
+        "avatarInvalid": "The profile picture address isn't valid.",
+        "whatsappInvalid": "That WhatsApp number isn't valid.",
+        "slugTaken": "This address is taken. Choose another."
+      }
     }
   }
 }

@@ -195,6 +195,13 @@ export const RATE_LIMITS = {
   whatsappHealth: { limit: 30, windowMs: 60_000 },
   whatsappMedia: { limit: 240, windowMs: 60_000 },
   automationTrigger: { limit: 30, windowMs: 60_000 },
+  /** "Sync now" on social comments, per account — each call fans out
+   *  to several Graph API requests. */
+  socialSync: { limit: 4, windowMs: 60_000 },
+  /** Comment reply / hide, per user. */
+  socialEngage: { limit: 60, windowMs: 60_000 },
+  /** Public link-in-bio view/click counting, per IP. */
+  bioHit: { limit: 60, windowMs: 60_000 },
 } as const;
 
 /** Test-only helper. Clears the in-memory state so unit tests don't

@@ -29,9 +29,9 @@ export type PublishOutcome =
   | { status: 'published'; externalId: string; permalink: string | null }
   | { status: 'processing'; containerId: string };
 
-type Fetch = typeof fetch;
+export type Fetch = typeof fetch;
 
-async function graphPost<T>(
+export async function graphPost<T>(
   path: string,
   token: string,
   body: Record<string, unknown>,
@@ -49,7 +49,7 @@ async function graphPost<T>(
   return readGraph<T>(res);
 }
 
-async function graphGet<T>(
+export async function graphGet<T>(
   path: string,
   token: string,
   query: Record<string, string>,
