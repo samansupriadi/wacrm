@@ -203,14 +203,29 @@ channel/grup Telegram. Ada tiga tampilan: **Kalender**, **Posting** (riwayat dan
 hasil per akun, beserta tautannya), dan **Ide** (draf yang belum dijadwalkan).
 Caption bisa ditulis dengan AI memakai key dari menu Agen AI.
 
+Tab lain di menu yang sama:
+
+- **Komentar**: komentar dari posting Facebook/Instagram yang diterbitkan dari
+  sini (30 hari terakhir). Bisa dibalas (dengan saran AI), disembunyikan, atau
+  ditandai selesai. Disinkronkan oleh cron kira-kira tiap 15 menit, atau lewat
+  tombol **Sinkronkan sekarang**.
+- **Analitik**: suka, komentar, dibagikan, dan jangkauan per platform serta
+  posting teratas (7/30/90 hari).
+- **Link bio**: satu halaman publik `https://<domain>/l/<alamat>` berisi tombol
+  link dan tombol WhatsApp. Jumlah kunjungan dan klik dihitung.
+
 Setup sekali di Meta App (aplikasi yang sama dengan WhatsApp):
 
 1. Tambahkan use case **Manage everything on your Page** dan **Instagram API
    with Facebook Login**.
 2. App Review: izin `pages_show_list`, `pages_read_engagement`,
    `pages_manage_posts`, `instagram_basic`, `instagram_content_publish`, dan
-   `business_management`. Sebelum disetujui, izin ini hanya berlaku untuk
-   akun yang punya peran di app (admin/developer/tester).
+   `business_management`. Untuk Komentar dan Analitik tambahkan
+   `pages_read_user_content`, `pages_manage_engagement`, `read_insights`,
+   `instagram_manage_comments`, dan `instagram_manage_insights`. Sebelum
+   disetujui, izin ini hanya berlaku untuk akun yang punya peran di app
+   (admin/developer/tester). Akun yang sudah terhubung sebelum izin baru
+   ditambahkan perlu dihubungkan ulang lewat dialog **Akun**.
 3. Pastikan cron berjalan. `scripts/cron.sh` memanggil `/api/social/cron` setiap
    menit untuk menerbitkan posting terjadwal dan menyelesaikan video Instagram.
 
@@ -227,6 +242,11 @@ Catatan:
   diproses Meta beberapa menit (status "Sedang terbit").
 - Posting juga bisa dibuat lewat REST API (`GET /api/v1/social/accounts`,
   `GET|POST /api/v1/social/posts`, scope `social:read` / `social:write`).
+- **MCP**: `https://<domain>/api/mcp` (Streamable HTTP, header
+  `Authorization: Bearer <API key>`). Claude, ChatGPT, atau agent lain bisa
+  memakai tool `list_social_accounts`, `list_social_posts`,
+  `create_social_post`, `get_social_analytics`, dan `search_contacts`. Tool yang
+  tampil mengikuti scope API key.
 - TikTok, YouTube, LinkedIn, X, dan Threads belum didukung. Tiap platform butuh
   developer app dan review sendiri.
 

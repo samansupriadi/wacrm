@@ -2171,7 +2171,7 @@
     },
     "apiKeys": {
       "title": "API key",
-      "description": "Key mengautentikasi REST API publik (<apiCode>/api/v1</apiCode>) sehingga Anda dapat membuat otomasi sendiri. Kirim sebagai <headerCode>Authorization: Bearer &lt;key&gt;</headerCode>.",
+      "description": "Key mengautentikasi REST API publik (<apiCode>/api/v1</apiCode>) sehingga Anda dapat membuat otomasi sendiri. Kirim sebagai <headerCode>Authorization: Bearer API_KEY</headerCode>.",
       "newApiKey": "API key baru",
       "noApiKeys": "Belum ada API key.",
       "createOneHint": "Klik <bold>API key baru</bold> untuk membuatnya.",
@@ -2205,7 +2205,12 @@
       "newKeyTitle": "API key baru",
       "newKeyDesc": "Beri nama sesuai integrasi yang akan menggunakannya, dan berikan hanya scope yang diperlukan.",
       "done": "Selesai",
-      "networkError": "Tidak dapat terhubung ke server"
+      "networkError": "Tidak dapat terhubung ke server",
+      "restBaseUrl": "Base URL REST API",
+      "mcpUrl": "URL server MCP",
+      "copyUrl": "Salin URL",
+      "urlCopied": "URL disalin.",
+      "mcpHint": "Tambahkan URL MCP sebagai connector kustom di Claude, ChatGPT, atau klien MCP lain, dengan header Authorization: Bearer API_KEY. Tool yang tersedia mengikuti scope key."
     },
     "deals": {
       "title": "Deal & mata uang",
@@ -3826,7 +3831,138 @@
       "noInstagram": "Page ini belum terhubung ke akun Instagram profesional.",
       "captionBriefRequired": "Jelaskan isi posting atau tulis caption terlebih dahulu.",
       "aiKeyUnreadable": "Key AI yang tersimpan tidak bisa dibaca — masukkan ulang di Agen AI.",
-      "aiNotConfigured": "Siapkan Agen AI (penyedia dan key) terlebih dahulu."
+      "aiNotConfigured": "Siapkan Agen AI (penyedia dan key) terlebih dahulu.",
+      "commentNotFound": "Komentar tidak ditemukan.",
+      "accountDisconnected": "Akun sosmed untuk komentar ini sudah tidak terhubung.",
+      "replyInvalid": "Tulis balasan (maksimal 2000 karakter).",
+      "metaRejected": "Gagal ke Meta: {message}"
+    },
+    "nav": {
+      "posts": "Posting",
+      "comments": "Komentar",
+      "analytics": "Analitik",
+      "link": "Link bio"
+    },
+    "comments": {
+      "title": "Komentar",
+      "description": "Komentar dari posting Facebook dan Instagram yang diterbitkan dari sini — balas, sembunyikan, atau tandai selesai.",
+      "syncNow": "Sinkronkan sekarang",
+      "syncFailed": "Gagal menyinkronkan komentar.",
+      "syncPartial": "{synced} posting tersinkron, {failed} gagal: {reason}",
+      "synced": "{count} posting tersinkron.",
+      "loadFailed": "Gagal memuat komentar.",
+      "actionFailed": "Aksi gagal.",
+      "replied": "Balasan terkirim.",
+      "filter": {
+        "new": "Baru",
+        "done": "Selesai",
+        "all": "Semua"
+      },
+      "platform": {
+        "all": "Semua",
+        "facebook": "Facebook",
+        "instagram": "Instagram"
+      },
+      "emptyNew": "Tidak ada komentar baru.",
+      "empty": "Belum ada komentar.",
+      "emptyHint": "Komentar posting 30 hari terakhir disinkronkan otomatis kira-kira tiap 15 menit. Telegram tidak didukung.",
+      "someone": "Pengguna",
+      "hidden": "Disembunyikan",
+      "done": "Selesai",
+      "onPost": "Di posting",
+      "openPost": "Buka posting",
+      "replyPlaceholder": "Tulis balasan…",
+      "send": "Kirim",
+      "suggest": "Saran AI",
+      "cancel": "Batal",
+      "reply": "Balas",
+      "hide": "Sembunyikan",
+      "unhide": "Tampilkan",
+      "markDone": "Tandai selesai",
+      "reopen": "Buka lagi"
+    },
+    "analytics": {
+      "title": "Analitik",
+      "description": "Kinerja posting yang diterbitkan dari sini.",
+      "lastDays": "{days} hari",
+      "metric": {
+        "posts": "Posting terbit",
+        "likes": "Suka",
+        "comments": "Komentar",
+        "shares": "Dibagikan",
+        "reach": "Jangkauan"
+      },
+      "statusLine": "{published} terbit · {partial} sebagian · {failed} gagal",
+      "lastSync": "metrik diperbarui {when}",
+      "neverSynced": "metrik belum tersinkron",
+      "empty": "Belum ada posting terbit pada periode ini.",
+      "platform": "Platform",
+      "platformName": {
+        "facebook": "Facebook Page",
+        "instagram": "Instagram",
+        "telegram": "Telegram"
+      },
+      "topPosts": "Posting teratas",
+      "noMetrics": "Metrik belum tersedia — tunggu sinkronisasi berikutnya.",
+      "post": "Posting",
+      "openPost": "Buka posting",
+      "mediaOnly": "(hanya media)",
+      "footnote": "Metrik Facebook dan Instagram diperbarui otomatis untuk posting 30 hari terakhir. Jangkauan butuh izin insights; Telegram tidak menyediakan statistik."
+    },
+    "bio": {
+      "title": "Link bio",
+      "description": "Satu halaman berisi semua link Anda — pasang di bio Instagram, TikTok, atau mana saja.",
+      "copyLink": "Salin link",
+      "copied": "Link disalin.",
+      "open": "Buka",
+      "save": "Simpan",
+      "saved": "Link bio tersimpan.",
+      "saveFailed": "Gagal menyimpan.",
+      "adminOnly": "Hanya admin yang bisa mengubah link bio.",
+      "published": "Tayang",
+      "publishedHint": "Kalau dimatikan, halaman tidak bisa dibuka publik.",
+      "slug": "Alamat",
+      "slugHint": "Huruf kecil, angka, dan tanda hubung (3–40 karakter).",
+      "name": "Nama",
+      "bioLabel": "Deskripsi singkat",
+      "avatar": "Foto profil",
+      "pickImage": "Pilih",
+      "theme": "Tema",
+      "themes": {
+        "violet": "Ungu",
+        "emerald": "Hijau",
+        "rose": "Merah muda",
+        "amber": "Oranye",
+        "slate": "Gelap"
+      },
+      "whatsappTitle": "Tombol WhatsApp",
+      "whatsappNumber": "Nomor WhatsApp",
+      "whatsappText": "Pesan awal",
+      "whatsappTextPlaceholder": "Halo, saya mau tanya…",
+      "whatsappHint": "Pengunjung langsung chat ke nomor ini dan masuk ke Kotak masuk. Kosongkan untuk menyembunyikan tombol.",
+      "links": "Link",
+      "addLink": "Tambah link",
+      "noLinks": "Belum ada link.",
+      "linkTitle": "Judul tombol",
+      "clicks": "{count} klik",
+      "moveUp": "Naikkan",
+      "moveDown": "Turunkan",
+      "removeLink": "Hapus link",
+      "views": "Dilihat",
+      "totalClicks": "Total klik",
+      "preview": "Pratinjau",
+      "tip": "Gunakan link ini di bio media sosial Anda. Klik tiap tombol dihitung.",
+      "imageOnly": "Pilih gambar.",
+      "errors": {
+        "badRequest": "Data tidak lengkap.",
+        "slugInvalid": "Alamat hanya boleh huruf kecil, angka, dan tanda hubung (3–40 karakter).",
+        "titleRequired": "Isi nama halaman.",
+        "linkInvalid": "Setiap link butuh judul dan alamat http(s) yang valid.",
+        "tooManyLinks": "Maksimal 30 link.",
+        "avatarInvalid": "Alamat foto profil tidak valid.",
+        "whatsappInvalid": "Nomor WhatsApp tidak valid.",
+        "slugTaken": "Alamat ini sudah dipakai. Pilih yang lain."
+      }
     }
   }
 }

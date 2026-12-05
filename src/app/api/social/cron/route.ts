@@ -1,5 +1,6 @@
 // ============================================================
-// GET /api/social/cron — publish due posts and finish Instagram videos.
+// GET /api/social/cron — publish due posts, finish Instagram videos,
+// then refresh comments and metrics of recent posts.
 // Run every minute by the scheduler (scripts/cron.sh).
 // Auth: `x-cron-secret` = AUTOMATION_CRON_SECRET.
 // ============================================================
@@ -7,6 +8,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
 
+import { runEngageSync } from '@/lib/social/engage-service';
 import { runSocialCron } from '@/lib/social/service';
 
 export const maxDuration = 60;
@@ -22,7 +24,13 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   try {
-    return NextResponse.json(await runSocialCron());
+    const publish = await runSocialCron();
+    // Engagement is secondary: its failure must not fail publishing.
+    const engage = await runEngageSync().catch((err) => {
+      console.error('[social cron] engage sync failed:', err);
+      return { synced: 0, failed: 0, errors: ['engage sync failed'] };
+    });
+    return NextResponse.json({ ...publish, engage });
   } catch (err) {
     console.error('[social cron] failed:', err);
     return NextResponse.json({ error: 'social cron failed' }, { status: 500 });

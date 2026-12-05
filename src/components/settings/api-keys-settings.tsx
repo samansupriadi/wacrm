@@ -154,6 +154,8 @@ export function ApiKeysSettings() {
         }
       />
 
+      <Endpoints />
+
       {keys.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-10 text-center">
@@ -481,5 +483,52 @@ function CreateKeyDialog({
         )}
       </DialogContent>
     </Dialog>
+  );
+}
+
+/** Where to point REST clients and MCP clients (Claude, ChatGPT…). */
+function Endpoints() {
+  const t = useTranslations('Settings.apiKeys');
+  const [origin, setOrigin] = useState('');
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only value
+    setOrigin(window.location.origin);
+  }, []);
+  if (!origin) return null;
+  const rows = [
+    { label: t('restBaseUrl'), value: `${origin}/api/v1` },
+    { label: t('mcpUrl'), value: `${origin}/api/mcp` },
+  ];
+  return (
+    <Card>
+      <CardContent className="space-y-2 p-4">
+        {rows.map((r) => (
+          <div
+            key={r.label}
+            className="flex flex-wrap items-center justify-between gap-2"
+          >
+            <span className="text-muted-foreground text-sm">{r.label}</span>
+            <div className="flex min-w-0 items-center gap-1">
+              <code className="bg-muted truncate rounded px-2 py-1 text-xs">
+                {r.value}
+              </code>
+              <Button
+                size="icon"
+                variant="ghost"
+                aria-label={t('copyUrl')}
+                onClick={() =>
+                  void navigator.clipboard
+                    .writeText(r.value)
+                    .then(() => toast.success(t('urlCopied')))
+                }
+              >
+                <Copy className="size-3.5" />
+              </Button>
+            </div>
+          </div>
+        ))}
+        <p className="text-muted-foreground text-xs">{t('mcpHint')}</p>
+      </CardContent>
+    </Card>
   );
 }

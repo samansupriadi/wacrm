@@ -15,21 +15,11 @@
 // ============================================================
 
 import { requireApiKey } from '@/lib/auth/api-context';
-import { fail, ok, toApiErrorResponse } from '@/lib/api/v1/respond';
-import { isAccountSuspended } from '@/lib/billing/server';
-import { claimPost, runPost } from '@/lib/social/service';
-import { parsePostInput, postRow, POST_COLUMNS } from '@/lib/social/posts';
+import { ok, toApiErrorResponse } from '@/lib/api/v1/respond';
+import { createPostFromApi } from '@/lib/social/api';
+import { POST_COLUMNS } from '@/lib/social/posts';
 
 export const maxDuration = 60;
-
-const MESSAGES: Record<string, string> = {
-  badRequest:
-    'Malformed body: content (string), media ([{url, kind}]), targets ([{account_id}]) expected',
-  badSchedule: 'scheduled_at must be an ISO time from now up to a year ahead',
-  unknownTarget:
-    'One or more account_id values are not connected to this workspace',
-  invalid: 'The post cannot be published to the chosen targets',
-};
 
 export async function GET(request: Request) {
   try {
@@ -54,58 +44,16 @@ export async function POST(request: Request) {
       string,
       unknown
     > | null;
-    if (!body || typeof body !== 'object')
-      return fail('bad_request', MESSAGES.badRequest, 400);
-
-    const targets = Array.isArray(body.targets) ? body.targets : [];
-    const targetIds = targets.map((t) =>
-      t && typeof t === 'object' ? (t as Record<string, unknown>).account_id : t
-    );
-    const mode =
-      body.draft === true
-        ? 'draft'
-        : typeof body.scheduled_at === 'string'
-          ? 'schedule'
-          : 'now';
-
-    const parsed = await parsePostInput(ctx.supabase, ctx.accountId, {
-      caption: typeof body.content === 'string' ? body.content : '',
-      media: body.media,
-      targetIds,
-      mode,
-      scheduledAt: body.scheduled_at,
-    });
-    if (!parsed.ok) {
+    const out = await createPostFromApi(ctx, body);
+    if (!out.ok) {
       return Response.json(
         {
-          error: {
-            code: parsed.error === 'invalid' ? 'invalid_post' : 'bad_request',
-            message: MESSAGES[parsed.error],
-            issues: parsed.issues ?? [],
-          },
+          error: { code: out.code, message: out.message, issues: out.issues },
         },
-        { status: 400 }
+        { status: out.httpStatus }
       );
     }
-    if (mode !== 'draft' && (await isAccountSuspended(ctx.accountId))) {
-      return fail('forbidden', 'This workspace is suspended', 403);
-    }
-
-    const { data, error } = await ctx.supabase
-      .from('social_posts')
-      .insert({
-        account_id: ctx.accountId,
-        created_by: ctx.createdBy,
-        ...postRow(parsed.input),
-      })
-      .select('id')
-      .single();
-    if (error) throw error;
-
-    let status = mode === 'draft' ? 'draft' : 'scheduled';
-    if (mode === 'now' && (await claimPost(ctx.supabase, data.id)))
-      status = await runPost(data.id);
-    return ok({ id: data.id, status }, 201);
+    return ok({ id: out.id, status: out.status }, 201);
   } catch (err) {
     return toApiErrorResponse(err);
   }
