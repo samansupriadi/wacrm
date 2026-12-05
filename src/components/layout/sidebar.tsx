@@ -16,6 +16,7 @@ import {
   Crown,
   Gift,
   GitBranch,
+  Image as ImageIcon,
   LayoutDashboard,
   LifeBuoy,
   LogOut,
@@ -117,6 +118,7 @@ const navGroups: { labelKey: string; items: NavItem[] }[] = [
     labelKey: "engage",
     items: [
       { href: "/broadcasts", labelKey: "broadcasts", icon: Radio },
+      { href: "/media", labelKey: "media", icon: ImageIcon },
       { href: "/automations", labelKey: "automations", icon: Zap },
       { href: "/flows", labelKey: "flows", icon: Workflow, beta: true },
       { href: "/agents", labelKey: "aiAgents", icon: Bot },

@@ -11,6 +11,7 @@ import {
   Send,
   LayoutTemplate,
   Paperclip,
+  Library,
   Image as ImageIcon,
   Video,
   FileText,
@@ -55,6 +56,7 @@ import {
 import { validateInteractivePayload } from "@/lib/whatsapp/interactive";
 import type { InteractiveMessagePayload, QuickReply } from "@/types";
 import { QuickReplyPicker } from "./quick-reply-picker";
+import { MediaLibraryPicker } from "@/components/media/media-library-picker";
 
 /** Media content types an agent can send from the composer. */
 export type ComposerMediaKind = "image" | "video" | "document" | "audio";
@@ -103,7 +105,8 @@ const PICKER_ACCEPT: Record<"image" | "video" | "document", string> = {
 interface MediaDraft {
   kind: ComposerMediaKind;
   mediaUrl: string;
-  /** Storage path — used to GC the object if the draft is discarded. */
+  /** Storage path — used to GC the object if the draft is discarded.
+   *  Empty for media-library assets, which the draft doesn't own. */
   path: string;
   filename: string;
   caption: string;
@@ -173,6 +176,7 @@ export function MessageComposer({
   // Media attachment state. `draft` holds an uploaded-but-not-yet-sent
   // attachment; `busy` covers the upload/transcode window.
   const [draft, setDraft] = useState<MediaDraft | null>(null);
+  const [libraryOpen, setLibraryOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
@@ -580,6 +584,28 @@ export function MessageComposer({
         </div>
       )}
 
+      {/* Media library (migration 065): reuse an uploaded asset. The draft
+          gets an empty path so neither discard nor a failed send deletes
+          the library file. */}
+      <MediaLibraryPicker
+        open={libraryOpen}
+        onOpenChange={setLibraryOpen}
+        onSelect={(asset) => {
+          if (asset.kind === "image" && asset.size_bytes > MEDIA_MAX_BYTES_BY_KIND.image) {
+            toast.error(
+              t("fileTooLarge", {
+                size: (asset.size_bytes / 1024 / 1024).toFixed(1),
+                kind: t("mediaKind.image"),
+                max: Math.round(MEDIA_MAX_BYTES_BY_KIND.image / 1024 / 1024),
+              }),
+            );
+            return;
+          }
+          removeStaged(draftRef.current?.path);
+          setDraft({ kind: asset.kind, mediaUrl: asset.url, path: "", filename: asset.name, caption: "" });
+        }}
+      />
+
       {/* Hidden file inputs driven by the attach menu. */}
       <input
         ref={imageInputRef}
@@ -686,6 +712,10 @@ export function MessageComposer({
               <DropdownMenuItem onClick={() => void startRecording()}>
                 <Mic className="mr-2 h-4 w-4" />
                 {t("voiceNote")}
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setLibraryOpen(true)}>
+                <Library className="mr-2 h-4 w-4" />
+                {t("fromLibrary")}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

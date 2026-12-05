@@ -49,7 +49,8 @@
       "crm": "CRM",
       "engage": "Pemasaran"
     },
-    "affiliate": "Afiliasi"
+    "affiliate": "Afiliasi",
+    "media": "Media"
   },
   "Header": {
     "dashboard": "Dasbor",
@@ -69,7 +70,8 @@
     "menuSignOut": "Keluar",
     "platformAdmin": "Admin platform",
     "help": "Bantuan",
-    "affiliate": "Program afiliasi"
+    "affiliate": "Program afiliasi",
+    "media": "Pustaka media"
   },
   "ModeToggle": {
     "switchMode": "Beralih ke mode {mode}"
@@ -475,7 +477,8 @@
         "document": "dokumen",
         "audio": "audio"
       },
-      "uploadFailed": "Unggahan gagal."
+      "uploadFailed": "Unggahan gagal.",
+      "fromLibrary": "Dari pustaka media"
     },
     "bubble": {
       "photo": "Foto",
@@ -3527,6 +3530,38 @@
       "bankMissing": "Tambahkan rekening bank sebelum mengajukan pencairan.",
       "openRequest": "Anda masih punya pencairan yang menunggu ditransfer.",
       "belowMinimum": "Saldo yang bisa dicairkan masih di bawah minimal pencairan."
+    }
+  },
+  "Media": {
+    "title": "Pustaka media",
+    "description": "Gambar, video, dan dokumen yang bisa dipakai ulang tim Anda di chat.",
+    "summary": "{count, plural, one {# file} other {# file}} · {size}",
+    "upload": "Unggah",
+    "uploading": "Mengunggah {count}…",
+    "filter": "Filter jenis",
+    "filters": {
+      "all": "Semua",
+      "image": "Gambar",
+      "video": "Video",
+      "document": "Dokumen"
+    },
+    "search": "Cari nama file…",
+    "empty": "Belum ada media. Unggah foto produk, katalog, atau daftar harga untuk dipakai ulang di chat.",
+    "noMatch": "Tidak ada file yang cocok.",
+    "copyLink": "Link",
+    "linkCopied": "Link disalin",
+    "copyFailed": "Gagal menyalin link.",
+    "open": "Buka",
+    "delete": "Hapus",
+    "confirmDelete": "Hapus “{name}”? Pesan yang sudah terkirim tetap bisa dibuka.",
+    "deleteFailed": "Gagal menghapus file.",
+    "loadFailed": "Gagal memuat pustaka media.",
+    "pickerTitle": "Pilih dari pustaka media",
+    "pickerEmpty": "Belum ada media. Unggah file di menu Media pada sidebar.",
+    "errors": {
+      "unsupported": "{name}: jenis file tidak didukung (gunakan JPG, PNG, WebP, MP4, PDF, atau file Office).",
+      "tooLarge": "{name} terlalu besar untuk WhatsApp (gambar maks. 5 MB, video dan dokumen maks. 16 MB).",
+      "uploadFailed": "Gagal mengunggah {name}. {reason}"
     }
   }
 }

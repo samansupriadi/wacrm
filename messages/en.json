@@ -49,7 +49,8 @@
       "crm": "CRM",
       "engage": "Engage"
     },
-    "affiliate": "Affiliate"
+    "affiliate": "Affiliate",
+    "media": "Media"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -69,7 +70,8 @@
     "menuSignOut": "Sign out",
     "platformAdmin": "Platform admin",
     "help": "Help",
-    "affiliate": "Affiliate program"
+    "affiliate": "Affiliate program",
+    "media": "Media library"
   },
   "ModeToggle": {
     "switchMode": "Switch to {mode} mode"
@@ -475,7 +477,8 @@
         "document": "document",
         "audio": "audio"
       },
-      "uploadFailed": "Upload failed."
+      "uploadFailed": "Upload failed.",
+      "fromLibrary": "From media library"
     },
     "bubble": {
       "photo": "Photo",
@@ -3527,6 +3530,38 @@
       "bankMissing": "Add your bank account before requesting a payout.",
       "openRequest": "You already have a payout waiting for transfer.",
       "belowMinimum": "Your available balance is below the minimum payout."
+    }
+  },
+  "Media": {
+    "title": "Media library",
+    "description": "Images, videos and documents your team can reuse in chats.",
+    "summary": "{count, plural, one {# file} other {# files}} · {size}",
+    "upload": "Upload",
+    "uploading": "Uploading {count}…",
+    "filter": "Filter by type",
+    "filters": {
+      "all": "All",
+      "image": "Images",
+      "video": "Videos",
+      "document": "Documents"
+    },
+    "search": "Search by name…",
+    "empty": "No media yet. Upload product photos, catalogues or price lists to reuse them in chats.",
+    "noMatch": "No files match your search.",
+    "copyLink": "Link",
+    "linkCopied": "Link copied",
+    "copyFailed": "Couldn't copy the link.",
+    "open": "Open",
+    "delete": "Delete",
+    "confirmDelete": "Delete “{name}”? Messages already sent keep working.",
+    "deleteFailed": "Couldn't delete the file.",
+    "loadFailed": "Couldn't load the media library.",
+    "pickerTitle": "Choose from media library",
+    "pickerEmpty": "No media yet. Upload files under Media in the sidebar.",
+    "errors": {
+      "unsupported": "{name}: this file type isn't supported (use JPG, PNG, WebP, MP4, PDF or Office files).",
+      "tooLarge": "{name} is too large for WhatsApp (images up to 5 MB, videos and documents up to 16 MB).",
+      "uploadFailed": "Couldn't upload {name}. {reason}"
     }
   }
 }
