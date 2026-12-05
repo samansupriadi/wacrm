@@ -205,10 +205,15 @@ Caption bisa ditulis dengan AI memakai key dari menu Agen AI.
 
 Tab lain di menu yang sama:
 
-- **Komentar**: komentar dari posting Facebook/Instagram yang diterbitkan dari
-  sini (30 hari terakhir). Bisa dibalas (dengan saran AI), disembunyikan, atau
-  ditandai selesai. Disinkronkan oleh cron kira-kira tiap 15 menit, atau lewat
-  tombol **Sinkronkan sekarang**.
+- **Feed**: posting terbaru di Facebook Page / Instagram yang terhubung
+  (termasuk yang tidak dibuat dari aplikasi), dengan tombol **Tarik komentar**.
+- **Komentar**: komentar dari posting Facebook/Instagram. Masuk real-time lewat
+  webhook Meta, dan posting 30 hari terakhir yang dibuat dari aplikasi juga
+  disinkronkan cron kira-kira tiap 15 menit. Bisa dibalas (dengan saran AI),
+  disembunyikan, atau ditandai selesai.
+- **Balas otomatis**: aturan kata kunci untuk komentar baru: balasan publik
+  dan/atau DM pribadi ke orang yang berkomentar (`{name}` = nama depan). Setiap
+  komentar dicek sekali. Komentar yang dibuat sebelum aturan ada tidak dibalas.
 - **Analitik**: suka, komentar, dibagikan, dan jangkauan per platform serta
   posting teratas (7/30/90 hari).
 - **Link bio**: satu halaman publik `https://<domain>/l/<alamat>` berisi tombol
@@ -224,9 +229,15 @@ Setup sekali di Meta App (aplikasi yang sama dengan WhatsApp):
    `pages_read_user_content`, `pages_manage_engagement`, `read_insights`,
    `instagram_manage_comments`, dan `instagram_manage_insights`. Sebelum
    disetujui, izin ini hanya berlaku untuk akun yang punya peran di app
-   (admin/developer/tester). Akun yang sudah terhubung sebelum izin baru
+   (admin/developer/tester). Untuk Balas otomatis (DM) dan komentar real-time
+   tambahkan juga `pages_manage_metadata`, `pages_messaging`, dan
+   `instagram_manage_messages`. Akun yang sudah terhubung sebelum izin baru
    ditambahkan perlu dihubungkan ulang lewat dialog **Akun**.
-3. Pastikan cron berjalan. `scripts/cron.sh` memanggil `/api/social/cron` setiap
+3. Webhook komentar real-time (callback yang sama, `/api/meta/webhook`):
+   di produk **Messenger/Pages** centang field `feed`, dan di produk
+   **Instagram** centang field `comments`. Saat Page dihubungkan, aplikasi
+   otomatis berlangganan webhook Page tersebut.
+4. Pastikan cron berjalan. `scripts/cron.sh` memanggil `/api/social/cron` setiap
    menit untuk menerbitkan posting terjadwal dan menyelesaikan video Instagram.
 
 Telegram tidak butuh App Review. Pelanggan cukup membuat bot lewat

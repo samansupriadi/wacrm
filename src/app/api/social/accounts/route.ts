@@ -28,6 +28,7 @@ import {
 import {
   exchangeLongLivedUserToken,
   listManagedPages,
+  subscribePage,
 } from '@/lib/meta-channels/graph';
 import { inspectTelegramChat, PublishError } from '@/lib/social/platforms';
 import { listAccounts } from '@/lib/social/posts';
@@ -212,7 +213,16 @@ export async function POST(request: Request) {
       .from('social_accounts')
       .upsert(rows, { onConflict: 'account_id,platform,external_id' });
     if (error) throw error;
-    return NextResponse.json({ ok: true });
+    // Real-time comments (Page `feed`, Instagram `comments`) need the
+    // app subscribed to the Page. Best-effort: publishing works without.
+    let webhook = true;
+    try {
+      await subscribePage(page.id, page.access_token);
+    } catch (err) {
+      webhook = false;
+      console.warn('[social] page webhook subscription failed:', err);
+    }
+    return NextResponse.json({ ok: true, webhook });
   } catch (err) {
     return toErrorResponse(err);
   }

@@ -130,7 +130,11 @@ export async function getPage(
   );
 }
 
-/** Subscribe the app to the Page's messaging webhooks (Messenger + Instagram). */
+/**
+ * Subscribe the app to the Page's webhooks: messaging (Messenger +
+ * Instagram Direct) and `feed` (Page comments, for the social inbox).
+ * The call REPLACES the field list, so every caller sends all of them.
+ */
 export async function subscribePage(
   pageId: string,
   pageToken: string,
@@ -143,7 +147,7 @@ export async function subscribePage(
       token: pageToken,
       query: {
         subscribed_fields:
-          'messages,messaging_postbacks,message_reads,message_deliveries',
+          'messages,messaging_postbacks,message_reads,message_deliveries,feed',
       },
     },
     fetchImpl

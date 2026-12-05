@@ -1,10 +1,11 @@
 // ============================================================
-// /api/meta/webhook — Instagram Direct + Facebook Messenger webhooks.
+// /api/meta/webhook — Instagram Direct + Facebook Messenger webhooks,
+// and comments on Page posts / Instagram media (social inbox).
 //
 // Configure in the Meta App (the same app as WhatsApp):
 //   Messenger → Webhooks: callback https://<host>/api/meta/webhook,
-//     fields: messages, messaging_postbacks
-//   Instagram → Webhooks: same callback, field: messages
+//     fields: messages, messaging_postbacks, feed
+//   Instagram → Webhooks: same callback, fields: messages, comments
 // Verify token: META_WEBHOOK_VERIFY_TOKEN. Deliveries are signed with
 // the app secret (X-Hub-Signature-256), checked like the WhatsApp hook.
 // ============================================================
@@ -19,6 +20,8 @@ import {
 } from '@/lib/whatsapp/webhook-signature';
 import { parseMetaWebhook } from '@/lib/meta-channels/parse';
 import { ingestMetaMessage } from '@/lib/meta-channels/ingest';
+import { ingestCommentEvents } from '@/lib/social/comment-automation';
+import { parseCommentEvents } from '@/lib/social/webhook';
 
 export const maxDuration = 60;
 
@@ -61,6 +64,7 @@ export async function POST(request: Request) {
   }
 
   const events = parseMetaWebhook(body);
+  const comments = parseCommentEvents(body);
   // Ack fast; persist after the response (same reasoning as the
   // WhatsApp webhook: Meta retries slow acks).
   after(async () => {
@@ -79,7 +83,17 @@ export async function POST(request: Request) {
         console.error('[meta-webhook] ingest failed:', err);
       }
     }
+    if (comments.length) {
+      try {
+        await ingestCommentEvents(db, comments);
+      } catch (err) {
+        console.error('[meta-webhook] comment ingest failed:', err);
+      }
+    }
   });
 
-  return NextResponse.json({ ok: true, events: events.length });
+  return NextResponse.json({
+    ok: true,
+    events: events.length + comments.length,
+  });
 }

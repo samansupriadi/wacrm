@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import {
@@ -38,6 +39,12 @@ interface SocialComment {
   status: 'new' | 'done';
   social_posts: { caption: string } | null;
   social_post_results: { target_name: string; permalink: string | null } | null;
+  social_accounts: { name: string; username: string | null } | null;
+  object_caption: string | null;
+  object_permalink: string | null;
+  rule_id: string | null;
+  auto_replied_at: string | null;
+  auto_error: string | null;
 }
 
 interface OwnReply {
@@ -53,7 +60,10 @@ export function SocialComments() {
   const locale = useLocale();
   const canWrite = useCan('send-messages');
 
-  const [status, setStatus] = useState<StatusFilter>('new');
+  const initial = useSearchParams().get('status');
+  const [status, setStatus] = useState<StatusFilter>(
+    initial === 'done' || initial === 'all' ? initial : 'new'
+  );
   const [platform, setPlatform] = useState<PlatformFilter>('all');
   const [comments, setComments] = useState<SocialComment[] | null>(null);
   const [replies, setReplies] = useState<OwnReply[]>([]);
@@ -83,7 +93,6 @@ export function SocialComments() {
   }, [status, platform, t]);
 
   useEffect(() => {
-     
     void load();
   }, [load]);
 
@@ -258,7 +267,16 @@ export function SocialComments() {
             const mine = replies.filter(
               (r) => r.parent_external_id === c.external_id
             );
-            const permalink = c.social_post_results?.permalink;
+            const permalink =
+              c.social_post_results?.permalink ?? c.object_permalink;
+            const caption = c.social_posts?.caption ?? c.object_caption;
+            const target =
+              c.social_post_results?.target_name ??
+              (c.social_accounts
+                ? c.platform === 'instagram' && c.social_accounts.username
+                  ? `@${c.social_accounts.username}`
+                  : c.social_accounts.name
+                : null);
             return (
               <li key={c.id}>
                 <Card className={cn(c.status === 'done' && 'opacity-80')}>
@@ -271,9 +289,22 @@ export function SocialComments() {
                       <span className="text-muted-foreground">
                         {when(c.commented_at)}
                       </span>
-                      {c.social_post_results?.target_name && (
+                      {target && (
                         <span className="text-muted-foreground">
-                          · {c.social_post_results.target_name}
+                          · {target}
+                        </span>
+                      )}
+                      {c.auto_replied_at && (
+                        <span className="bg-primary/10 text-primary rounded px-1.5 py-0.5">
+                          {t('autoReplied')}
+                        </span>
+                      )}
+                      {c.auto_error && (
+                        <span
+                          className="rounded bg-red-100 px-1.5 py-0.5 text-red-800 dark:bg-red-950 dark:text-red-200"
+                          title={c.auto_error}
+                        >
+                          {t('autoFailed')}
                         </span>
                       )}
                       {c.is_hidden && (
@@ -290,11 +321,11 @@ export function SocialComments() {
                     <p className="text-foreground text-sm whitespace-pre-wrap">
                       {c.text}
                     </p>
-                    {c.social_posts?.caption && (
+                    {(caption || permalink) && (
                       <p className="text-muted-foreground flex items-center gap-1 truncate text-xs">
                         {t('onPost')}:{' '}
                         <span className="truncate italic">
-                          {c.social_posts.caption.slice(0, 120)}
+                          {caption ? caption.slice(0, 120) : t('untitledPost')}
                         </span>
                         {permalink && (
                           <a

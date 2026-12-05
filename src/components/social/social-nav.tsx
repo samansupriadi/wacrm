@@ -3,13 +3,22 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { BarChart3, CalendarDays, Link2, MessageCircle } from 'lucide-react';
+import {
+  BarChart3,
+  Bot,
+  CalendarDays,
+  Link2,
+  MessageCircle,
+  Newspaper,
+} from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 
 const ITEMS = [
   { href: '/social', key: 'posts', icon: CalendarDays },
+  { href: '/social/feed', key: 'feed', icon: Newspaper },
   { href: '/social/comments', key: 'comments', icon: MessageCircle },
+  { href: '/social/rules', key: 'rules', icon: Bot },
   { href: '/social/analytics', key: 'analytics', icon: BarChart3 },
   { href: '/social/link', key: 'link', icon: Link2 },
 ] as const;
