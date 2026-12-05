@@ -388,7 +388,12 @@
       "clearAll": "Hapus semua",
       "noConversations": "Tidak ada percakapan",
       "noMessagesYet": "Belum ada pesan",
-      "unknown": "Tidak diketahui"
+      "unknown": "Tidak diketahui",
+      "channelUser": {
+        "whatsapp": "Pengguna WhatsApp",
+        "instagram": "Pengguna Instagram",
+        "messenger": "Pengguna Messenger"
+      }
     },
     "messageThread": {
       "backToConversations": "Kembali ke percakapan",
@@ -426,7 +431,12 @@
       "assigneeNoLongerMember": "Rekan tim tersebut sudah bukan anggota akun ini",
       "networkError": "kesalahan jaringan",
       "documentFallback": "Dokumen",
-      "you": "Anda"
+      "you": "Anda",
+      "channelUser": {
+        "whatsapp": "Pengguna WhatsApp",
+        "instagram": "Pengguna Instagram",
+        "messenger": "Pengguna Messenger"
+      }
     },
     "sessionTimer": {
       "expired": "Kedaluwarsa",
@@ -478,7 +488,9 @@
         "audio": "audio"
       },
       "uploadFailed": "Unggahan gagal.",
-      "fromLibrary": "Dari pustaka media"
+      "fromLibrary": "Dari pustaka media",
+      "sessionExpiredHintSocial": "Sudah lebih dari 24 jam sejak pesan terakhir pelanggan — Instagram dan Messenger hanya mengizinkan balasan dalam 24 jam.",
+      "sessionExpiredPlaceholderSocial": "Jendela 24 jam berakhir — tunggu pelanggan mengirim pesan lagi"
     },
     "bubble": {
       "photo": "Foto",
@@ -2029,7 +2041,8 @@
       "inbox": "Kotak masuk",
       "members": "Anggota tim",
       "api": "API key",
-      "billing": "Paket & tagihan"
+      "billing": "Paket & tagihan",
+      "channels": "Instagram & Messenger"
     },
     "groups": {
       "account": "Akun",
@@ -3562,6 +3575,47 @@
       "unsupported": "{name}: jenis file tidak didukung (gunakan JPG, PNG, WebP, MP4, PDF, atau file Office).",
       "tooLarge": "{name} terlalu besar untuk WhatsApp (gambar maks. 5 MB, video dan dokumen maks. 16 MB).",
       "uploadFailed": "Gagal mengunggah {name}. {reason}"
+    }
+  },
+  "Channels": {
+    "title": "Instagram & Messenger",
+    "description": "Balas chat Instagram Direct dan Facebook Messenger dari kotak masuk yang sama dengan WhatsApp.",
+    "adminOnly": "Hanya pemilik akun atau admin yang dapat menghubungkan channel.",
+    "names": {
+      "instagram": "Instagram Direct",
+      "messenger": "Facebook Messenger"
+    },
+    "notConnected": "Belum terhubung",
+    "connectedPage": "Terhubung ke Page “{page}”",
+    "connectedIg": "Terhubung ke @{username} (Page “{page}”)",
+    "disconnect": "Putuskan",
+    "confirmDisconnect": "Putuskan {channel}? Percakapan yang ada tetap tersimpan; pesan baru tidak akan masuk lagi.",
+    "connectTitle": "Hubungkan Page Facebook",
+    "connectDesc": "Messenger memakai Page Facebook Anda. Instagram butuh akun profesional (bisnis atau kreator) yang terhubung ke Page tersebut.",
+    "loginButton": "Lanjutkan dengan Facebook",
+    "noPages": "Tidak ada Page. Pastikan Anda mengelola Page Facebook dan memberi akses ke Page tersebut.",
+    "pageWithIg": "Instagram terhubung: @{username}",
+    "pageNoIg": "Belum ada akun Instagram terhubung — hanya Messenger",
+    "choosePage": "Hubungkan Page ini",
+    "chooseChannel": "Pilih minimal satu channel.",
+    "manualTitle": "Hubungkan manual dengan Page access token",
+    "manualHint": "Meta Business Suite → Pengaturan → Page → buat Page access token dengan izin pages_messaging (dan instagram_manage_messages untuk Instagram).",
+    "pageId": "Page ID",
+    "pageToken": "Page access token",
+    "manualButton": "Hubungkan",
+    "connected": "Channel terhubung",
+    "sdkFailed": "Gagal memuat Facebook. Matikan ad blocker untuk halaman ini lalu coba lagi.",
+    "failed": "Terjadi kesalahan. Silakan coba lagi.",
+    "webhookHint": "Admin platform perlu mendaftarkan webhook Meta App (Messenger dan Instagram) ke /api/meta/webhook satu kali.",
+    "errors": {
+      "invalidInput": "Periksa kembali isian Anda lalu coba lagi.",
+      "noInstagram": "Page ini belum terhubung dengan akun Instagram profesional.",
+      "subscribeFailed": "Facebook menolak mendaftarkan Page untuk menerima pesan. {reason}",
+      "linkedElsewhere": "Page atau akun Instagram ini sudah terhubung ke akun lain.",
+      "tokenRejected": "Facebook menolak Page ID atau token. {reason}",
+      "fbLoginDisabled": "Login Facebook belum dikonfigurasi di server ini. Gunakan opsi manual.",
+      "loginFailed": "Gagal membaca daftar Page dari Facebook. Silakan coba lagi.",
+      "pageNotFound": "Page tersebut sudah tidak ada di akun Facebook Anda."
     }
   }
 }

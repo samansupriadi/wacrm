@@ -81,6 +81,7 @@ export default function AffiliatePage() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- load() sets state only after an awaited fetch
     if (canEditSettings) void load();
   }, [canEditSettings, load]);
 

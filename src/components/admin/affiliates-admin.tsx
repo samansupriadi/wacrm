@@ -53,6 +53,7 @@ export function AffiliatesAdmin() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- load() sets state only after an awaited fetch
     void load();
   }, [load]);
 

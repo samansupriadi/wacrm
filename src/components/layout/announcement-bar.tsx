@@ -64,6 +64,8 @@ export function AnnouncementBar() {
   const [dismissed, setDismissed] = useState<string[]>([]);
 
   useEffect(() => {
+    // localStorage is only readable after mount (SSR); syncing it once here is intended.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDismissed(readDismissed());
     let cancelled = false;
     createClient()

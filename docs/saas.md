@@ -165,6 +165,75 @@ ulang setelah mengubahnya). Setelah terhubung, aplikasi membuat PIN
 verifikasi dua langkah 6 digit untuk nomor tersebut dan menampilkannya sekali
 ke admin pelanggan. Minta pelanggan menyimpannya.
 
+## Instagram Direct & Facebook Messenger
+
+Pelanggan bisa membalas chat Instagram dan Messenger dari kotak masuk yang
+sama dengan WhatsApp. Menu: _Pengaturan → Instagram & Messenger_.
+
+Setup sekali di Meta App (aplikasi yang sama dengan WhatsApp):
+
+1. Tambahkan produk **Messenger** dan **Instagram** (Instagram API with Facebook
+   Login).
+2. **Webhooks**: untuk objek _Page_ dan _Instagram_, isi Callback URL
+   `https://<domain-anda>/api/meta/webhook` dan Verify Token
+   `META_WEBHOOK_VERIFY_TOKEN`. Subscribe field `messages` (dan
+   `messaging_postbacks` untuk Page).
+3. App Review: izin `pages_messaging`, `pages_manage_metadata`,
+   `pages_show_list`, `instagram_basic`, `instagram_manage_messages`, dan
+   `business_management`.
+4. Isi `NEXT_PUBLIC_META_APP_ID` agar tombol **Lanjutkan dengan Facebook**
+   muncul. Tanpa itu, pelanggan tetap bisa menempel _Page access token_
+   secara manual.
+
+Catatan:
+
+- Instagram harus berupa akun **profesional** (bisnis/kreator) yang terhubung
+  ke Page Facebook.
+- Aturan 24 jam berlaku: balasan hanya bisa dikirim dalam 24 jam setelah pesan
+  terakhir pelanggan. Template dan pesan interaktif WhatsApp tidak tersedia di
+  channel ini.
+- Broadcast, flow, otomasi, dan auto-reply AI saat ini **khusus WhatsApp**.
+  Kontak Instagram/Messenger otomatis dilewati oleh broadcast.
+
+## Program afiliasi
+
+Setiap akun (pemilik/admin) bisa bergabung di menu **Afiliasi** dan mendapat
+link `https://<domain>/signup?ref=KODE`. Pengunjung yang membuka link itu
+diingat selama 60 hari. Jika ia mendaftar lalu membayar paket, komisi otomatis
+tercatat.
+
+Pengaturan di **Admin platform → Program afiliasi**:
+
+| Pengaturan        | Default   | Arti                                                                                 |
+| ----------------- | --------- | ------------------------------------------------------------------------------------ |
+| Komisi            | 20%       | dari setiap pembayaran akun yang diajak                                              |
+| Bulan berulang    | 12        | komisi untuk pembayaran dalam 12 bulan setelah daftar (0 = hanya pembayaran pertama) |
+| Masa tahan        | 14 hari   | komisi baru bisa dicairkan setelahnya (antisipasi refund)                            |
+| Minimal pencairan | Rp100.000 |                                                                                      |
+
+Afiliator mengisi rekening bank dan mengajukan pencairan. Anda mentransfer
+manual, lalu klik **Tandai sudah ditransfer** (atau **Tolak** untuk
+mengembalikan saldonya).
+
+## Pustaka media
+
+Menu **Media**: tim bisa mengunggah foto produk, katalog PDF, video, dan lain-lain
+satu kali, lalu memakainya berulang di chat lewat _lampiran → Dari pustaka
+media_. File disimpan di bucket `flow-media` milik Supabase (per akun).
+
+## Pengumuman
+
+Di **Admin platform → Pengumuman**, Anda bisa menampilkan banner di dasbor semua
+pelanggan (misalnya perubahan harga WhatsApp atau jadwal maintenance), lengkap
+dengan jadwal tampil dan tautan.
+
+## Halaman Bantuan
+
+Menu **Bantuan** berisi FAQ dan kontak dukungan. Atur dengan
+`NEXT_PUBLIC_SUPPORT_WHATSAPP` (nomor WA support, format `628…`),
+`NEXT_PUBLIC_SUPPORT_EMAIL`, dan `NEXT_PUBLIC_DOCS_URL` (opsional). Build ulang
+setelah mengubahnya.
+
 ## Email pengingat tagihan
 
 Pemilik dan admin akun menerima email:

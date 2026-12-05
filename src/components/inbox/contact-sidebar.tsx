@@ -169,7 +169,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
     );
   }
 
-  const displayName = contact.name || contactHandle(contact);
+  const displayName = contact.name || contactHandle(contact) || "—";
   const initials = displayName.charAt(0).toUpperCase();
 
   return (

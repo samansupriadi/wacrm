@@ -32,6 +32,8 @@ export function MediaLibraryPicker({
 
   useEffect(() => {
     if (!open || !accountId) return;
+    // Reset to the loading state each time the picker opens.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setAssets(null);
     listLibrary(accountId)
       .then(setAssets)
