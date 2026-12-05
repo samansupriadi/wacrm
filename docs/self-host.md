@@ -244,11 +244,33 @@ normal.
 
 ## Update aplikasi
 
+Satu perintah: cek kondisi server → backup database → `git pull` → migrasi →
+build ulang → tunggu aplikasi sehat.
+
 ```bash
 cd /opt/wacrm
+COMPOSE_FILES="docker-compose.yml deploy/docker-compose.prod.yml" ./scripts/deploy.sh
+```
+
+- Tanpa `COMPOSE_FILES`, skrip memakai `docker-compose.yml`, ditambah
+  `docker-compose.server.yml` kalau file itu ada (override khusus server,
+  misalnya label `VIRTUAL_HOST` untuk nginx-proxy).
+- Backup disimpan di `~/backups/wacrm` (ubah dengan `BACKUP_DIR=...`).
+- Skrip berhenti di error pertama. Migrasi yang gagal dibatalkan dan aplikasi
+  lama tetap berjalan.
+- Kalau database sudah berisi tabel aplikasi tetapi belum punya catatan
+  migrasi (`public.wacrm_schema_migrations`), skrip menolak jalan supaya
+  migrasi lama tidak dijalankan ulang.
+
+Cara manual (setara):
+
+```bash
+cd /opt/wacrm
+./scripts/backup.sh
 git pull
 ./scripts/migrate.sh
 docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d --build
+docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml restart cron
 ```
 
 Update Supabase mengikuti panduan resmi: `sh update.sh` di
