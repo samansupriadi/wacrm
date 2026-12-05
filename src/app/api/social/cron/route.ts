@@ -8,6 +8,8 @@
 import { timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
 
+import { supabaseAdmin } from '@/lib/flows/admin-client';
+import { runCommentRules } from '@/lib/social/comment-automation';
 import { runEngageSync } from '@/lib/social/engage-service';
 import { runSocialCron } from '@/lib/social/service';
 
@@ -30,7 +32,11 @@ export async function GET(request: Request) {
       console.error('[social cron] engage sync failed:', err);
       return { synced: 0, failed: 0, errors: ['engage sync failed'] };
     });
-    return NextResponse.json({ ...publish, engage });
+    const rules = await runCommentRules(supabaseAdmin()).catch((err) => {
+      console.error('[social cron] comment rules failed:', err);
+      return null;
+    });
+    return NextResponse.json({ ...publish, engage, rules });
   } catch (err) {
     console.error('[social cron] failed:', err);
     return NextResponse.json({ error: 'social cron failed' }, { status: 500 });

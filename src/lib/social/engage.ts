@@ -255,3 +255,117 @@ export async function setCommentHidden(
     f
   );
 }
+
+/**
+ * Private reply: one DM to the commenter, sent through the Page token
+ * (Messenger for Facebook, Instagram Direct for Instagram). Meta allows
+ * one per comment, within 7 days of it. Needs pages_messaging /
+ * instagram_manage_messages.
+ */
+export async function sendPrivateReply(
+  commentId: string,
+  token: string,
+  text: string,
+  f: Fetch = fetch
+): Promise<void> {
+  await graphPost(
+    'me/messages',
+    token,
+    { recipient: { comment_id: commentId }, message: { text } },
+    f
+  );
+}
+
+// ------------------------------------------------------------
+// Feed: the account's latest posts, wherever they were published.
+// ------------------------------------------------------------
+
+export interface FeedItem {
+  id: string;
+  caption: string;
+  createdAt: string;
+  permalink: string | null;
+  imageUrl: string | null;
+  mediaType: string | null;
+  likes: number | null;
+  comments: number | null;
+}
+
+export async function facebookFeed(
+  pageId: string,
+  token: string,
+  f: Fetch = fetch
+): Promise<FeedItem[]> {
+  const r = await graphGet<{
+    data?: {
+      id: string;
+      message?: string;
+      created_time?: string;
+      permalink_url?: string;
+      full_picture?: string;
+      reactions?: FbSummary;
+      comments?: FbSummary;
+    }[];
+  }>(
+    `${pageId}/published_posts`,
+    token,
+    {
+      fields:
+        'id,message,created_time,permalink_url,full_picture,reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)',
+      limit: '25',
+    },
+    f
+  );
+  return (r.data ?? []).map((p) => ({
+    id: p.id,
+    caption: p.message ?? '',
+    createdAt: p.created_time ?? new Date().toISOString(),
+    permalink: p.permalink_url ?? null,
+    imageUrl: p.full_picture ?? null,
+    mediaType: p.full_picture ? 'IMAGE' : null,
+    likes: num(p.reactions?.summary?.total_count),
+    comments: num(p.comments?.summary?.total_count),
+  }));
+}
+
+export async function instagramFeed(
+  igUserId: string,
+  token: string,
+  f: Fetch = fetch
+): Promise<FeedItem[]> {
+  const r = await graphGet<{
+    data?: {
+      id: string;
+      caption?: string;
+      media_type?: string;
+      media_url?: string;
+      thumbnail_url?: string;
+      permalink?: string;
+      timestamp?: string;
+      like_count?: number;
+      comments_count?: number;
+    }[];
+  }>(
+    `${igUserId}/media`,
+    token,
+    {
+      fields:
+        'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,like_count,comments_count',
+      limit: '25',
+    },
+    f
+  );
+  return (r.data ?? []).map((m) => ({
+    id: m.id,
+    caption: m.caption ?? '',
+    createdAt: m.timestamp ?? new Date().toISOString(),
+    permalink: m.permalink ?? null,
+    imageUrl:
+      m.media_type === 'VIDEO'
+        ? (m.thumbnail_url ?? null)
+        : (m.media_url ?? m.thumbnail_url ?? null),
+    mediaType: m.media_type ?? null,
+    likes: num(m.like_count),
+    comments: num(m.comments_count),
+  }));
+}

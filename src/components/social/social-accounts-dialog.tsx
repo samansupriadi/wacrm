@@ -28,12 +28,15 @@ const PUBLISH_SCOPES = [
   'pages_manage_posts',
   'pages_read_user_content',
   'pages_manage_engagement',
+  'pages_manage_metadata',
+  'pages_messaging',
   'read_insights',
   'business_management',
   'instagram_basic',
   'instagram_content_publish',
   'instagram_manage_comments',
   'instagram_manage_insights',
+  'instagram_manage_messages',
 ].join(',');
 
 interface PageOption {

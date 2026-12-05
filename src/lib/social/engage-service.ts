@@ -19,7 +19,7 @@ import {
 import type { Fetch } from './platforms';
 
 export const COMMENT_COLUMNS =
-  'id, social_account_id, result_id, post_id, platform, external_id, parent_external_id, author_name, text, commented_at, is_hidden, is_own, status, replied_at, social_posts(caption), social_post_results(target_name, permalink)';
+  'id, social_account_id, result_id, post_id, platform, external_id, parent_external_id, author_name, text, commented_at, is_hidden, is_own, status, replied_at, object_id, object_caption, object_permalink, rule_id, auto_replied_at, auto_error, social_posts(caption), social_post_results(target_name, permalink), social_accounts(name, username)';
 
 /** Only posts younger than this are kept in sync. */
 export const SYNC_WINDOW_DAYS = 30;
@@ -46,18 +46,34 @@ interface SyncAccount {
 const errText = (err: unknown) =>
   (err instanceof Error ? err.message : String(err)).slice(0, 300);
 
-/** Store fetched comments; our own replies close their parent. */
-export async function storeComments(
-  db: SupabaseClient,
-  r: SyncRow,
-  comments: RemoteComment[]
-): Promise<void> {
-  const row = (c: RemoteComment) => ({
-    account_id: r.account_id,
-    social_account_id: r.social_account_id,
-    result_id: r.id,
-    post_id: r.post_id,
-    platform: r.platform,
+/** Which post a batch of comments belongs to. */
+export interface CommentTarget {
+  account_id: string;
+  social_account_id: string;
+  platform: 'facebook' | 'instagram';
+  /** Our publish result / post, when the post came from the app. */
+  result_id: string | null;
+  post_id: string | null;
+  /** The Facebook post / Instagram media id. */
+  object_id: string;
+  object_caption?: string | null;
+  object_permalink?: string | null;
+}
+
+export function commentRow(t: CommentTarget, c: RemoteComment) {
+  return {
+    account_id: t.account_id,
+    social_account_id: t.social_account_id,
+    result_id: t.result_id,
+    post_id: t.post_id,
+    platform: t.platform,
+    object_id: t.object_id.slice(0, 100),
+    ...(t.object_caption !== undefined
+      ? { object_caption: t.object_caption?.slice(0, 500) ?? null }
+      : {}),
+    ...(t.object_permalink !== undefined
+      ? { object_permalink: t.object_permalink?.slice(0, 2048) ?? null }
+      : {}),
     external_id: c.externalId.slice(0, 100),
     parent_external_id: c.parentExternalId?.slice(0, 100) ?? null,
     author_name: c.authorName.slice(0, 200),
@@ -66,20 +82,37 @@ export async function storeComments(
     commented_at: c.commentedAt,
     is_hidden: c.isHidden,
     is_own: c.isOwn,
-  });
+  };
+}
+
+/**
+ * Store fetched comments; our own replies close their parent. Returns
+ * the row ids of comments by other people (for the auto-reply rules).
+ */
+export async function storeComments(
+  db: SupabaseClient,
+  t: CommentTarget,
+  comments: RemoteComment[]
+): Promise<string[]> {
   const own = comments.filter((c) => c.isOwn);
   const others = comments.filter((c) => !c.isOwn);
   const opts = { onConflict: 'social_account_id,external_id' };
+  let ids: string[] = [];
   if (others.length) {
     // No `status` here: a re-sync must not reopen a handled comment.
-    const { error } = await db
+    const { data, error } = await db
       .from('social_comments')
-      .upsert(others.map(row), opts);
+      .upsert(
+        others.map((c) => commentRow(t, c)),
+        opts
+      )
+      .select('id');
     if (error) throw error;
+    ids = (data ?? []).map((r) => r.id as string);
   }
   if (own.length) {
     const { error } = await db.from('social_comments').upsert(
-      own.map((c) => ({ ...row(c), status: 'done' })),
+      own.map((c) => ({ ...commentRow(t, c), status: 'done' })),
       opts
     );
     if (error) throw error;
@@ -92,11 +125,12 @@ export async function storeComments(
       await db
         .from('social_comments')
         .update({ status: 'done' })
-        .eq('social_account_id', r.social_account_id)
+        .eq('social_account_id', t.social_account_id)
         .eq('status', 'new')
         .in('external_id', parents);
     }
   }
+  return ids;
 }
 
 /** Sync one published result. Errors are thrown to the caller. */
@@ -123,7 +157,18 @@ export async function syncResult(
             f
           ),
         ]);
-  await storeComments(db, r, comments);
+  await storeComments(
+    db,
+    {
+      account_id: r.account_id,
+      social_account_id: r.social_account_id,
+      platform: r.platform,
+      result_id: r.id,
+      post_id: r.post_id,
+      object_id: r.external_id,
+    },
+    comments
+  );
   const now = new Date().toISOString();
   await db
     .from('social_post_results')

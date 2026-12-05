@@ -69,7 +69,6 @@ export function BioEditor() {
   const [origin, setOrigin] = useState('');
 
   useEffect(() => {
-     
     setOrigin(window.location.origin);
     void (async () => {
       const res = await fetch('/api/social/bio', { cache: 'no-store' });
