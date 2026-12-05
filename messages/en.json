@@ -42,7 +42,15 @@
     "menuProfile": "Profile",
     "menuSettings": "Settings",
     "menuSignOut": "Sign out",
-    "platformAdmin": "Platform admin"
+    "platformAdmin": "Platform admin",
+    "help": "Help",
+    "groups": {
+      "main": "Overview",
+      "crm": "CRM",
+      "engage": "Engage"
+    },
+    "affiliate": "Affiliate",
+    "media": "Media"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -60,7 +68,10 @@
     "menuProfile": "Profile",
     "menuSettings": "Settings",
     "menuSignOut": "Sign out",
-    "platformAdmin": "Platform admin"
+    "platformAdmin": "Platform admin",
+    "help": "Help",
+    "affiliate": "Affiliate program",
+    "media": "Media library"
   },
   "ModeToggle": {
     "switchMode": "Switch to {mode} mode"
@@ -328,6 +339,33 @@
         "days": "{value} d {remainder} h",
         "daysOnly": "{value} d"
       }
+    },
+    "connectHero": {
+      "title": "Connect your WhatsApp Business",
+      "subtitle": "Start replying to customers, sending broadcasts and automating support in minutes — on Meta's official WhatsApp Cloud API.",
+      "perks": {
+        "official": {
+          "title": "Official & safe",
+          "desc": "Meta's WhatsApp Business Platform — no risk of bans from unofficial tools."
+        },
+        "features": {
+          "title": "Everything in one place",
+          "desc": "Shared inbox, templates, broadcasts, automations, chatbot and AI."
+        },
+        "support": {
+          "title": "Local support",
+          "desc": "Help in Bahasa Indonesia whenever you get stuck."
+        }
+      },
+      "stepsTitle": "Connect in 3 steps",
+      "steps": {
+        "one": "Click “Connect WhatsApp”",
+        "two": "Sign in with your Facebook Business account",
+        "three": "Choose or add your number, then authorise"
+      },
+      "button": "Connect WhatsApp",
+      "askAdmin": "Ask your account owner or an admin to connect WhatsApp.",
+      "duration": "Takes about 2 minutes"
     }
   },
   "Inbox": {
@@ -350,7 +388,12 @@
       "clearAll": "Clear all",
       "noConversations": "No conversations found",
       "noMessagesYet": "No messages yet",
-      "unknown": "Unknown"
+      "unknown": "Unknown",
+      "channelUser": {
+        "whatsapp": "WhatsApp user",
+        "instagram": "Instagram user",
+        "messenger": "Messenger user"
+      }
     },
     "messageThread": {
       "backToConversations": "Back to conversations",
@@ -388,7 +431,12 @@
       "assigneeNoLongerMember": "That teammate is no longer a member of this account",
       "networkError": "network error",
       "documentFallback": "Document",
-      "you": "You"
+      "you": "You",
+      "channelUser": {
+        "whatsapp": "WhatsApp user",
+        "instagram": "Instagram user",
+        "messenger": "Messenger user"
+      }
     },
     "sessionTimer": {
       "expired": "Expired",
@@ -439,7 +487,10 @@
         "document": "document",
         "audio": "audio"
       },
-      "uploadFailed": "Upload failed."
+      "uploadFailed": "Upload failed.",
+      "fromLibrary": "From media library",
+      "sessionExpiredHintSocial": "More than 24 hours since the customer's last message — Instagram and Messenger only allow replies within 24 hours.",
+      "sessionExpiredPlaceholderSocial": "Window closed — wait for the customer to message again"
     },
     "bubble": {
       "photo": "Photo",
@@ -1990,7 +2041,8 @@
       "inbox": "Inbox",
       "members": "Team members",
       "api": "API keys",
-      "billing": "Plan & billing"
+      "billing": "Plan & billing",
+      "channels": "Instagram & Messenger"
     },
     "groups": {
       "account": "Account",
@@ -3208,7 +3260,62 @@
     "cancel": "Cancel",
     "save": "Save",
     "saved": "Saved",
-    "saveFailed": "Couldn't save changes."
+    "saveFailed": "Couldn't save changes.",
+    "announcements": {
+      "title": "Announcements",
+      "new": "New announcement",
+      "empty": "No announcements yet. They appear as a banner on every customer's dashboard.",
+      "window": "{start} → {end}",
+      "levels": {
+        "info": "Info",
+        "warning": "Warning",
+        "success": "Success"
+      },
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirmDelete": "Delete “{title}”?",
+      "newTitle": "New announcement",
+      "editTitle": "Edit announcement",
+      "fieldTitle": "Title",
+      "fieldBody": "Message (optional)",
+      "fieldLinkUrl": "Link (optional)",
+      "fieldLinkLabel": "Link text",
+      "linkPlaceholder": "https://… or /settings",
+      "fieldLevel": "Type",
+      "fieldStarts": "Show from",
+      "fieldEnds": "Show until",
+      "windowHint": "Leave “Show from” empty to start now, and “Show until” empty to keep it up until you deactivate it.",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "Saved",
+      "saveFailed": "Couldn't save the announcement."
+    },
+    "affiliates": {
+      "title": "Affiliate program",
+      "enabled": "Program open",
+      "percent": "Commission (%)",
+      "recurring": "Recurring months",
+      "hold": "Hold days",
+      "minPayout": "Minimum payout (Rp)",
+      "recurringHint": "Recurring months: commission on every payment within this many months after signup (0 = first payment only).",
+      "save": "Save settings",
+      "saved": "Saved",
+      "saveFailed": "Couldn't save.",
+      "payoutQueue": "Payout requests ({count})",
+      "noPayouts": "No payout requests waiting.",
+      "markPaid": "Mark transferred",
+      "reject": "Reject",
+      "notePaid": "Transfer reference (optional):",
+      "noteRejected": "Reason (shown to the affiliate):",
+      "top": "Top affiliates",
+      "noAffiliates": "No affiliates yet.",
+      "colAccount": "Account",
+      "colCode": "Code",
+      "colReferred": "Referred",
+      "colEarned": "Earned"
+    }
   },
   "Landing": {
     "metaTitle": "WhatsApp CRM for growing teams",
@@ -3327,5 +3434,188 @@
     "contents": "Contents",
     "seeTerms": "Read our Terms of Service",
     "seePrivacy": "Read our Privacy Policy"
+  },
+  "Announcements": {
+    "learnMore": "Learn more",
+    "dismiss": "Dismiss"
+  },
+  "Help": {
+    "title": "Help & support",
+    "description": "Answers to common questions, and how to reach us.",
+    "whatsappTitle": "Chat on WhatsApp",
+    "whatsappDesc": "Fastest way to reach our team during business hours.",
+    "whatsappAction": "Open WhatsApp",
+    "whatsappPrefill": "Hi, I need help with my account.",
+    "emailTitle": "Email",
+    "emailAction": "Send email",
+    "docsTitle": "Documentation",
+    "docsDesc": "Step-by-step guides for every feature.",
+    "docsAction": "Open docs",
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "connect": {
+        "q": "How do I connect my WhatsApp number?",
+        "a": "Go to Settings → WhatsApp and click Connect WhatsApp, then follow the Facebook pop-up. You can also paste your Phone Number ID and access token manually on the same page."
+      },
+      "template": {
+        "q": "Why do I need message templates?",
+        "a": "WhatsApp only allows business-initiated messages through templates approved by Meta. Create them under Settings → Templates; approval usually takes minutes to a few hours."
+      },
+      "window": {
+        "q": "What is the 24-hour window?",
+        "a": "After a customer messages you, you can reply freely for 24 hours. Outside that window you can only send an approved template."
+      },
+      "broadcast": {
+        "q": "Why did some broadcast messages fail?",
+        "a": "Common causes: the template isn't approved, the number isn't on WhatsApp, the customer blocked you, or Meta's daily messaging limit for your number was reached. Open the broadcast to see the reason per recipient."
+      },
+      "billing": {
+        "q": "How do plans and payment work?",
+        "a": "Choose a plan under Settings → Plan & billing and pay with QRIS, bank transfer, e-wallet or card. Your plan activates automatically once payment settles. WhatsApp conversation fees are billed by Meta separately."
+      },
+      "team": {
+        "q": "How do I add teammates?",
+        "a": "Settings → Team members → Invite. Choose a role (admin, agent or viewer) and share the invitation link."
+      }
+    },
+    "linksTitle": "Quick links",
+    "linkWhatsapp": "WhatsApp settings",
+    "linkTemplates": "Templates",
+    "linkBilling": "Plan & billing",
+    "linkTerms": "Terms of Service",
+    "linkPrivacy": "Privacy Policy"
+  },
+  "Affiliate": {
+    "title": "Affiliate program",
+    "description": "Earn {percent}% of every payment from businesses you refer, for {months, plural, =0 {their first payment} one {# month} other {# months}}.",
+    "adminOnly": "Only the account owner or an admin can manage the affiliate program.",
+    "programClosed": "The affiliate program is currently closed.",
+    "joinTitle": "Share and earn",
+    "joinDesc": "Get a personal link. When a business signs up through it and pays for a plan, you earn {percent}% commission. Commissions become withdrawable after {hold} days; minimum payout {min}.",
+    "join": "Join the affiliate program",
+    "joined": "Welcome aboard! Your referral link is ready.",
+    "yourLink": "Your referral link",
+    "yourLinkDesc": "Share this link. Your code: {code}",
+    "copy": "Copy",
+    "copied": "Link copied",
+    "statReferred": "Businesses referred",
+    "statEarned": "Total earned",
+    "statAvailable": "Available to withdraw",
+    "statPaid": "Paid out",
+    "payoutTitle": "Payout",
+    "payoutDesc": "Commissions are held for {hold} days before they can be withdrawn. Minimum payout {min}.",
+    "onHold": "{amount} still in the holding period.",
+    "inPayout": "{amount} waiting for transfer.",
+    "requestPayout": "Request payout ({amount})",
+    "payoutRequested": "Payout requested. We'll transfer it to your bank account soon.",
+    "bankTitle": "Bank account",
+    "bankDesc": "Where we send your payouts.",
+    "bankName": "Bank",
+    "bankNumber": "Account number",
+    "bankHolder": "Account holder name",
+    "saveBank": "Save bank account",
+    "bankSaved": "Bank account saved",
+    "commissionsTitle": "Commissions",
+    "noCommissions": "No commissions yet. Share your link to get started.",
+    "colDate": "Date",
+    "colCustomer": "Business",
+    "colPayment": "Their payment",
+    "colCommission": "Your commission",
+    "colStatus": "Status",
+    "commissionStatus": {
+      "pending": "Pending",
+      "inPayout": "In payout",
+      "paid": "Paid",
+      "void": "Void"
+    },
+    "payoutsTitle": "Payout history",
+    "payoutStatus": {
+      "requested": "Waiting for transfer",
+      "paid": "Transferred",
+      "rejected": "Rejected"
+    },
+    "failed": "Something went wrong. Please try again.",
+    "errors": {
+      "disabled": "The affiliate program is currently closed.",
+      "joinFailed": "Couldn't create your referral code. Please try again.",
+      "bankInvalid": "Please fill in the bank name, a valid account number and the account holder name.",
+      "notJoined": "Join the affiliate program first.",
+      "bankMissing": "Add your bank account before requesting a payout.",
+      "openRequest": "You already have a payout waiting for transfer.",
+      "belowMinimum": "Your available balance is below the minimum payout."
+    }
+  },
+  "Media": {
+    "title": "Media library",
+    "description": "Images, videos and documents your team can reuse in chats.",
+    "summary": "{count, plural, one {# file} other {# files}} · {size}",
+    "upload": "Upload",
+    "uploading": "Uploading {count}…",
+    "filter": "Filter by type",
+    "filters": {
+      "all": "All",
+      "image": "Images",
+      "video": "Videos",
+      "document": "Documents"
+    },
+    "search": "Search by name…",
+    "empty": "No media yet. Upload product photos, catalogues or price lists to reuse them in chats.",
+    "noMatch": "No files match your search.",
+    "copyLink": "Link",
+    "linkCopied": "Link copied",
+    "copyFailed": "Couldn't copy the link.",
+    "open": "Open",
+    "delete": "Delete",
+    "confirmDelete": "Delete “{name}”? Messages already sent keep working.",
+    "deleteFailed": "Couldn't delete the file.",
+    "loadFailed": "Couldn't load the media library.",
+    "pickerTitle": "Choose from media library",
+    "pickerEmpty": "No media yet. Upload files under Media in the sidebar.",
+    "errors": {
+      "unsupported": "{name}: this file type isn't supported (use JPG, PNG, WebP, MP4, PDF or Office files).",
+      "tooLarge": "{name} is too large for WhatsApp (images up to 5 MB, videos and documents up to 16 MB).",
+      "uploadFailed": "Couldn't upload {name}. {reason}"
+    }
+  },
+  "Channels": {
+    "title": "Instagram & Messenger",
+    "description": "Reply to Instagram Direct and Facebook Messenger chats from the same inbox as WhatsApp.",
+    "adminOnly": "Only the account owner or an admin can connect channels.",
+    "names": {
+      "instagram": "Instagram Direct",
+      "messenger": "Facebook Messenger"
+    },
+    "notConnected": "Not connected",
+    "connectedPage": "Connected to the Page “{page}”",
+    "connectedIg": "Connected to @{username} (Page “{page}”)",
+    "disconnect": "Disconnect",
+    "confirmDisconnect": "Disconnect {channel}? Existing conversations stay; new messages stop arriving.",
+    "connectTitle": "Connect a Facebook Page",
+    "connectDesc": "Messenger uses your Facebook Page. Instagram needs a professional (business or creator) account linked to that Page.",
+    "loginButton": "Continue with Facebook",
+    "noPages": "No Pages found. Make sure you manage a Facebook Page and granted access to it.",
+    "pageWithIg": "Instagram linked: @{username}",
+    "pageNoIg": "No Instagram account linked — Messenger only",
+    "choosePage": "Connect this Page",
+    "chooseChannel": "Choose at least one channel.",
+    "manualTitle": "Connect manually with a Page access token",
+    "manualHint": "Meta Business Suite → Settings → Page → generate a Page access token with pages_messaging (and instagram_manage_messages for Instagram).",
+    "pageId": "Page ID",
+    "pageToken": "Page access token",
+    "manualButton": "Connect",
+    "connected": "Channel connected",
+    "sdkFailed": "Couldn't load Facebook. Disable ad blockers for this page and try again.",
+    "failed": "Something went wrong. Please try again.",
+    "webhookHint": "Your platform admin must subscribe the Meta App webhooks (Messenger and Instagram) to /api/meta/webhook once.",
+    "errors": {
+      "invalidInput": "Please check the details and try again.",
+      "noInstagram": "This Page has no Instagram professional account linked.",
+      "subscribeFailed": "Facebook refused to subscribe the Page to messages. {reason}",
+      "linkedElsewhere": "This Page or Instagram account is already connected to another account.",
+      "tokenRejected": "Facebook rejected the Page ID or token. {reason}",
+      "fbLoginDisabled": "Facebook login is not configured on this server. Use the manual option.",
+      "loginFailed": "Couldn't read your Pages from Facebook. Please try again.",
+      "pageNotFound": "That Page isn't in your Facebook account anymore."
+    }
   }
 }

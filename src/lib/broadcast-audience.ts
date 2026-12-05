@@ -122,13 +122,23 @@ async function fetchAudienceContactIds(
   return null;
 }
 
+/**
+ * Broadcasts are WhatsApp template sends: only contacts with a phone
+ * number or a WhatsApp user id can receive one. Instagram / Messenger
+ * contacts (migration 066) carry neither and are left out rather than
+ * failing one by one.
+ */
+export function isWhatsAppReachable(contact: Pick<Contact, 'phone' | 'wa_user_id'>): boolean {
+  return Boolean(contact.phone?.trim() || contact.wa_user_id?.trim());
+}
+
 export async function resolveAudienceContacts(
   db: SupabaseClient,
   audience: AudienceConfig,
   resolveCsv: (rows: CsvAudienceRow[]) => Promise<Contact[]>,
 ): Promise<Contact[]> {
   const excluded = await fetchExcludedIds(db, audience);
-  const keep = (contact: Contact) => !excluded.has(contact.id);
+  const keep = (contact: Contact) => !excluded.has(contact.id) && isWhatsAppReachable(contact);
 
   if (audience.type === 'all') {
     return (await fetchAllContacts(db)).filter(keep);
@@ -142,7 +152,7 @@ export async function resolveAudienceContacts(
   if (!ids) return [];
   const wanted = [...ids].filter((id) => !excluded.has(id));
   if (wanted.length === 0) return [];
-  return fetchContactsByIds(db, wanted);
+  return (await fetchContactsByIds(db, wanted)).filter(isWhatsAppReachable);
 }
 
 export async function countAudience(

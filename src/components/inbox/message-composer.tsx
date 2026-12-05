@@ -11,6 +11,7 @@ import {
   Send,
   LayoutTemplate,
   Paperclip,
+  Library,
   Image as ImageIcon,
   Video,
   FileText,
@@ -55,6 +56,7 @@ import {
 import { validateInteractivePayload } from "@/lib/whatsapp/interactive";
 import type { InteractiveMessagePayload, QuickReply } from "@/types";
 import { QuickReplyPicker } from "./quick-reply-picker";
+import { MediaLibraryPicker } from "@/components/media/media-library-picker";
 
 /** Media content types an agent can send from the composer. */
 export type ComposerMediaKind = "image" | "video" | "document" | "audio";
@@ -103,7 +105,8 @@ const PICKER_ACCEPT: Record<"image" | "video" | "document", string> = {
 interface MediaDraft {
   kind: ComposerMediaKind;
   mediaUrl: string;
-  /** Storage path — used to GC the object if the draft is discarded. */
+  /** Storage path — used to GC the object if the draft is discarded.
+   *  Empty for media-library assets, which the draft doesn't own. */
   path: string;
   filename: string;
   caption: string;
@@ -116,6 +119,9 @@ interface MessageComposerProps {
   onSendMedia: (payload: SendMediaPayload) => void;
   onSendInteractive: (payload: InteractiveMessagePayload, replyToId?: string) => void;
   onOpenTemplates: () => void;
+  /** False on Instagram / Messenger threads (migration 066): hides the
+   *  WhatsApp-only template and interactive-message tools. */
+  whatsappFeatures?: boolean;
   replyTo?: ReplyDraft | null;
   onClearReply?: () => void;
 }
@@ -138,6 +144,7 @@ export function MessageComposer({
   onSendMedia,
   onSendInteractive,
   onOpenTemplates,
+  whatsappFeatures = true,
   replyTo,
   onClearReply,
 }: MessageComposerProps) {
@@ -173,6 +180,7 @@ export function MessageComposer({
   // Media attachment state. `draft` holds an uploaded-but-not-yet-sent
   // attachment; `busy` covers the upload/transcode window.
   const [draft, setDraft] = useState<MediaDraft | null>(null);
+  const [libraryOpen, setLibraryOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
@@ -566,8 +574,9 @@ export function MessageComposer({
       {sessionExpired && (
         <div className="mb-2 flex items-center justify-between rounded-lg bg-amber-500/10 px-3 py-2">
           <p className="text-xs text-amber-400">
-            {t("sessionExpiredHint")}
+            {whatsappFeatures ? t("sessionExpiredHint") : t("sessionExpiredHintSocial")}
           </p>
+          {whatsappFeatures && (
           <Button
             variant="ghost"
             size="sm"
@@ -577,8 +586,31 @@ export function MessageComposer({
             <LayoutTemplate className="mr-1 h-3 w-3" />
             {t("templates")}
           </Button>
+          )}
         </div>
       )}
+
+      {/* Media library (migration 065): reuse an uploaded asset. The draft
+          gets an empty path so neither discard nor a failed send deletes
+          the library file. */}
+      <MediaLibraryPicker
+        open={libraryOpen}
+        onOpenChange={setLibraryOpen}
+        onSelect={(asset) => {
+          if (asset.kind === "image" && asset.size_bytes > MEDIA_MAX_BYTES_BY_KIND.image) {
+            toast.error(
+              t("fileTooLarge", {
+                size: (asset.size_bytes / 1024 / 1024).toFixed(1),
+                kind: t("mediaKind.image"),
+                max: Math.round(MEDIA_MAX_BYTES_BY_KIND.image / 1024 / 1024),
+              }),
+            );
+            return;
+          }
+          removeStaged(draftRef.current?.path);
+          setDraft({ kind: asset.kind, mediaUrl: asset.url, path: "", filename: asset.name, caption: "" });
+        }}
+      />
 
       {/* Hidden file inputs driven by the attach menu. */}
       <input
@@ -687,6 +719,10 @@ export function MessageComposer({
                 <Mic className="mr-2 h-4 w-4" />
                 {t("voiceNote")}
               </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setLibraryOpen(true)}>
+                <Library className="mr-2 h-4 w-4" />
+                {t("fromLibrary")}
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
@@ -707,10 +743,12 @@ export function MessageComposer({
               <Plus className="h-4 w-4" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="border-border bg-popover">
-              <DropdownMenuItem onClick={() => openInteractiveBuilder()}>
-                <MessageSquareDashed className="mr-2 h-4 w-4" />
-                {t("interactiveMessage")}
-              </DropdownMenuItem>
+              {whatsappFeatures && (
+                <DropdownMenuItem onClick={() => openInteractiveBuilder()}>
+                  <MessageSquareDashed className="mr-2 h-4 w-4" />
+                  {t("interactiveMessage")}
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem onClick={() => setQuickReplyOpen(true)}>
                 <Zap className="mr-2 h-4 w-4" />
                 {t("quickReplies")}
@@ -718,17 +756,19 @@ export function MessageComposer({
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <GatedButton
-            variant="ghost"
-            size="sm"
-            canAct={!readOnly}
-            gateReason={tGate("reasons.sendMessages")}
-            title={readOnly ? undefined : t("sendTemplate")}
-            className="h-9 w-9 shrink-0 p-0 text-muted-foreground hover:text-foreground"
-            onClick={onOpenTemplates}
-          >
-            <LayoutTemplate className="h-4 w-4" />
-          </GatedButton>
+          {whatsappFeatures && (
+            <GatedButton
+              variant="ghost"
+              size="sm"
+              canAct={!readOnly}
+              gateReason={tGate("reasons.sendMessages")}
+              title={readOnly ? undefined : t("sendTemplate")}
+              className="h-9 w-9 shrink-0 p-0 text-muted-foreground hover:text-foreground"
+              onClick={onOpenTemplates}
+            >
+              <LayoutTemplate className="h-4 w-4" />
+            </GatedButton>
+          )}
 
           <GatedButton
             variant="ghost"
@@ -757,7 +797,9 @@ export function MessageComposer({
               readOnly
                 ? t("readOnlyPlaceholder")
                 : sessionExpired
-                  ? t("sessionExpiredPlaceholder")
+                  ? whatsappFeatures
+                    ? t("sessionExpiredPlaceholder")
+                    : t("sessionExpiredPlaceholderSocial")
                   : t("typeMessagePlaceholder")
             }
             disabled={sessionExpired || readOnly}

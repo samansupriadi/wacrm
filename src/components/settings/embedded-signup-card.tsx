@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { Loader2, Zap } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { FB_APP_ID, loadFacebookSdk } from '@/lib/meta-channels/fb-sdk';
 import {
   Card,
   CardContent,
@@ -24,52 +25,9 @@ import {
  * Once both arrive we POST them to /api/whatsapp/embedded-signup.
  */
 
-const APP_ID = process.env.NEXT_PUBLIC_META_APP_ID ?? '';
+const APP_ID = FB_APP_ID;
 const CONFIG_ID = process.env.NEXT_PUBLIC_META_EMBEDDED_SIGNUP_CONFIG_ID ?? '';
-const SDK_SRC = 'https://connect.facebook.net/en_US/sdk.js';
-
-interface FbLoginResponse {
-  authResponse?: { code?: string } | null;
-  status?: string;
-}
-interface FbSdk {
-  init: (opts: Record<string, unknown>) => void;
-  login: (
-    cb: (r: FbLoginResponse) => void,
-    opts: Record<string, unknown>
-  ) => void;
-}
-declare global {
-  interface Window {
-    FB?: FbSdk;
-    fbAsyncInit?: () => void;
-  }
-}
-
-function loadSdk(): Promise<FbSdk> {
-  return new Promise((resolve, reject) => {
-    if (window.FB) return resolve(window.FB);
-    window.fbAsyncInit = () => {
-      if (!window.FB) return reject(new Error('FB SDK missing'));
-      window.FB.init({
-        appId: APP_ID,
-        autoLogAppEvents: true,
-        xfbml: false,
-        version: 'v21.0',
-      });
-      resolve(window.FB);
-    };
-    if (!document.querySelector(`script[src="${SDK_SRC}"]`)) {
-      const s = document.createElement('script');
-      s.src = SDK_SRC;
-      s.async = true;
-      s.defer = true;
-      s.crossOrigin = 'anonymous';
-      s.onerror = () => reject(new Error('FB SDK failed to load'));
-      document.body.appendChild(s);
-    }
-  });
-}
+const loadSdk = loadFacebookSdk;
 
 export function embeddedSignupEnabled(): boolean {
   return Boolean(APP_ID && CONFIG_ID);

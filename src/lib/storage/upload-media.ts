@@ -149,6 +149,9 @@ export async function deleteAccountMedia(
   bucket: string,
   path: string,
 ): Promise<void> {
+  // Empty path = media the caller doesn't own (e.g. a media-library asset
+  // attached in the composer) — never delete it.
+  if (!path) return;
   const supabase = createClient();
   const { error } = await supabase.storage.from(bucket).remove([path]);
   if (error) throw new Error(error.message);

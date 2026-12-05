@@ -14,8 +14,11 @@ import {
   Bot,
   Building2,
   Crown,
+  Gift,
   GitBranch,
+  Image as ImageIcon,
   LayoutDashboard,
+  LifeBuoy,
   LogOut,
   MessageSquare,
   Radio,
@@ -92,21 +95,43 @@ interface NavItem {
   beta?: boolean;
 }
 
-const navItems: NavItem[] = [
-  { href: "/dashboard", labelKey: "dashboard", icon: LayoutDashboard },
-  { href: "/inbox", labelKey: "inbox", icon: MessageSquare },
-  { href: "/notifications", labelKey: "notifications", icon: Bell },
-  { href: "/contacts", labelKey: "contacts", icon: Users },
-  { href: "/pipelines", labelKey: "pipelines", icon: GitBranch },
-  { href: "/broadcasts", labelKey: "broadcasts", icon: Radio },
-  { href: "/automations", labelKey: "automations", icon: Zap },
-  { href: "/flows", labelKey: "flows", icon: Workflow, beta: true },
-  { href: "/agents", labelKey: "aiAgents", icon: Bot },
+// Grouped like the product's mental model: talk to customers, manage
+// them, reach them at scale. `labelKey` of a group lives under
+// Sidebar.groups.*.
+const navGroups: { labelKey: string; items: NavItem[] }[] = [
+  {
+    labelKey: "main",
+    items: [
+      { href: "/dashboard", labelKey: "dashboard", icon: LayoutDashboard },
+      { href: "/inbox", labelKey: "inbox", icon: MessageSquare },
+      { href: "/notifications", labelKey: "notifications", icon: Bell },
+    ],
+  },
+  {
+    labelKey: "crm",
+    items: [
+      { href: "/contacts", labelKey: "contacts", icon: Users },
+      { href: "/pipelines", labelKey: "pipelines", icon: GitBranch },
+    ],
+  },
+  {
+    labelKey: "engage",
+    items: [
+      { href: "/broadcasts", labelKey: "broadcasts", icon: Radio },
+      { href: "/media", labelKey: "media", icon: ImageIcon },
+      { href: "/automations", labelKey: "automations", icon: Zap },
+      { href: "/flows", labelKey: "flows", icon: Workflow, beta: true },
+      { href: "/agents", labelKey: "aiAgents", icon: Bot },
+    ],
+  },
 ];
 
 const baseBottomNavItems = [
   { href: "/settings", labelKey: "settings", icon: Settings },
+  { href: "/help", labelKey: "help", icon: LifeBuoy },
 ];
+// Owners/admins only — the affiliate program pays out to the account.
+const affiliateNavItem = { href: "/affiliate", labelKey: "affiliate", icon: Gift };
 // Only for the SaaS operator (PLATFORM_ADMIN_EMAILS).
 const platformAdminNavItem = { href: "/admin", labelKey: "platformAdmin", icon: Building2 };
 
@@ -125,9 +150,13 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
   const totalUnread = useTotalUnread();
   const unreadNotifications = useUnreadNotifications();
   const { billing } = useBilling();
-  const bottomNavItems = billing?.isPlatformAdmin
-    ? [...baseBottomNavItems, platformAdminNavItem]
-    : baseBottomNavItems;
+  const { canEditSettings } = useAuth();
+  const bottomNavItems = [
+    ...baseBottomNavItems.slice(0, 1),
+    ...(canEditSettings ? [affiliateNavItem] : []),
+    ...baseBottomNavItems.slice(1),
+    ...(billing?.isPlatformAdmin ? [platformAdminNavItem] : []),
+  ];
   // Only surface the account-name strip when it actually carries
   // information. A solo user's personal account is named after them
   // (the 017 signup trigger seeds it from `full_name`), so showing it
@@ -216,8 +245,13 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
 
         {/* Main navigation */}
         <nav className="flex-1 overflow-y-auto px-3 py-4">
+          {navGroups.map((group, gi) => (
+          <div key={group.labelKey} className={gi > 0 ? "mt-4" : undefined}>
+          <p className="mb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70">
+            {t(`groups.${group.labelKey}`)}
+          </p>
           <ul className="flex flex-col gap-1">
-            {navItems.map((item) => {
+            {group.items.map((item) => {
               const isActive =
                 pathname === item.href ||
                 (item.href !== "/dashboard" && pathname.startsWith(item.href));
@@ -276,6 +310,8 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
               );
             })}
           </ul>
+          </div>
+          ))}
 
           <div className="my-4 border-t border-border" />
 

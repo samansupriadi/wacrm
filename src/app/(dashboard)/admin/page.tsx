@@ -17,6 +17,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { AnnouncementsAdmin } from '@/components/admin/announcements-admin';
+import { AffiliatesAdmin } from '@/components/admin/affiliates-admin';
 import {
   Dialog,
   DialogContent,
@@ -338,6 +340,9 @@ export default function PlatformAdminPage() {
           </CardContent>
         </Card>
       )}
+
+      <AnnouncementsAdmin />
+      <AffiliatesAdmin />
 
       {editing && data && (
         <EditSubscriptionDialog

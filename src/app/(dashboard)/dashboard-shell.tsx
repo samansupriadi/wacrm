@@ -11,6 +11,7 @@ import { PresenceHeartbeat } from "@/components/presence/presence-heartbeat";
 import { BrowserNotificationsListener } from "@/components/notifications/browser-notifications-listener";
 import { BillingProvider, useBilling } from "@/hooks/use-billing";
 import { SubscriptionBanner, SuspendedScreen } from "@/components/billing/subscription-banner";
+import { AnnouncementBar } from "@/components/layout/announcement-bar";
 
 // Auth-gated dashboard shell. Extracted from the layout so the layout
 // itself can stay a server component and export metadata (noindex) —
@@ -68,6 +69,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
           {/* Above every page: writes are being rejected and here's why.
               Renders nothing unless the account/role failed to resolve. */}
           <AccountAccessAlert />
+          <AnnouncementBar />
           <SubscriptionBanner />
           {children}
         </main>

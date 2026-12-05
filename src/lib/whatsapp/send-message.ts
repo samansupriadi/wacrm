@@ -49,6 +49,7 @@ import {
   templateContentText,
   templateHeaderMediaUrl,
 } from '@/lib/whatsapp/template-body';
+import { sendViaMetaChannel } from '@/lib/meta-channels/send';
 
 export const MEDIA_KINDS = ['image', 'video', 'document', 'audio'] as const;
 export const VALID_MESSAGE_TYPES = [
@@ -237,6 +238,12 @@ export async function sendMessageToConversation(
   }
 
   const contact = conversation.contact;
+
+  // Instagram / Messenger conversations (migration 066) go through the
+  // Page, not the WhatsApp Cloud API.
+  if (conversation.channel && conversation.channel !== 'whatsapp') {
+    return sendViaMetaChannel(db, accountId, conversation, params);
+  }
 
   // A contact is addressable by phone number OR by business-scoped user
   // ID. Meta withholds the phone number for a customer who has adopted

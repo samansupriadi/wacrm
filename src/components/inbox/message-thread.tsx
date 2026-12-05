@@ -73,6 +73,7 @@ import {
   isTempMessage,
   newTempMessageId,
 } from "@/lib/inbox/optimistic-messages";
+import { ChannelIcon } from "@/components/channels/channel-icon";
 
 const MESSAGE_PAGE_SIZE = 200;
 
@@ -990,7 +991,8 @@ export function MessageThread({
     );
   }
 
-  const displayName = contact.name || contactHandle(contact);
+  const displayName =
+    contact.name || contactHandle(contact) || t(`channelUser.${conversation.channel ?? "whatsapp"}`);
   const messageGroups = groupMessagesByDate(messages);
   const currentStatus = STATUS_OPTIONS.find(
     (s) => s.value === conversation.status
@@ -1031,7 +1033,12 @@ export function MessageThread({
             {displayName.charAt(0).toUpperCase()}
           </div>
           <div className="min-w-0">
-            <h2 className="truncate text-sm font-semibold text-foreground">{displayName}</h2>
+            <h2 className="flex items-center gap-1.5 truncate text-sm font-semibold text-foreground">
+              {conversation.channel && conversation.channel !== "whatsapp" && (
+                <ChannelIcon channel={conversation.channel} label={conversation.channel} />
+              )}
+              <span className="truncate">{displayName}</span>
+            </h2>
             <p className="truncate text-xs text-muted-foreground">
               {contactHandle(contact)}
             </p>
@@ -1304,6 +1311,7 @@ export function MessageThread({
         onSendMedia={handleSendMedia}
         onSendInteractive={handleSendInteractive}
         onOpenTemplates={handleOpenTemplates}
+        whatsappFeatures={!conversation.channel || conversation.channel === "whatsapp"}
         replyTo={replyTo}
         onClearReply={() => setReplyTo(null)}
       />

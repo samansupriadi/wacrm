@@ -42,7 +42,15 @@
     "menuProfile": "Profil",
     "menuSettings": "Pengaturan",
     "menuSignOut": "Keluar",
-    "platformAdmin": "Admin platform"
+    "platformAdmin": "Admin platform",
+    "help": "Bantuan",
+    "groups": {
+      "main": "Utama",
+      "crm": "CRM",
+      "engage": "Pemasaran"
+    },
+    "affiliate": "Afiliasi",
+    "media": "Media"
   },
   "Header": {
     "dashboard": "Dasbor",
@@ -60,7 +68,10 @@
     "menuProfile": "Profil",
     "menuSettings": "Pengaturan",
     "menuSignOut": "Keluar",
-    "platformAdmin": "Admin platform"
+    "platformAdmin": "Admin platform",
+    "help": "Bantuan",
+    "affiliate": "Program afiliasi",
+    "media": "Pustaka media"
   },
   "ModeToggle": {
     "switchMode": "Beralih ke mode {mode}"
@@ -328,6 +339,33 @@
         "days": "{value} hr {remainder} jam",
         "daysOnly": "{value} hr"
       }
+    },
+    "connectHero": {
+      "title": "Hubungkan WhatsApp Business Anda",
+      "subtitle": "Mulai balas pelanggan, kirim broadcast, dan otomasi layanan dalam hitungan menit — dengan WhatsApp Cloud API resmi dari Meta.",
+      "perks": {
+        "official": {
+          "title": "Resmi & aman",
+          "desc": "WhatsApp Business Platform resmi dari Meta — tanpa risiko nomor diblokir seperti tools tidak resmi."
+        },
+        "features": {
+          "title": "Semua dalam satu tempat",
+          "desc": "Kotak masuk tim, template, broadcast, otomasi, chatbot, dan AI."
+        },
+        "support": {
+          "title": "Dukungan lokal",
+          "desc": "Bantuan dalam Bahasa Indonesia kapan pun Anda butuh."
+        }
+      },
+      "stepsTitle": "Hubungkan dalam 3 langkah",
+      "steps": {
+        "one": "Klik tombol “Hubungkan WhatsApp”",
+        "two": "Masuk dengan akun Facebook Business",
+        "three": "Pilih atau tambahkan nomor, lalu izinkan akses"
+      },
+      "button": "Hubungkan WhatsApp",
+      "askAdmin": "Minta pemilik akun atau admin untuk menghubungkan WhatsApp.",
+      "duration": "Hanya sekitar 2 menit"
     }
   },
   "Inbox": {
@@ -350,7 +388,12 @@
       "clearAll": "Hapus semua",
       "noConversations": "Tidak ada percakapan",
       "noMessagesYet": "Belum ada pesan",
-      "unknown": "Tidak diketahui"
+      "unknown": "Tidak diketahui",
+      "channelUser": {
+        "whatsapp": "Pengguna WhatsApp",
+        "instagram": "Pengguna Instagram",
+        "messenger": "Pengguna Messenger"
+      }
     },
     "messageThread": {
       "backToConversations": "Kembali ke percakapan",
@@ -388,7 +431,12 @@
       "assigneeNoLongerMember": "Rekan tim tersebut sudah bukan anggota akun ini",
       "networkError": "kesalahan jaringan",
       "documentFallback": "Dokumen",
-      "you": "Anda"
+      "you": "Anda",
+      "channelUser": {
+        "whatsapp": "Pengguna WhatsApp",
+        "instagram": "Pengguna Instagram",
+        "messenger": "Pengguna Messenger"
+      }
     },
     "sessionTimer": {
       "expired": "Kedaluwarsa",
@@ -439,7 +487,10 @@
         "document": "dokumen",
         "audio": "audio"
       },
-      "uploadFailed": "Unggahan gagal."
+      "uploadFailed": "Unggahan gagal.",
+      "fromLibrary": "Dari pustaka media",
+      "sessionExpiredHintSocial": "Sudah lebih dari 24 jam sejak pesan terakhir pelanggan — Instagram dan Messenger hanya mengizinkan balasan dalam 24 jam.",
+      "sessionExpiredPlaceholderSocial": "Jendela 24 jam berakhir — tunggu pelanggan mengirim pesan lagi"
     },
     "bubble": {
       "photo": "Foto",
@@ -1990,7 +2041,8 @@
       "inbox": "Kotak masuk",
       "members": "Anggota tim",
       "api": "API key",
-      "billing": "Paket & tagihan"
+      "billing": "Paket & tagihan",
+      "channels": "Instagram & Messenger"
     },
     "groups": {
       "account": "Akun",
@@ -3208,7 +3260,62 @@
     "cancel": "Batal",
     "save": "Simpan",
     "saved": "Tersimpan",
-    "saveFailed": "Gagal menyimpan perubahan."
+    "saveFailed": "Gagal menyimpan perubahan.",
+    "announcements": {
+      "title": "Pengumuman",
+      "new": "Pengumuman baru",
+      "empty": "Belum ada pengumuman. Pengumuman tampil sebagai banner di dasbor semua pelanggan.",
+      "window": "{start} → {end}",
+      "levels": {
+        "info": "Info",
+        "warning": "Peringatan",
+        "success": "Kabar baik"
+      },
+      "activate": "Aktifkan",
+      "deactivate": "Nonaktifkan",
+      "edit": "Ubah",
+      "delete": "Hapus",
+      "confirmDelete": "Hapus “{title}”?",
+      "newTitle": "Pengumuman baru",
+      "editTitle": "Ubah pengumuman",
+      "fieldTitle": "Judul",
+      "fieldBody": "Pesan (opsional)",
+      "fieldLinkUrl": "Tautan (opsional)",
+      "fieldLinkLabel": "Teks tautan",
+      "linkPlaceholder": "https://… atau /settings",
+      "fieldLevel": "Jenis",
+      "fieldStarts": "Tampil mulai",
+      "fieldEnds": "Tampil sampai",
+      "windowHint": "Kosongkan “Tampil mulai” untuk langsung tampil, dan “Tampil sampai” agar tetap tampil sampai dinonaktifkan.",
+      "cancel": "Batal",
+      "save": "Simpan",
+      "saved": "Tersimpan",
+      "saveFailed": "Gagal menyimpan pengumuman."
+    },
+    "affiliates": {
+      "title": "Program afiliasi",
+      "enabled": "Program dibuka",
+      "percent": "Komisi (%)",
+      "recurring": "Bulan berulang",
+      "hold": "Masa tahan (hari)",
+      "minPayout": "Minimal pencairan (Rp)",
+      "recurringHint": "Bulan berulang: komisi untuk setiap pembayaran dalam sekian bulan setelah pendaftaran (0 = hanya pembayaran pertama).",
+      "save": "Simpan pengaturan",
+      "saved": "Tersimpan",
+      "saveFailed": "Gagal menyimpan.",
+      "payoutQueue": "Permintaan pencairan ({count})",
+      "noPayouts": "Tidak ada permintaan pencairan.",
+      "markPaid": "Tandai sudah ditransfer",
+      "reject": "Tolak",
+      "notePaid": "Referensi transfer (opsional):",
+      "noteRejected": "Alasan (terlihat oleh afiliator):",
+      "top": "Afiliator teratas",
+      "noAffiliates": "Belum ada afiliator.",
+      "colAccount": "Akun",
+      "colCode": "Kode",
+      "colReferred": "Diajak",
+      "colEarned": "Komisi"
+    }
   },
   "Landing": {
     "metaTitle": "CRM WhatsApp untuk tim yang berkembang",
@@ -3327,5 +3434,188 @@
     "contents": "Daftar isi",
     "seeTerms": "Baca Syarat & Ketentuan kami",
     "seePrivacy": "Baca Kebijakan Privasi kami"
+  },
+  "Announcements": {
+    "learnMore": "Selengkapnya",
+    "dismiss": "Tutup"
+  },
+  "Help": {
+    "title": "Bantuan & dukungan",
+    "description": "Jawaban untuk pertanyaan umum, dan cara menghubungi kami.",
+    "whatsappTitle": "Chat via WhatsApp",
+    "whatsappDesc": "Cara tercepat menghubungi tim kami di jam kerja.",
+    "whatsappAction": "Buka WhatsApp",
+    "whatsappPrefill": "Halo, saya butuh bantuan untuk akun saya.",
+    "emailTitle": "Email",
+    "emailAction": "Kirim email",
+    "docsTitle": "Dokumentasi",
+    "docsDesc": "Panduan langkah demi langkah untuk setiap fitur.",
+    "docsAction": "Buka dokumentasi",
+    "faqTitle": "Pertanyaan yang sering diajukan",
+    "faq": {
+      "connect": {
+        "q": "Bagaimana cara menghubungkan nomor WhatsApp?",
+        "a": "Buka Pengaturan → WhatsApp, klik Hubungkan WhatsApp, lalu ikuti popup Facebook. Anda juga bisa memasukkan Phone Number ID dan access token secara manual di halaman yang sama."
+      },
+      "template": {
+        "q": "Kenapa harus pakai template pesan?",
+        "a": "WhatsApp hanya mengizinkan pesan yang dimulai oleh bisnis lewat template yang disetujui Meta. Buat di Pengaturan → Template; persetujuan biasanya beberapa menit hingga beberapa jam."
+      },
+      "window": {
+        "q": "Apa itu jendela 24 jam?",
+        "a": "Setelah pelanggan mengirim pesan, Anda bebas membalas selama 24 jam. Di luar jendela itu, Anda hanya bisa mengirim template yang sudah disetujui."
+      },
+      "broadcast": {
+        "q": "Kenapa sebagian pesan broadcast gagal?",
+        "a": "Penyebab umum: template belum disetujui, nomor tidak terdaftar di WhatsApp, pelanggan memblokir Anda, atau batas pesan harian Meta untuk nomor Anda tercapai. Buka detail broadcast untuk melihat alasan per penerima."
+      },
+      "billing": {
+        "q": "Bagaimana paket dan pembayaran bekerja?",
+        "a": "Pilih paket di Pengaturan → Paket & tagihan dan bayar via QRIS, transfer bank, e-wallet, atau kartu. Paket aktif otomatis setelah pembayaran berhasil. Biaya percakapan WhatsApp ditagih terpisah oleh Meta."
+      },
+      "team": {
+        "q": "Bagaimana menambah anggota tim?",
+        "a": "Pengaturan → Anggota tim → Undang. Pilih peran (admin, agen, atau pengamat) lalu bagikan tautan undangannya."
+      }
+    },
+    "linksTitle": "Tautan cepat",
+    "linkWhatsapp": "Pengaturan WhatsApp",
+    "linkTemplates": "Template",
+    "linkBilling": "Paket & tagihan",
+    "linkTerms": "Syarat & Ketentuan",
+    "linkPrivacy": "Kebijakan Privasi"
+  },
+  "Affiliate": {
+    "title": "Program afiliasi",
+    "description": "Dapatkan {percent}% dari setiap pembayaran bisnis yang Anda ajak, selama {months, plural, =0 {pembayaran pertama mereka} one {# bulan} other {# bulan}}.",
+    "adminOnly": "Hanya pemilik akun atau admin yang dapat mengelola program afiliasi.",
+    "programClosed": "Program afiliasi sedang ditutup.",
+    "joinTitle": "Ajak dan dapatkan komisi",
+    "joinDesc": "Dapatkan link pribadi. Saat bisnis mendaftar lewat link itu dan membayar paket, Anda mendapat komisi {percent}%. Komisi bisa dicairkan setelah {hold} hari; minimal pencairan {min}.",
+    "join": "Gabung program afiliasi",
+    "joined": "Selamat bergabung! Link referal Anda sudah siap.",
+    "yourLink": "Link referal Anda",
+    "yourLinkDesc": "Bagikan link ini. Kode Anda: {code}",
+    "copy": "Salin",
+    "copied": "Link disalin",
+    "statReferred": "Bisnis yang diajak",
+    "statEarned": "Total komisi",
+    "statAvailable": "Bisa dicairkan",
+    "statPaid": "Sudah dicairkan",
+    "payoutTitle": "Pencairan",
+    "payoutDesc": "Komisi ditahan {hold} hari sebelum bisa dicairkan. Minimal pencairan {min}.",
+    "onHold": "{amount} masih dalam masa tahan.",
+    "inPayout": "{amount} menunggu ditransfer.",
+    "requestPayout": "Ajukan pencairan ({amount})",
+    "payoutRequested": "Pencairan diajukan. Kami akan segera mentransfer ke rekening Anda.",
+    "bankTitle": "Rekening bank",
+    "bankDesc": "Rekening tujuan pencairan komisi.",
+    "bankName": "Bank",
+    "bankNumber": "Nomor rekening",
+    "bankHolder": "Nama pemilik rekening",
+    "saveBank": "Simpan rekening",
+    "bankSaved": "Rekening tersimpan",
+    "commissionsTitle": "Komisi",
+    "noCommissions": "Belum ada komisi. Bagikan link Anda untuk mulai.",
+    "colDate": "Tanggal",
+    "colCustomer": "Bisnis",
+    "colPayment": "Pembayaran mereka",
+    "colCommission": "Komisi Anda",
+    "colStatus": "Status",
+    "commissionStatus": {
+      "pending": "Tertunda",
+      "inPayout": "Diproses",
+      "paid": "Dibayar",
+      "void": "Batal"
+    },
+    "payoutsTitle": "Riwayat pencairan",
+    "payoutStatus": {
+      "requested": "Menunggu transfer",
+      "paid": "Ditransfer",
+      "rejected": "Ditolak"
+    },
+    "failed": "Terjadi kesalahan. Silakan coba lagi.",
+    "errors": {
+      "disabled": "Program afiliasi sedang ditutup.",
+      "joinFailed": "Gagal membuat kode referal. Silakan coba lagi.",
+      "bankInvalid": "Isi nama bank, nomor rekening yang valid, dan nama pemilik rekening.",
+      "notJoined": "Gabung program afiliasi terlebih dahulu.",
+      "bankMissing": "Tambahkan rekening bank sebelum mengajukan pencairan.",
+      "openRequest": "Anda masih punya pencairan yang menunggu ditransfer.",
+      "belowMinimum": "Saldo yang bisa dicairkan masih di bawah minimal pencairan."
+    }
+  },
+  "Media": {
+    "title": "Pustaka media",
+    "description": "Gambar, video, dan dokumen yang bisa dipakai ulang tim Anda di chat.",
+    "summary": "{count, plural, one {# file} other {# file}} · {size}",
+    "upload": "Unggah",
+    "uploading": "Mengunggah {count}…",
+    "filter": "Filter jenis",
+    "filters": {
+      "all": "Semua",
+      "image": "Gambar",
+      "video": "Video",
+      "document": "Dokumen"
+    },
+    "search": "Cari nama file…",
+    "empty": "Belum ada media. Unggah foto produk, katalog, atau daftar harga untuk dipakai ulang di chat.",
+    "noMatch": "Tidak ada file yang cocok.",
+    "copyLink": "Link",
+    "linkCopied": "Link disalin",
+    "copyFailed": "Gagal menyalin link.",
+    "open": "Buka",
+    "delete": "Hapus",
+    "confirmDelete": "Hapus “{name}”? Pesan yang sudah terkirim tetap bisa dibuka.",
+    "deleteFailed": "Gagal menghapus file.",
+    "loadFailed": "Gagal memuat pustaka media.",
+    "pickerTitle": "Pilih dari pustaka media",
+    "pickerEmpty": "Belum ada media. Unggah file di menu Media pada sidebar.",
+    "errors": {
+      "unsupported": "{name}: jenis file tidak didukung (gunakan JPG, PNG, WebP, MP4, PDF, atau file Office).",
+      "tooLarge": "{name} terlalu besar untuk WhatsApp (gambar maks. 5 MB, video dan dokumen maks. 16 MB).",
+      "uploadFailed": "Gagal mengunggah {name}. {reason}"
+    }
+  },
+  "Channels": {
+    "title": "Instagram & Messenger",
+    "description": "Balas chat Instagram Direct dan Facebook Messenger dari kotak masuk yang sama dengan WhatsApp.",
+    "adminOnly": "Hanya pemilik akun atau admin yang dapat menghubungkan channel.",
+    "names": {
+      "instagram": "Instagram Direct",
+      "messenger": "Facebook Messenger"
+    },
+    "notConnected": "Belum terhubung",
+    "connectedPage": "Terhubung ke Page “{page}”",
+    "connectedIg": "Terhubung ke @{username} (Page “{page}”)",
+    "disconnect": "Putuskan",
+    "confirmDisconnect": "Putuskan {channel}? Percakapan yang ada tetap tersimpan; pesan baru tidak akan masuk lagi.",
+    "connectTitle": "Hubungkan Page Facebook",
+    "connectDesc": "Messenger memakai Page Facebook Anda. Instagram butuh akun profesional (bisnis atau kreator) yang terhubung ke Page tersebut.",
+    "loginButton": "Lanjutkan dengan Facebook",
+    "noPages": "Tidak ada Page. Pastikan Anda mengelola Page Facebook dan memberi akses ke Page tersebut.",
+    "pageWithIg": "Instagram terhubung: @{username}",
+    "pageNoIg": "Belum ada akun Instagram terhubung — hanya Messenger",
+    "choosePage": "Hubungkan Page ini",
+    "chooseChannel": "Pilih minimal satu channel.",
+    "manualTitle": "Hubungkan manual dengan Page access token",
+    "manualHint": "Meta Business Suite → Pengaturan → Page → buat Page access token dengan izin pages_messaging (dan instagram_manage_messages untuk Instagram).",
+    "pageId": "Page ID",
+    "pageToken": "Page access token",
+    "manualButton": "Hubungkan",
+    "connected": "Channel terhubung",
+    "sdkFailed": "Gagal memuat Facebook. Matikan ad blocker untuk halaman ini lalu coba lagi.",
+    "failed": "Terjadi kesalahan. Silakan coba lagi.",
+    "webhookHint": "Admin platform perlu mendaftarkan webhook Meta App (Messenger dan Instagram) ke /api/meta/webhook satu kali.",
+    "errors": {
+      "invalidInput": "Periksa kembali isian Anda lalu coba lagi.",
+      "noInstagram": "Page ini belum terhubung dengan akun Instagram profesional.",
+      "subscribeFailed": "Facebook menolak mendaftarkan Page untuk menerima pesan. {reason}",
+      "linkedElsewhere": "Page atau akun Instagram ini sudah terhubung ke akun lain.",
+      "tokenRejected": "Facebook menolak Page ID atau token. {reason}",
+      "fbLoginDisabled": "Login Facebook belum dikonfigurasi di server ini. Gunakan opsi manual.",
+      "loginFailed": "Gagal membaca daftar Page dari Facebook. Silakan coba lagi.",
+      "pageNotFound": "Page tersebut sudah tidak ada di akun Facebook Anda."
+    }
   }
 }

@@ -115,6 +115,11 @@ export interface Contact {
   /** WhatsApp username without the leading @. Display only: usernames
    *  are user-changeable, so they must never key a contact. */
   wa_username?: string | null;
+  /** Instagram-scoped user id / username and Messenger page-scoped id
+   *  (migration 066). Set only on contacts reached on those channels. */
+  ig_user_id?: string | null;
+  ig_username?: string | null;
+  fb_psid?: string | null;
   name?: string;
   email?: string;
   company?: string;
@@ -173,6 +178,8 @@ export interface Conversation {
   user_id: string;
   contact_id: string;
   status: ConversationStatus;
+  /** Messaging channel (migration 066). Absent on rows fetched before it. */
+  channel?: "whatsapp" | "instagram" | "messenger";
   assigned_agent_id?: string;
   last_message_text?: string;
   last_message_at?: string;
