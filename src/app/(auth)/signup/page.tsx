@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { normalizeReferralCode, readReferral, rememberReferral } from "@/lib/referral";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -77,12 +78,21 @@ function SignupPageInner() {
       : "/dashboard";
     const emailRedirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
 
+    const urlRef = normalizeReferralCode(
+      new URLSearchParams(window.location.search).get("ref"),
+    );
+    if (urlRef) rememberReferral(urlRef);
+    const referralCode = urlRef ?? readReferral();
+
     const { error } = await supabase.auth.signUp({
       email,
       password,
       options: {
         data: {
           full_name: fullName,
+          // Affiliate attribution (migration 064): ?ref= on this page or
+          // the first-touch cookie set on the public pages.
+          ...(referralCode ? { referral_code: referralCode } : {}),
         },
         emailRedirectTo,
       },

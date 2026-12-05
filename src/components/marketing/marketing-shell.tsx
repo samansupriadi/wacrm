@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { MessageSquare } from 'lucide-react';
 
 import { appName, supportEmail } from '@/lib/brand';
+import { ReferralCapture } from './referral-capture';
 
 /** Header + footer for the public pages (landing, pricing). */
 export async function MarketingShell({ children }: { children: ReactNode }) {
@@ -13,6 +14,7 @@ export async function MarketingShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="bg-background text-foreground min-h-screen">
+      <ReferralCapture />
       <header className="border-border bg-background/80 sticky top-0 z-20 border-b backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4">
           <Link href="/" className="flex items-center gap-2">

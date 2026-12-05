@@ -14,6 +14,7 @@ import {
   Bot,
   Building2,
   Crown,
+  Gift,
   GitBranch,
   LayoutDashboard,
   LifeBuoy,
@@ -127,6 +128,8 @@ const baseBottomNavItems = [
   { href: "/settings", labelKey: "settings", icon: Settings },
   { href: "/help", labelKey: "help", icon: LifeBuoy },
 ];
+// Owners/admins only — the affiliate program pays out to the account.
+const affiliateNavItem = { href: "/affiliate", labelKey: "affiliate", icon: Gift };
 // Only for the SaaS operator (PLATFORM_ADMIN_EMAILS).
 const platformAdminNavItem = { href: "/admin", labelKey: "platformAdmin", icon: Building2 };
 
@@ -145,9 +148,13 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
   const totalUnread = useTotalUnread();
   const unreadNotifications = useUnreadNotifications();
   const { billing } = useBilling();
-  const bottomNavItems = billing?.isPlatformAdmin
-    ? [...baseBottomNavItems, platformAdminNavItem]
-    : baseBottomNavItems;
+  const { canEditSettings } = useAuth();
+  const bottomNavItems = [
+    ...baseBottomNavItems.slice(0, 1),
+    ...(canEditSettings ? [affiliateNavItem] : []),
+    ...baseBottomNavItems.slice(1),
+    ...(billing?.isPlatformAdmin ? [platformAdminNavItem] : []),
+  ];
   // Only surface the account-name strip when it actually carries
   // information. A solo user's personal account is named after them
   // (the 017 signup trigger seeds it from `full_name`), so showing it

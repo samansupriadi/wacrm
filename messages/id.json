@@ -48,7 +48,8 @@
       "main": "Utama",
       "crm": "CRM",
       "engage": "Pemasaran"
-    }
+    },
+    "affiliate": "Afiliasi"
   },
   "Header": {
     "dashboard": "Dasbor",
@@ -67,7 +68,8 @@
     "menuSettings": "Pengaturan",
     "menuSignOut": "Keluar",
     "platformAdmin": "Admin platform",
-    "help": "Bantuan"
+    "help": "Bantuan",
+    "affiliate": "Program afiliasi"
   },
   "ModeToggle": {
     "switchMode": "Beralih ke mode {mode}"
@@ -3273,6 +3275,30 @@
       "save": "Simpan",
       "saved": "Tersimpan",
       "saveFailed": "Gagal menyimpan pengumuman."
+    },
+    "affiliates": {
+      "title": "Program afiliasi",
+      "enabled": "Program dibuka",
+      "percent": "Komisi (%)",
+      "recurring": "Bulan berulang",
+      "hold": "Masa tahan (hari)",
+      "minPayout": "Minimal pencairan (Rp)",
+      "recurringHint": "Bulan berulang: komisi untuk setiap pembayaran dalam sekian bulan setelah pendaftaran (0 = hanya pembayaran pertama).",
+      "save": "Simpan pengaturan",
+      "saved": "Tersimpan",
+      "saveFailed": "Gagal menyimpan.",
+      "payoutQueue": "Permintaan pencairan ({count})",
+      "noPayouts": "Tidak ada permintaan pencairan.",
+      "markPaid": "Tandai sudah ditransfer",
+      "reject": "Tolak",
+      "notePaid": "Referensi transfer (opsional):",
+      "noteRejected": "Alasan (terlihat oleh afiliator):",
+      "top": "Afiliator teratas",
+      "noAffiliates": "Belum ada afiliator.",
+      "colAccount": "Akun",
+      "colCode": "Kode",
+      "colReferred": "Diajak",
+      "colEarned": "Komisi"
     }
   },
   "Landing": {
@@ -3442,5 +3468,65 @@
     "linkBilling": "Paket & tagihan",
     "linkTerms": "Syarat & Ketentuan",
     "linkPrivacy": "Kebijakan Privasi"
+  },
+  "Affiliate": {
+    "title": "Program afiliasi",
+    "description": "Dapatkan {percent}% dari setiap pembayaran bisnis yang Anda ajak, selama {months, plural, =0 {pembayaran pertama mereka} one {# bulan} other {# bulan}}.",
+    "adminOnly": "Hanya pemilik akun atau admin yang dapat mengelola program afiliasi.",
+    "programClosed": "Program afiliasi sedang ditutup.",
+    "joinTitle": "Ajak dan dapatkan komisi",
+    "joinDesc": "Dapatkan link pribadi. Saat bisnis mendaftar lewat link itu dan membayar paket, Anda mendapat komisi {percent}%. Komisi bisa dicairkan setelah {hold} hari; minimal pencairan {min}.",
+    "join": "Gabung program afiliasi",
+    "joined": "Selamat bergabung! Link referal Anda sudah siap.",
+    "yourLink": "Link referal Anda",
+    "yourLinkDesc": "Bagikan link ini. Kode Anda: {code}",
+    "copy": "Salin",
+    "copied": "Link disalin",
+    "statReferred": "Bisnis yang diajak",
+    "statEarned": "Total komisi",
+    "statAvailable": "Bisa dicairkan",
+    "statPaid": "Sudah dicairkan",
+    "payoutTitle": "Pencairan",
+    "payoutDesc": "Komisi ditahan {hold} hari sebelum bisa dicairkan. Minimal pencairan {min}.",
+    "onHold": "{amount} masih dalam masa tahan.",
+    "inPayout": "{amount} menunggu ditransfer.",
+    "requestPayout": "Ajukan pencairan ({amount})",
+    "payoutRequested": "Pencairan diajukan. Kami akan segera mentransfer ke rekening Anda.",
+    "bankTitle": "Rekening bank",
+    "bankDesc": "Rekening tujuan pencairan komisi.",
+    "bankName": "Bank",
+    "bankNumber": "Nomor rekening",
+    "bankHolder": "Nama pemilik rekening",
+    "saveBank": "Simpan rekening",
+    "bankSaved": "Rekening tersimpan",
+    "commissionsTitle": "Komisi",
+    "noCommissions": "Belum ada komisi. Bagikan link Anda untuk mulai.",
+    "colDate": "Tanggal",
+    "colCustomer": "Bisnis",
+    "colPayment": "Pembayaran mereka",
+    "colCommission": "Komisi Anda",
+    "colStatus": "Status",
+    "commissionStatus": {
+      "pending": "Tertunda",
+      "inPayout": "Diproses",
+      "paid": "Dibayar",
+      "void": "Batal"
+    },
+    "payoutsTitle": "Riwayat pencairan",
+    "payoutStatus": {
+      "requested": "Menunggu transfer",
+      "paid": "Ditransfer",
+      "rejected": "Ditolak"
+    },
+    "failed": "Terjadi kesalahan. Silakan coba lagi.",
+    "errors": {
+      "disabled": "Program afiliasi sedang ditutup.",
+      "joinFailed": "Gagal membuat kode referal. Silakan coba lagi.",
+      "bankInvalid": "Isi nama bank, nomor rekening yang valid, dan nama pemilik rekening.",
+      "notJoined": "Gabung program afiliasi terlebih dahulu.",
+      "bankMissing": "Tambahkan rekening bank sebelum mengajukan pencairan.",
+      "openRequest": "Anda masih punya pencairan yang menunggu ditransfer.",
+      "belowMinimum": "Saldo yang bisa dicairkan masih di bawah minimal pencairan."
+    }
   }
 }

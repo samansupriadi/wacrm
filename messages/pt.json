@@ -48,7 +48,8 @@
       "main": "Overview",
       "crm": "CRM",
       "engage": "Engage"
-    }
+    },
+    "affiliate": "Affiliate"
   },
   "Header": {
     "dashboard": "Painel",
@@ -67,7 +68,8 @@
     "menuSettings": "Configurações",
     "menuSignOut": "Sair",
     "platformAdmin": "Platform admin",
-    "help": "Help"
+    "help": "Help",
+    "affiliate": "Affiliate program"
   },
   "ModeToggle": {
     "switchMode": "Mudar para o modo {mode}"
@@ -3273,6 +3275,30 @@
       "save": "Save",
       "saved": "Saved",
       "saveFailed": "Couldn't save the announcement."
+    },
+    "affiliates": {
+      "title": "Affiliate program",
+      "enabled": "Program open",
+      "percent": "Commission (%)",
+      "recurring": "Recurring months",
+      "hold": "Hold days",
+      "minPayout": "Minimum payout (Rp)",
+      "recurringHint": "Recurring months: commission on every payment within this many months after signup (0 = first payment only).",
+      "save": "Save settings",
+      "saved": "Saved",
+      "saveFailed": "Couldn't save.",
+      "payoutQueue": "Payout requests ({count})",
+      "noPayouts": "No payout requests waiting.",
+      "markPaid": "Mark transferred",
+      "reject": "Reject",
+      "notePaid": "Transfer reference (optional):",
+      "noteRejected": "Reason (shown to the affiliate):",
+      "top": "Top affiliates",
+      "noAffiliates": "No affiliates yet.",
+      "colAccount": "Account",
+      "colCode": "Code",
+      "colReferred": "Referred",
+      "colEarned": "Earned"
     }
   },
   "Landing": {
@@ -3442,5 +3468,65 @@
     "linkBilling": "Plan & billing",
     "linkTerms": "Terms of Service",
     "linkPrivacy": "Privacy Policy"
+  },
+  "Affiliate": {
+    "title": "Affiliate program",
+    "description": "Earn {percent}% of every payment from businesses you refer, for {months, plural, =0 {their first payment} one {# month} other {# months}}.",
+    "adminOnly": "Only the account owner or an admin can manage the affiliate program.",
+    "programClosed": "The affiliate program is currently closed.",
+    "joinTitle": "Share and earn",
+    "joinDesc": "Get a personal link. When a business signs up through it and pays for a plan, you earn {percent}% commission. Commissions become withdrawable after {hold} days; minimum payout {min}.",
+    "join": "Join the affiliate program",
+    "joined": "Welcome aboard! Your referral link is ready.",
+    "yourLink": "Your referral link",
+    "yourLinkDesc": "Share this link. Your code: {code}",
+    "copy": "Copy",
+    "copied": "Link copied",
+    "statReferred": "Businesses referred",
+    "statEarned": "Total earned",
+    "statAvailable": "Available to withdraw",
+    "statPaid": "Paid out",
+    "payoutTitle": "Payout",
+    "payoutDesc": "Commissions are held for {hold} days before they can be withdrawn. Minimum payout {min}.",
+    "onHold": "{amount} still in the holding period.",
+    "inPayout": "{amount} waiting for transfer.",
+    "requestPayout": "Request payout ({amount})",
+    "payoutRequested": "Payout requested. We'll transfer it to your bank account soon.",
+    "bankTitle": "Bank account",
+    "bankDesc": "Where we send your payouts.",
+    "bankName": "Bank",
+    "bankNumber": "Account number",
+    "bankHolder": "Account holder name",
+    "saveBank": "Save bank account",
+    "bankSaved": "Bank account saved",
+    "commissionsTitle": "Commissions",
+    "noCommissions": "No commissions yet. Share your link to get started.",
+    "colDate": "Date",
+    "colCustomer": "Business",
+    "colPayment": "Their payment",
+    "colCommission": "Your commission",
+    "colStatus": "Status",
+    "commissionStatus": {
+      "pending": "Pending",
+      "inPayout": "In payout",
+      "paid": "Paid",
+      "void": "Void"
+    },
+    "payoutsTitle": "Payout history",
+    "payoutStatus": {
+      "requested": "Waiting for transfer",
+      "paid": "Transferred",
+      "rejected": "Rejected"
+    },
+    "failed": "Something went wrong. Please try again.",
+    "errors": {
+      "disabled": "The affiliate program is currently closed.",
+      "joinFailed": "Couldn't create your referral code. Please try again.",
+      "bankInvalid": "Please fill in the bank name, a valid account number and the account holder name.",
+      "notJoined": "Join the affiliate program first.",
+      "bankMissing": "Add your bank account before requesting a payout.",
+      "openRequest": "You already have a payout waiting for transfer.",
+      "belowMinimum": "Your available balance is below the minimum payout."
+    }
   }
 }
