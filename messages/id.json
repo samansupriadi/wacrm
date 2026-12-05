@@ -3315,6 +3315,64 @@
       "colCode": "Kode",
       "colReferred": "Diajak",
       "colEarned": "Komisi"
+    },
+    "metaSetup": {
+      "title": "Koneksi Meta (pengaturan sekali saja)",
+      "description": "{done} dari {total} langkah wajib selesai. Cukup dilakukan sekali oleh pemilik platform — setelah itu pelanggan hanya menghubungkan nomornya masing-masing.",
+      "lastWhatsApp": "Pesan WhatsApp terakhir diterima",
+      "lastSocial": "Pesan Instagram/Messenger terakhir diterima",
+      "never": "belum pernah",
+      "optional": "opsional",
+      "notSet": "belum diisi di server",
+      "copy": "Salin",
+      "copied": "Disalin",
+      "copyFailed": "Gagal menyalin.",
+      "reveal": "Tampilkan / sembunyikan",
+      "fields": {
+        "appDomain": "App domain",
+        "privacyUrl": "URL Kebijakan Privasi",
+        "termsUrl": "URL Syarat & Ketentuan",
+        "dataDeletionUrl": "URL instruksi penghapusan data",
+        "callbackUrl": "Callback URL",
+        "verifyToken": "Verify token"
+      },
+      "steps": {
+        "createApp": {
+          "title": "Buat Meta App",
+          "body": "Di Meta for Developers: Create App → use case \"Connect with customers through WhatsApp\" → pilih business portfolio Anda.\nLalu isi App ID ke .env.local sebagai NEXT_PUBLIC_META_APP_ID dan build ulang — halaman ini akan langsung menautkan ke app Anda.",
+          "link": "Buka Meta for Developers"
+        },
+        "appSecret": {
+          "title": "Pasang App Secret dan verify token di server",
+          "body": "App settings → Basic → App secret → Show. Tempel ke .env.local sebagai META_APP_SECRET (jangan ke chat), lalu jalankan: docker compose up -d.\nMETA_WEBHOOK_VERIFY_TOKEN juga harus terisi (dibuat oleh scripts/gen-secrets.mjs).",
+          "link": "Buka App settings → Basic"
+        },
+        "basicSettings": {
+          "title": "Lengkapi pengaturan dasar app",
+          "body": "App settings → Basic: tempel nilai-nilai ini, pilih kategori dan ikon app, lalu Save. Meta mewajibkannya sebelum app bisa Live atau lolos App Review.",
+          "link": "Buka App settings → Basic"
+        },
+        "whatsappWebhook": {
+          "title": "Daftarkan webhook WhatsApp",
+          "body": "Use case WhatsApp → Configuration (atau Step 2. Production setup) → Webhook → Edit: tempel callback URL dan verify token, klik Verify and save, lalu Subscribe field \"messages\".\nSelesai jika pesan dari pelanggan muncul sebagai \"pesan terakhir diterima\" di atas.",
+          "link": "Buka use case WhatsApp"
+        },
+        "testNumber": {
+          "title": "Hubungkan nomor ke sebuah akun",
+          "body": "API Setup / Step 1. Try it out: salin Phone number ID dan WhatsApp Business Account ID, buat access token, lalu isi di Pengaturan → WhatsApp pada akun Anda.\nNomor tes gratis +1 555 tidak bisa mengirim ke nomor Indonesia (error 130497) — daftarkan nomor asli di Step 2. Production setup untuk bisa mengirim.",
+          "link": "Buka API Setup"
+        },
+        "socialWebhook": {
+          "title": "Webhook Instagram & Messenger",
+          "body": "Tambahkan produk Messenger dan Instagram. Di bagian Webhooks masing-masing, tempel callback URL ini dan verify token yang sama; subscribe \"messages\" (dan \"messaging_postbacks\" untuk Messenger).",
+          "link": "Buka use case app"
+        },
+        "techProvider": {
+          "title": "Tombol \"Hubungkan WhatsApp\" sekali klik untuk pelanggan (Tech Provider)",
+          "body": "1) Verifikasi business portfolio Anda (Business settings → Security Center).\n2) Di dashboard app klik \"Become a Tech Provider\" dan selesaikan langkahnya.\n3) Facebook Login for Business → Configurations → buat konfigurasi \"WhatsApp Embedded Signup\".\n4) Isi Configuration ID-nya ke .env.local sebagai NEXT_PUBLIC_META_EMBEDDED_SIGNUP_CONFIG_ID lalu build ulang. Pelanggan akan mendapat tombol \"Hubungkan WhatsApp\".",
+          "link": "Buka verifikasi bisnis"
+        }
+      }
     }
   },
   "Landing": {

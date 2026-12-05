@@ -19,6 +19,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnnouncementsAdmin } from '@/components/admin/announcements-admin';
 import { AffiliatesAdmin } from '@/components/admin/affiliates-admin';
+import { MetaSetupAdmin } from '@/components/admin/meta-setup-admin';
 import {
   Dialog,
   DialogContent,
@@ -127,6 +128,8 @@ export default function PlatformAdminPage() {
         </h1>
         <p className="text-muted-foreground mt-1 text-sm">{t('description')}</p>
       </div>
+
+      <MetaSetupAdmin />
 
       {stats && (
         <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
