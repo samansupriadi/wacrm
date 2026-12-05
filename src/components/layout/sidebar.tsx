@@ -23,6 +23,7 @@ import {
   MessageSquare,
   Radio,
   Settings,
+  Share2,
   Shield,
   User,
   UserCog,
@@ -118,6 +119,7 @@ const navGroups: { labelKey: string; items: NavItem[] }[] = [
     labelKey: "engage",
     items: [
       { href: "/broadcasts", labelKey: "broadcasts", icon: Radio },
+      { href: "/social", labelKey: "social", icon: Share2 },
       { href: "/media", labelKey: "media", icon: ImageIcon },
       { href: "/automations", labelKey: "automations", icon: Zap },
       { href: "/flows", labelKey: "flows", icon: Workflow, beta: true },

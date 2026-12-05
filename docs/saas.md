@@ -195,6 +195,41 @@ Catatan:
 - Broadcast, flow, otomasi, dan auto-reply AI saat ini **khusus WhatsApp**.
   Kontak Instagram/Messenger otomatis dilewati oleh broadcast.
 
+## Posting Sosmed (Facebook Page, Instagram, Telegram)
+
+Menu **Posting Sosmed**: kalender konten untuk menjadwalkan dan
+mempublikasikan posting ke Facebook Page, akun Instagram profesional, dan
+channel/grup Telegram. Ada tiga tampilan: **Kalender**, **Posting** (riwayat dan
+hasil per akun, beserta tautannya), dan **Ide** (draf yang belum dijadwalkan).
+Caption bisa ditulis dengan AI memakai key dari menu Agen AI.
+
+Setup sekali di Meta App (aplikasi yang sama dengan WhatsApp):
+
+1. Tambahkan use case **Manage everything on your Page** dan **Instagram API
+   with Facebook Login**.
+2. App Review: izin `pages_show_list`, `pages_read_engagement`,
+   `pages_manage_posts`, `instagram_basic`, `instagram_content_publish`, dan
+   `business_management`. Sebelum disetujui, izin ini hanya berlaku untuk
+   akun yang punya peran di app (admin/developer/tester).
+3. Pastikan cron berjalan. `scripts/cron.sh` memanggil `/api/social/cron` setiap
+   menit untuk menerbitkan posting terjadwal dan menyelesaikan video Instagram.
+
+Telegram tidak butuh App Review. Pelanggan cukup membuat bot lewat
+@BotFather, menjadikan bot admin di channel, lalu menempel token dan nama
+channel di dialog **Akun**.
+
+Catatan:
+
+- Media diambil dari Pustaka media lewat URL publik. Server Meta/Telegram
+  mengunduhnya sendiri, jadi URL storage Supabase harus bisa diakses dari
+  internet.
+- Instagram hanya menerima foto **JPG**. Video diposting sebagai Reels dan
+  diproses Meta beberapa menit (status "Sedang terbit").
+- Posting juga bisa dibuat lewat REST API (`GET /api/v1/social/accounts`,
+  `GET|POST /api/v1/social/posts`, scope `social:read` / `social:write`).
+- TikTok, YouTube, LinkedIn, X, dan Threads belum didukung. Tiap platform butuh
+  developer app dan review sendiri.
+
 ## Program afiliasi
 
 Setiap akun (pemilik/admin) bisa bergabung di menu **Afiliasi** dan mendapat

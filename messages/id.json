@@ -50,7 +50,8 @@
       "engage": "Pemasaran"
     },
     "affiliate": "Afiliasi",
-    "media": "Media"
+    "media": "Media",
+    "social": "Posting Sosmed"
   },
   "Header": {
     "dashboard": "Dasbor",
@@ -71,7 +72,8 @@
     "platformAdmin": "Admin platform",
     "help": "Bantuan",
     "affiliate": "Program afiliasi",
-    "media": "Pustaka media"
+    "media": "Pustaka media",
+    "social": "Posting Sosmed"
   },
   "ModeToggle": {
     "switchMode": "Beralih ke mode {mode}"
@@ -3674,6 +3676,157 @@
       "fbLoginDisabled": "Login Facebook belum dikonfigurasi di server ini. Gunakan opsi manual.",
       "loginFailed": "Gagal membaca daftar Page dari Facebook. Silakan coba lagi.",
       "pageNotFound": "Page tersebut sudah tidak ada di akun Facebook Anda."
+    }
+  },
+  "Social": {
+    "title": "Posting Sosmed",
+    "description": "Rencanakan, jadwalkan, dan publikasikan ke Facebook Page, Instagram, dan Telegram dari satu kalender.",
+    "manageAccounts": "Akun",
+    "createPost": "Buat posting",
+    "connectFirst": "Hubungkan Facebook Page, Instagram, atau channel Telegram untuk mulai posting →",
+    "views": {
+      "calendar": "Kalender",
+      "list": "Posting",
+      "ideas": "Ide"
+    },
+    "prevMonth": "Bulan sebelumnya",
+    "nextMonth": "Bulan berikutnya",
+    "createOn": "Buat posting pada {date}",
+    "mediaOnly": "(hanya media)",
+    "noIdeas": "Belum ada ide. Simpan posting sebagai ide untuk menyimpannya di sini sampai siap.",
+    "noPosts": "Belum ada posting terjadwal atau terbit bulan ini.",
+    "video": "Video",
+    "status": {
+      "draft": "Ide",
+      "scheduled": "Terjadwal",
+      "publishing": "Sedang terbit",
+      "published": "Terbit",
+      "partial": "Terbit sebagian",
+      "failed": "Gagal"
+    },
+    "plannedFor": "Rencana {date}",
+    "noDate": "Belum ada tanggal",
+    "scheduledFor": "Terbit {date}",
+    "mediaCount": "{count} media",
+    "resultStatus": {
+      "processing": "diproses…",
+      "published": "terbit",
+      "failed": "gagal"
+    },
+    "view": "Lihat",
+    "scheduleIdea": "Buka",
+    "edit": "Ubah",
+    "retry": "Coba lagi",
+    "delete": "Hapus",
+    "confirmDelete": "Hapus posting ini dari kalender? Posting yang sudah terbit tetap ada di platform.",
+    "deleteFailed": "Gagal menghapus posting.",
+    "retryFailed": "Gagal mencoba ulang posting.",
+    "loadFailed": "Gagal memuat posting.",
+    "composer": {
+      "title": "Buat posting",
+      "editTitle": "Ubah posting",
+      "targets": "Posting ke",
+      "noAccounts": "Belum ada akun terhubung — klik \"Akun\" terlebih dahulu.",
+      "caption": "Caption",
+      "aiButton": "Tulis dengan AI",
+      "aiBriefPlaceholder": "Posting tentang apa? mis. diskon 15% kain kafan premium selama Ramadan, gratis antar area Bekasi",
+      "aiWrite": "Tulis caption",
+      "aiImprove": "Perbaiki caption saat ini",
+      "aiHint": "Memakai key dan konteks bisnis dari Agen AI.",
+      "captionPlaceholder": "Tulis caption… boleh pakai hashtag dan emoji.",
+      "media": "Foto / video",
+      "removeMedia": "Hapus",
+      "addMedia": "Tambah",
+      "mediaHint": "Pilih dari Pustaka media. Instagram butuh minimal satu foto JPG atau satu video; hingga 10 foto menjadi carousel/album.",
+      "when": "Kapan",
+      "modes": {
+        "now": "Terbitkan sekarang",
+        "schedule": "Jadwalkan",
+        "draft": "Simpan sebagai ide"
+      },
+      "draftDateHint": "Tanggal rencana (opsional) — ide tidak pernah diterbitkan otomatis.",
+      "scheduleHint": "Waktu lokal Anda. Diterbitkan otomatis dalam satu menit.",
+      "cancel": "Batal",
+      "submit": {
+        "now": "Terbitkan sekarang",
+        "schedule": "Jadwalkan",
+        "draft": "Simpan ide"
+      },
+      "noDocuments": "Dokumen tidak bisa diposting — pilih foto atau video.",
+      "aiFailed": "AI tidak berhasil menulis caption.",
+      "saveFailed": "Gagal menyimpan posting.",
+      "result": {
+        "draft": "Disimpan ke Ide.",
+        "scheduled": "Terjadwal.",
+        "publishing": "Sedang terbit — Instagram masih memproses video.",
+        "published": "Berhasil terbit!",
+        "partial": "Terbit di sebagian akun; sisanya gagal — lihat tab Posting.",
+        "failed": "Gagal terbit — lihat alasannya di tab Posting."
+      }
+    },
+    "issues": {
+      "captionTooLong": "Caption lebih dari 5.000 karakter.",
+      "tooManyMedia": "Maksimal 10 foto atau video.",
+      "badMedia": "Salah satu file media tidak valid.",
+      "empty": "Tulis caption atau tambahkan media.",
+      "noTargets": "Pilih minimal satu akun tujuan.",
+      "instagramNeedsMedia": "Instagram butuh minimal satu foto atau video.",
+      "instagramJpegOnly": "Instagram hanya menerima foto JPG — unggah versi .jpg ke Pustaka media.",
+      "instagramCaptionTooLong": "Caption Instagram maksimal 2.200 karakter.",
+      "instagramOneVideo": "Di Instagram, video harus diposting sendiri (carousel hanya untuk foto).",
+      "facebookOneVideo": "Di Facebook, video harus diposting sendiri.",
+      "telegramTextTooLong": "Pesan teks Telegram maksimal 4.096 karakter."
+    },
+    "accounts": {
+      "title": "Akun media sosial",
+      "description": "Tujuan posting Anda. Setiap akun cukup dihubungkan sekali untuk seluruh tim.",
+      "connectedTitle": "Terhubung",
+      "none": "Belum ada yang terhubung.",
+      "platform": {
+        "facebook": "Facebook Page",
+        "instagram": "Instagram",
+        "telegram": "Telegram"
+      },
+      "disconnect": "Putuskan",
+      "confirmDisconnect": "Putuskan {name}? Posting terjadwal ke akun ini akan gagal.",
+      "adminOnly": "Hanya pemilik dan admin yang bisa menghubungkan atau memutus akun.",
+      "metaTitle": "Facebook Page & Instagram",
+      "metaHint": "Masuk dengan akun Facebook yang mengelola Page. Instagram harus akun profesional (bisnis/kreator) yang terhubung ke Page tersebut.",
+      "fbNotConfigured": "Login Facebook belum disiapkan di server ini (Admin platform → Koneksi Meta).",
+      "continueFacebook": "Lanjutkan dengan Facebook",
+      "noPages": "Akun Facebook ini tidak mengelola Page apa pun.",
+      "alreadyConnected": "Terhubung",
+      "addPage": "Tambah Page",
+      "addInstagram": "Tambah @{username}",
+      "noInstagram": "Tidak ada Instagram yang terhubung ke Page ini",
+      "telegramTitle": "Channel atau grup Telegram",
+      "telegramHint": "1. Di Telegram, chat @BotFather → /newbot → salin token bot.\n2. Tambahkan bot ke channel/grup Anda sebagai admin yang boleh memposting.\n3. Tempel token dan @username channel (atau chat id angka).",
+      "botToken": "Token bot",
+      "chat": "Channel / grup",
+      "connectTelegram": "Hubungkan Telegram",
+      "failed": "Terjadi kesalahan.",
+      "sdkFailed": "Gagal memuat login Facebook. Periksa koneksi atau ad blocker.",
+      "connected": "Akun terhubung."
+    },
+    "errors": {
+      "badRequest": "Permintaan tidak lengkap.",
+      "badSchedule": "Pilih waktu mulai sekarang sampai satu tahun ke depan.",
+      "unknownTarget": "Salah satu akun yang dipilih sudah tidak terhubung.",
+      "invalid": "Posting ini tidak bisa diterbitkan ke akun yang dipilih.",
+      "notFound": "Posting tidak ditemukan.",
+      "notEditable": "Posting yang sudah terbit tidak bisa diubah.",
+      "notDeletable": "Posting sedang diterbitkan — coba lagi sebentar lagi.",
+      "notRetryable": "Hanya posting yang gagal yang bisa dicoba ulang.",
+      "telegramInvalid": "Periksa token bot dan nama channel.",
+      "telegramNotAdmin": "Bot belum menjadi admin di channel/grup tersebut, atau tidak boleh memposting.",
+      "telegramFailed": "Telegram: {reason}",
+      "fbNotConfigured": "Login Facebook belum disiapkan di server ini.",
+      "fbFailed": "Facebook: {reason}",
+      "pageNotFound": "Page tersebut tidak dikelola akun Facebook ini.",
+      "noInstagram": "Page ini belum terhubung ke akun Instagram profesional.",
+      "captionBriefRequired": "Jelaskan isi posting atau tulis caption terlebih dahulu.",
+      "aiKeyUnreadable": "Key AI yang tersimpan tidak bisa dibaca — masukkan ulang di Agen AI.",
+      "aiNotConfigured": "Siapkan Agen AI (penyedia dan key) terlebih dahulu."
     }
   }
 }
