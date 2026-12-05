@@ -50,7 +50,8 @@
       "engage": "Engage"
     },
     "affiliate": "Affiliate",
-    "media": "Media"
+    "media": "Media",
+    "social": "Social posts"
   },
   "Header": {
     "dashboard": "Panel",
@@ -71,7 +72,8 @@
     "platformAdmin": "Platform admin",
     "help": "Help",
     "affiliate": "Affiliate program",
-    "media": "Media library"
+    "media": "Media library",
+    "social": "Social posts"
   },
   "ModeToggle": {
     "switchMode": "Cambiar al modo {mode}"
@@ -3674,6 +3676,157 @@
       "fbLoginDisabled": "Facebook login is not configured on this server. Use the manual option.",
       "loginFailed": "Couldn't read your Pages from Facebook. Please try again.",
       "pageNotFound": "That Page isn't in your Facebook account anymore."
+    }
+  },
+  "Social": {
+    "title": "Social posts",
+    "description": "Plan, schedule and publish to Facebook Pages, Instagram and Telegram from one calendar.",
+    "manageAccounts": "Accounts",
+    "createPost": "Create post",
+    "connectFirst": "Connect a Facebook Page, Instagram or Telegram channel to start posting →",
+    "views": {
+      "calendar": "Calendar",
+      "list": "Posts",
+      "ideas": "Ideas"
+    },
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "createOn": "Create a post on {date}",
+    "mediaOnly": "(media only)",
+    "noIdeas": "No ideas yet. Save a post as a draft to keep it here until it's ready.",
+    "noPosts": "No scheduled or published posts this month.",
+    "video": "Video",
+    "status": {
+      "draft": "Idea",
+      "scheduled": "Scheduled",
+      "publishing": "Publishing",
+      "published": "Published",
+      "partial": "Partly published",
+      "failed": "Failed"
+    },
+    "plannedFor": "Planned for {date}",
+    "noDate": "No date yet",
+    "scheduledFor": "Goes out {date}",
+    "mediaCount": "{count} media",
+    "resultStatus": {
+      "processing": "processing…",
+      "published": "published",
+      "failed": "failed"
+    },
+    "view": "View",
+    "scheduleIdea": "Open",
+    "edit": "Edit",
+    "retry": "Retry",
+    "delete": "Delete",
+    "confirmDelete": "Delete this post from the calendar? Anything already published stays on the platforms.",
+    "deleteFailed": "Couldn't delete the post.",
+    "retryFailed": "Couldn't retry the post.",
+    "loadFailed": "Couldn't load posts.",
+    "composer": {
+      "title": "Create post",
+      "editTitle": "Edit post",
+      "targets": "Post to",
+      "noAccounts": "No accounts connected yet — use \"Accounts\" first.",
+      "caption": "Caption",
+      "aiButton": "Write with AI",
+      "aiBriefPlaceholder": "What's the post about? e.g. 15% off premium shrouds during Ramadan, free delivery in Bekasi",
+      "aiWrite": "Write caption",
+      "aiImprove": "Improve current caption",
+      "aiHint": "Uses your AI agent's key and business context.",
+      "captionPlaceholder": "Write your caption… hashtags and emoji welcome.",
+      "media": "Photos / video",
+      "removeMedia": "Remove",
+      "addMedia": "Add",
+      "mediaHint": "Pick from the media library. Instagram needs at least one JPG photo or one video; up to 10 photos make a carousel/album.",
+      "when": "When",
+      "modes": {
+        "now": "Publish now",
+        "schedule": "Schedule",
+        "draft": "Save as idea"
+      },
+      "draftDateHint": "Optional planned date — ideas are never published automatically.",
+      "scheduleHint": "Your local time. Published automatically within a minute.",
+      "cancel": "Cancel",
+      "submit": {
+        "now": "Publish now",
+        "schedule": "Schedule",
+        "draft": "Save idea"
+      },
+      "noDocuments": "Documents can't be posted — choose a photo or video.",
+      "aiFailed": "The AI couldn't write a caption.",
+      "saveFailed": "Couldn't save the post.",
+      "result": {
+        "draft": "Saved to ideas.",
+        "scheduled": "Scheduled.",
+        "publishing": "Publishing — Instagram is still processing the video.",
+        "published": "Published!",
+        "partial": "Published to some accounts; others failed — see the Posts tab.",
+        "failed": "Publishing failed — see the reason in the Posts tab."
+      }
+    },
+    "issues": {
+      "captionTooLong": "The caption is longer than 5,000 characters.",
+      "tooManyMedia": "Use at most 10 photos or videos.",
+      "badMedia": "One of the media files is invalid.",
+      "empty": "Write a caption or add media.",
+      "noTargets": "Choose at least one account to post to.",
+      "instagramNeedsMedia": "Instagram needs at least one photo or video.",
+      "instagramJpegOnly": "Instagram only accepts JPG photos — upload a .jpg version to the media library.",
+      "instagramCaptionTooLong": "Instagram captions are limited to 2,200 characters.",
+      "instagramOneVideo": "On Instagram, a video must be posted on its own (carousels are photos only).",
+      "facebookOneVideo": "On Facebook, a video must be posted on its own.",
+      "telegramTextTooLong": "Telegram text messages are limited to 4,096 characters."
+    },
+    "accounts": {
+      "title": "Social accounts",
+      "description": "Where your posts go. Each account is connected once for the whole team.",
+      "connectedTitle": "Connected",
+      "none": "Nothing connected yet.",
+      "platform": {
+        "facebook": "Facebook Page",
+        "instagram": "Instagram",
+        "telegram": "Telegram"
+      },
+      "disconnect": "Disconnect",
+      "confirmDisconnect": "Disconnect {name}? Scheduled posts to it will fail.",
+      "adminOnly": "Only owners and admins can connect or disconnect accounts.",
+      "metaTitle": "Facebook Page & Instagram",
+      "metaHint": "Log in with a Facebook account that manages the Page. Instagram must be a professional (business/creator) account linked to that Page.",
+      "fbNotConfigured": "Facebook login isn't set up on this server yet (platform admin → Meta connection).",
+      "continueFacebook": "Continue with Facebook",
+      "noPages": "This Facebook account doesn't manage any Pages.",
+      "alreadyConnected": "Connected",
+      "addPage": "Add Page",
+      "addInstagram": "Add @{username}",
+      "noInstagram": "No Instagram account linked to this Page",
+      "telegramTitle": "Telegram channel or group",
+      "telegramHint": "1. In Telegram, chat with @BotFather → /newbot → copy the bot token.\n2. Add the bot to your channel/group as an admin allowed to post.\n3. Paste the token and the channel's @username (or numeric chat id).",
+      "botToken": "Bot token",
+      "chat": "Channel / group",
+      "connectTelegram": "Connect Telegram",
+      "failed": "Something went wrong.",
+      "sdkFailed": "Couldn't load Facebook login. Check your connection or ad blocker.",
+      "connected": "Account connected."
+    },
+    "errors": {
+      "badRequest": "The request is incomplete.",
+      "badSchedule": "Choose a time from now up to a year ahead.",
+      "unknownTarget": "One of the chosen accounts is no longer connected.",
+      "invalid": "This post can't be published to the chosen accounts.",
+      "notFound": "Post not found.",
+      "notEditable": "Published posts can't be edited.",
+      "notDeletable": "This post is being published right now — try again in a minute.",
+      "notRetryable": "Only failed posts can be retried.",
+      "telegramInvalid": "Check the bot token and the channel name.",
+      "telegramNotAdmin": "The bot isn't an admin of that channel/group, or can't post there.",
+      "telegramFailed": "Telegram said: {reason}",
+      "fbNotConfigured": "Facebook login isn't set up on this server.",
+      "fbFailed": "Facebook said: {reason}",
+      "pageNotFound": "That Page isn't managed by this Facebook account.",
+      "noInstagram": "This Page has no Instagram professional account linked.",
+      "captionBriefRequired": "Describe the post or write a caption first.",
+      "aiKeyUnreadable": "The saved AI key can't be read — re-enter it under AI agent.",
+      "aiNotConfigured": "Set up your AI agent (provider and key) first."
     }
   }
 }

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Minimal scheduler for docker-compose.yml's `cron` service.
 # Calls the app's cron endpoints with the shared secret:
-#   every minute — /api/automations/cron, /api/flows/cron
+#   every minute — /api/automations/cron, /api/flows/cron, /api/social/cron
 #   every hour   — /api/billing/cron
 # Uses busybox wget only (no packages to install).
 set -u
@@ -22,6 +22,7 @@ last_hour=""
 while true; do
   hit /api/automations/cron
   hit /api/flows/cron
+  hit /api/social/cron
   hour=$(date -u +%Y%m%d%H)
   if [ "$hour" != "$last_hour" ]; then
     hit /api/billing/cron
