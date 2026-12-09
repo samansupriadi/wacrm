@@ -2291,6 +2291,10 @@
         "rose": {
           "name": "로즈",
           "tagline": "소비자 브랜드, 크리에이터, 라이프스타일에 어울리는 대담하고 현대적인 색상입니다."
+        },
+        "sinergi": {
+          "name": "Sinergi",
+          "tagline": "The default — Sinergi Foundation green."
         }
       }
     },

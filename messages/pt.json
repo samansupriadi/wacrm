@@ -2274,7 +2274,7 @@
       "themes": {
         "violet": {
           "name": "Violeta",
-          "tagline": "O padrão — transmite confiança com um toque descontraído."
+          "tagline": "Transmite confiança com um toque descontraído."
         },
         "emerald": {
           "name": "Esmeralda",
@@ -2291,6 +2291,10 @@
         "rose": {
           "name": "Rosa",
           "tagline": "Marcante e moderno — para marcas de consumo, criadores de conteúdo e estilo de vida."
+        },
+        "sinergi": {
+          "name": "Sinergi",
+          "tagline": "The default — Sinergi Foundation green."
         }
       }
     },

@@ -2274,7 +2274,7 @@
       "themes": {
         "violet": {
           "name": "Violet",
-          "tagline": "The default — confident, slightly playful."
+          "tagline": "Confident, slightly playful."
         },
         "emerald": {
           "name": "Emerald",
@@ -2291,6 +2291,10 @@
         "rose": {
           "name": "Rose",
           "tagline": "Bold and modern — D2C, creator-economy, lifestyle."
+        },
+        "sinergi": {
+          "name": "Sinergi",
+          "tagline": "The default — Sinergi Foundation green."
         }
       }
     },

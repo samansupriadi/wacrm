@@ -65,8 +65,8 @@
  * THEMING — two orthogonal dimensions
  *
  *   1. MODE   (light / dark)  → neutral surfaces. Selected with
- *      `document.documentElement.dataset.mode`. Defaults to dark.
- *   2. ACCENT (violet / …)    → the primary color only. Selected
+ *      `document.documentElement.dataset.mode`. Defaults to light.
+ *   2. ACCENT (sinergi / …)    → the primary color only. Selected
  *      with `document.documentElement.dataset.theme`.
  *
  * The two compose: any accent works in either mode. Neutral
@@ -76,7 +76,7 @@
  * --sidebar-ring) live in the ACCENT blocks. They set disjoint
  * variables, so cascade order between them doesn't matter.
  *
- * `:root` carries the dark-mode + violet defaults so a visitor
+ * `:root` carries the light-mode + sinergi defaults so a visitor
  * renders correctly before JS runs; the boot script in
  * layout.tsx replays the saved mode + accent before first paint.
  *
@@ -90,48 +90,50 @@
 
 /* ---- MODE: neutral surfaces ---- */
 
-:root,
 html[data-mode="dark"] {
-  --background: oklch(0.13 0.01 260);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.18 0.01 260);
-  --card-2: oklch(0.205 0.01 260);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.18 0.01 260);
-  --popover-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.22 0.01 260);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.22 0.01 260);
-  --muted-foreground: oklch(0.65 0.01 260);
-  --accent: oklch(0.22 0.01 260);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.28 0.01 260);
-  --input: oklch(0.28 0.01 260);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  /* Charcoal, not black, and off-white text: pure white on near-black
+   * is what made long inbox sessions tiring. */
+  --background: oklch(0.2 0.008 270);
+  --foreground: oklch(0.93 0.004 270);
+  --card: oklch(0.235 0.008 270);
+  --card-2: oklch(0.255 0.008 270);
+  --card-foreground: oklch(0.93 0.004 270);
+  --popover: oklch(0.24 0.008 270);
+  --popover-foreground: oklch(0.93 0.004 270);
+  --secondary: oklch(0.27 0.008 270);
+  --secondary-foreground: oklch(0.93 0.004 270);
+  --muted: oklch(0.27 0.008 270);
+  --muted-foreground: oklch(0.72 0.01 270);
+  --accent: oklch(0.27 0.008 270);
+  --accent-foreground: oklch(0.93 0.004 270);
+  --destructive: oklch(0.65 0.19 25);
+  --border: oklch(0.32 0.008 270);
+  --input: oklch(0.34 0.008 270);
+  --chart-2: oklch(0.62 0 0);
+  --chart-3: oklch(0.5 0 0);
+  --chart-4: oklch(0.42 0 0);
+  --chart-5: oklch(0.34 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.16 0.01 260);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.22 0.01 260);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.28 0.01 260);
-  --status-good: #0ca30c;
-  --status-warning: #fab219;
-  --status-serious: #ec835a;
-  --status-critical: #e05252;
+  --sidebar: oklch(0.215 0.008 270);
+  --sidebar-foreground: oklch(0.93 0.004 270);
+  --sidebar-accent: oklch(0.27 0.008 270);
+  --sidebar-accent-foreground: oklch(0.93 0.004 270);
+  --sidebar-border: oklch(0.32 0.008 270);
+  --status-good: #4fb84f;
+  --status-warning: #e9a93a;
+  --status-serious: #e08a66;
+  --status-critical: #e06666;
 }
 
+:root,
 html[data-mode="light"] {
-  --background: oklch(0.99 0.002 260);
-  --foreground: oklch(0.21 0.01 260);
+  --background: oklch(0.985 0.002 270);
+  --foreground: oklch(0.24 0.03 285);
   --card: oklch(1 0 0);
   --card-2: oklch(0.985 0.002 260);
-  --card-foreground: oklch(0.21 0.01 260);
+  --card-foreground: oklch(0.24 0.03 285);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.01 260);
+  --popover-foreground: oklch(0.24 0.03 285);
   --secondary: oklch(0.967 0.003 260);
   --secondary-foreground: oklch(0.25 0.01 260);
   --muted: oklch(0.967 0.003 260);
@@ -146,8 +148,8 @@ html[data-mode="light"] {
   --chart-4: oklch(0.8 0.04 260);
   --chart-5: oklch(0.87 0.03 260);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0.002 260);
-  --sidebar-foreground: oklch(0.21 0.01 260);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.24 0.03 285);
   --sidebar-accent: oklch(0.96 0.004 260);
   --sidebar-accent-foreground: oklch(0.25 0.01 260);
   --sidebar-border: oklch(0.922 0.004 260);
@@ -159,7 +161,39 @@ html[data-mode="light"] {
 
 /* ---- ACCENT: primary color ---- */
 
+/* Sinergi Foundation green (#9DCD3E on sinergifoundation.org) with its
+ * navy as the second chart colour. On light surfaces the lime is too
+ * pale for text and white-on-lime buttons, so light mode uses a deeper
+ * leaf green; dark mode uses the brand lime with dark text on it. */
 :root,
+html[data-theme="sinergi"] {
+  --primary: oklch(0.56 0.14 132);
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-hover: oklch(0.5 0.13 132);
+  --primary-soft: oklch(0.56 0.14 132 / 0.11);
+  --primary-soft-2: oklch(0.56 0.14 132 / 0.2);
+  --ring: oklch(0.56 0.14 132);
+  --chart-1: oklch(0.6 0.15 130);
+  --chart-2: oklch(0.38 0.08 285);
+  --sidebar-primary: oklch(0.56 0.14 132);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-ring: oklch(0.56 0.14 132);
+}
+
+html[data-mode="dark"][data-theme="sinergi"] {
+  --primary: oklch(0.79 0.17 128);
+  --primary-foreground: oklch(0.22 0.04 130);
+  --primary-hover: oklch(0.84 0.15 128);
+  --primary-soft: oklch(0.79 0.17 128 / 0.13);
+  --primary-soft-2: oklch(0.79 0.17 128 / 0.22);
+  --ring: oklch(0.79 0.17 128);
+  --chart-1: oklch(0.79 0.17 128);
+  --chart-2: oklch(0.7 0.08 285);
+  --sidebar-primary: oklch(0.79 0.17 128);
+  --sidebar-primary-foreground: oklch(0.22 0.04 130);
+  --sidebar-ring: oklch(0.79 0.17 128);
+}
+
 html[data-theme="violet"] {
   --primary: oklch(0.526 0.247 293);
   --primary-foreground: oklch(0.985 0 0);

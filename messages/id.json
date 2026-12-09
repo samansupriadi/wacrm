@@ -2274,7 +2274,7 @@
       "themes": {
         "violet": {
           "name": "Violet",
-          "tagline": "Bawaan — percaya diri, sedikit playful."
+          "tagline": "Percaya diri, sedikit playful."
         },
         "emerald": {
           "name": "Emerald",
@@ -2291,6 +2291,10 @@
         "rose": {
           "name": "Rose",
           "tagline": "Berani dan modern — D2C, ekonomi kreator, gaya hidup."
+        },
+        "sinergi": {
+          "name": "Sinergi",
+          "tagline": "Bawaan — hijau Sinergi Foundation."
         }
       }
     },
