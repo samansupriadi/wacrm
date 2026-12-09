@@ -4323,6 +4323,92 @@
         "respondedAt": "Dijawab",
         "error": "Error"
       }
+    },
+    "exports": {
+      "newExport": "Ekspor baru",
+      "kindLabel": "Jenis data",
+      "download": "Unduh CSV",
+      "note": "File dibuat di browser Anda dari data yang boleh Anda lihat dan tidak disimpan di server. Riwayat di bawah mencatat siapa mengekspor apa; tombol Ekspor ulang membuat file baru dengan data terkini.",
+      "history": "Riwayat ekspor",
+      "emptyHistory": "Belum ada ekspor.",
+      "when": "Waktu",
+      "period": "Periode",
+      "by": "Oleh",
+      "rows": "Baris",
+      "rerun": "Ekspor ulang",
+      "rerunHint": "Buat ulang file dengan jenis dan periode yang sama",
+      "statusFailed": "Gagal",
+      "lastDays": "{days} hari terakhir",
+      "done": "{count, plural, =0 {Tidak ada data pada periode ini; file kosong diunduh.} other {# baris diekspor.}}",
+      "failed": "Ekspor gagal.",
+      "unnamed": "Tanpa nama",
+      "formerMember": "Bekas anggota",
+      "yes": "Ya",
+      "no": "Tidak",
+      "sender": {
+        "customer": "Pelanggan",
+        "ai": "AI",
+        "bot": "Bot"
+      },
+      "sla": {
+        "met": "Sesuai",
+        "breached": "Lewat",
+        "pending": "Menunggu"
+      },
+      "kinds": {
+        "conversations": {
+          "title": "Percakapan",
+          "description": "Daftar percakapan yang aktif pada periode, dengan status dan agen."
+        },
+        "messages": {
+          "title": "Riwayat chat",
+          "description": "Semua pesan masuk dan keluar pada periode."
+        },
+        "broadcast_recipients": {
+          "title": "Log broadcast",
+          "description": "Status pengiriman per penerima campaign."
+        },
+        "sla_sessions": {
+          "title": "Sesi SLA",
+          "description": "500 sesi terbaru dengan respons pertama dan status SLA."
+        },
+        "csat": {
+          "title": "Survei CSAT",
+          "description": "Survei kepuasan yang dikirim beserta skornya."
+        }
+      },
+      "columns": {
+        "id": "ID",
+        "contact": "Kontak",
+        "phone": "Nomor",
+        "channel": "Kanal",
+        "status": "Status",
+        "agent": "Agen",
+        "unread": "Belum dibaca",
+        "createdAt": "Dibuat",
+        "lastMessageAt": "Pesan terakhir",
+        "closedAt": "Diselesaikan",
+        "lastMessage": "Isi pesan terakhir",
+        "time": "Waktu",
+        "conversationId": "ID percakapan",
+        "sender": "Pengirim",
+        "type": "Tipe",
+        "content": "Isi",
+        "campaign": "Campaign",
+        "template": "Template",
+        "sentAt": "Dikirim",
+        "deliveredAt": "Terkirim",
+        "readAt": "Dibaca",
+        "repliedAt": "Dibalas",
+        "error": "Error",
+        "sessionStart": "Mulai sesi",
+        "respondedBy": "Dibalas oleh",
+        "firstResponseMinutes": "Respons pertama (menit)",
+        "sla": "SLA",
+        "autoResolved": "Otomatis",
+        "score": "Skor",
+        "respondedAt": "Dijawab"
+      }
     }
   },
   "Csat": {

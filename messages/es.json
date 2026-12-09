@@ -4323,6 +4323,92 @@
         "respondedAt": "Answered",
         "error": "Error"
       }
+    },
+    "exports": {
+      "newExport": "New export",
+      "kindLabel": "Data",
+      "download": "Download CSV",
+      "note": "Files are built in your browser from data you can see and are not stored on the server. The history below records who exported what; Export again builds a fresh file with current data.",
+      "history": "Export history",
+      "emptyHistory": "No exports yet.",
+      "when": "When",
+      "period": "Period",
+      "by": "By",
+      "rows": "Rows",
+      "rerun": "Export again",
+      "rerunHint": "Build the file again with the same data and period",
+      "statusFailed": "Failed",
+      "lastDays": "Last {days} days",
+      "done": "{count, plural, =0 {No data in this period; an empty file was downloaded.} =1 {# row exported.} other {# rows exported.}}",
+      "failed": "Export failed.",
+      "unnamed": "Unnamed",
+      "formerMember": "Former member",
+      "yes": "Yes",
+      "no": "No",
+      "sender": {
+        "customer": "Customer",
+        "ai": "AI",
+        "bot": "Bot"
+      },
+      "sla": {
+        "met": "Met",
+        "breached": "Breached",
+        "pending": "Pending"
+      },
+      "kinds": {
+        "conversations": {
+          "title": "Conversations",
+          "description": "Conversations active in the period, with status and agent."
+        },
+        "messages": {
+          "title": "Chat history",
+          "description": "Every inbound and outbound message in the period."
+        },
+        "broadcast_recipients": {
+          "title": "Broadcast logs",
+          "description": "Delivery status per campaign recipient."
+        },
+        "sla_sessions": {
+          "title": "SLA sessions",
+          "description": "Latest 500 sessions with first response and SLA status."
+        },
+        "csat": {
+          "title": "CSAT surveys",
+          "description": "Satisfaction surveys sent and their scores."
+        }
+      },
+      "columns": {
+        "id": "ID",
+        "contact": "Contact",
+        "phone": "Phone",
+        "channel": "Channel",
+        "status": "Status",
+        "agent": "Agent",
+        "unread": "Unread",
+        "createdAt": "Created",
+        "lastMessageAt": "Last message",
+        "closedAt": "Resolved",
+        "lastMessage": "Last message text",
+        "time": "Time",
+        "conversationId": "Conversation ID",
+        "sender": "Sender",
+        "type": "Type",
+        "content": "Content",
+        "campaign": "Campaign",
+        "template": "Template",
+        "sentAt": "Sent",
+        "deliveredAt": "Delivered",
+        "readAt": "Read",
+        "repliedAt": "Replied",
+        "error": "Error",
+        "sessionStart": "Session start",
+        "respondedBy": "Responded by",
+        "firstResponseMinutes": "First response (minutes)",
+        "sla": "SLA",
+        "autoResolved": "Auto",
+        "score": "Score",
+        "respondedAt": "Answered"
+      }
     }
   },
   "Csat": {
