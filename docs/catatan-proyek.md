@@ -71,7 +71,15 @@ menyimpan kombinasi filter (status, tag, perusahaan, divisi) lewat menu
 "Tampilan" di daftar percakapan; hanya terlihat pemiliknya. Footer daftar
 menampilkan antrean "Belum ditugaskan" dan "Menunggu balasan".
 
-Migrasi terakhir: `078_inbox_views.sql`.
+**Penugasan otomatis** (Pengaturan → Inbox, migrasi 079): cron
+`/api/inbox/cron` menugaskan percakapan yang menunggu balasan ke agen online
+dengan beban paling sedikit (di dalam divisinya bila divisi punya anggota),
+menghormati batas percakapan terbuka per agen, dan memindahkan percakapan
+yang tidak dibalas agen setelah X menit (sekali per pesan pelanggan).
+Hanya pesan pelanggan 24 jam terakhir; percakapan yang dijawab AI dilewati.
+Langkah otomasi "assign → round robin" kini memakai pemilih yang sama.
+
+Migrasi terakhir: `079_auto_assign.sql`.
 
 ## Server produksi
 

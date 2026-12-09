@@ -2403,6 +2403,27 @@
         "saveSuccess": "Settings saved.",
         "saveFailed": "Couldn't save the settings.",
         "adminOnly": "Only admins can change these settings."
+      },
+      "assignment": {
+        "title": "Automatic assignment",
+        "description": "Hand conversations to online agents and move conversations that go unanswered.",
+        "loadFailed": "Couldn't load the assignment settings.",
+        "saveFailed": "Couldn't save the assignment settings.",
+        "saveSuccess": "Assignment settings saved.",
+        "autoAssign": "Assign automatically",
+        "autoAssignHint": "New unassigned conversations go to the online agent with the fewest open conversations.",
+        "cap": "Open conversations per agent (limit)",
+        "capPlaceholder": "No limit",
+        "capHint": "Agents at the limit get no new conversations from automatic assignment. Leave empty for no limit.",
+        "capInvalid": "Enter 1–1000, or leave empty.",
+        "idleReassign": "Move when the agent doesn't reply",
+        "idleReassignHint": "If the assigned agent hasn't answered the customer's message after the time below, the conversation moves to another online agent (once per customer message).",
+        "idleMinutes": "Wait time (minutes)",
+        "idleHint": "5–1440 minutes.",
+        "idleInvalid": "Enter 5–1440.",
+        "rules": "Applies to customer messages from the last 24 hours. An agent counts as online when their status is Online and they were active in the last 5 minutes. If a conversation's division has agents, only its members are picked. Conversations the AI is answering are skipped. Runs every minute in the inbox cron.",
+        "save": "Save",
+        "adminOnly": "Only admins can change these settings."
       }
     },
     "aiConfig": {

@@ -2,7 +2,8 @@
 // Inbox cron (GET /api/inbox/cron, every minute):
 //   1. close idle conversations for accounts with auto-resolve on;
 //   2. send the CSAT rating list for recent closes (any cause) while
-//      the 24 h customer-service window is still open.
+//      the 24 h customer-service window is still open;
+//   3. auto-assign / idle-reassign (auto-assign-runner.ts, migration 079).
 // Both steps are idempotent: the close is a guarded per-row UPDATE and
 // a survey is claimed by INSERT on UNIQUE (conversation_id, closed_at)
 // before anything is sent.
@@ -18,6 +19,7 @@ import {
   isIdle,
   serviceWindowOpen,
 } from './csat';
+import { runAssignment } from './auto-assign-runner';
 
 type Db = ReturnType<typeof supabaseAdmin>;
 
@@ -27,12 +29,19 @@ export interface InboxCronResult {
   resolved: number;
   surveysSent: number;
   surveysFailed: number;
+  assigned: number;
+  reassigned: number;
 }
 
 export async function runInboxCron(db: Db = supabaseAdmin(), now = Date.now()): Promise<InboxCronResult> {
   const idleClosed = await autoResolveIdle(db, now);
   const surveys = await sendPendingSurveys(db, now, idleClosed);
-  return { resolved: idleClosed.size, ...surveys };
+  // Assignment failures are logged per account and never fail the cron.
+  const assignment = await runAssignment(db, now).catch((err) => {
+    console.error('[inbox cron] assignment step failed:', err instanceof Error ? err.message : err);
+    return { assigned: 0, reassigned: 0 };
+  });
+  return { resolved: idleClosed.size, ...surveys, ...assignment };
 }
 
 async function autoResolveIdle(db: Db, now: number): Promise<Set<string>> {
