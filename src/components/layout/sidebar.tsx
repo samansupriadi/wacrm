@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/use-auth";
 import { useBilling } from "@/hooks/use-billing";
 import { useTotalUnread } from "@/hooks/use-total-unread";
+import { appName } from "@/lib/brand";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   NAV_MODULES,
@@ -120,7 +121,8 @@ function SidebarInner({ open = false, onClose }: SidebarProps) {
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
-        <div className="flex h-12 shrink-0 items-center justify-end border-b border-border px-2">
+        <div className="flex h-12 shrink-0 items-center justify-between border-b border-border pl-4 pr-2">
+          <span className="text-sm font-medium text-foreground">{appName()}</span>
           <button
             type="button"
             onClick={onClose}
