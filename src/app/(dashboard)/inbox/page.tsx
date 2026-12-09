@@ -11,7 +11,7 @@ import {
 import type { Conversation, Message, Contact, ConversationStatus } from "@/types";
 import { useRealtime } from "@/hooks/use-realtime";
 import { ConversationList } from "@/components/inbox/conversation-list";
-import { parseInboxFilter } from "@/lib/inbox/inbox-filters";
+import { latestTimestamp, parseInboxFilter } from "@/lib/inbox/inbox-filters";
 import { MessageThread } from "@/components/inbox/message-thread";
 import { ContactSidebar } from "@/components/inbox/contact-sidebar";
 import { toast } from "sonner";
@@ -268,6 +268,14 @@ function InboxPageInner() {
                     ...c,
                     last_message_text: newMsg.content_text ?? "",
                     last_message_at: newMsg.created_at,
+                    // Mirror the migration-059 trigger so the 24 h session
+                    // pill reacts before the conversation UPDATE arrives.
+                    ...(newMsg.sender_type === "customer"
+                      ? { last_inbound_at: latestTimestamp(c.last_inbound_at, newMsg.created_at) }
+                      : (newMsg.sender_type === "agent" || newMsg.ai_generated) &&
+                          newMsg.status !== "failed"
+                        ? { last_reply_at: latestTimestamp(c.last_reply_at, newMsg.created_at) }
+                        : {}),
                     unread_count:
                       activeConversation?.id === newMsg.conversation_id
                         ? 0

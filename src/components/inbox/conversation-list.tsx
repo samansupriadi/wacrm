@@ -7,10 +7,15 @@ import {
   matchesContactFilters,
   normalizeConversations,
 } from "@/lib/inbox/conversations";
-import { applyInboxFilter, type InboxFilter } from "@/lib/inbox/inbox-filters";
+import {
+  applyInboxFilter,
+  sessionWindow,
+  splitDuration,
+  type InboxFilter,
+} from "@/lib/inbox/inbox-filters";
 import { cn } from "@/lib/utils";
 import type { Conversation, ConversationStatus, Tag } from "@/types";
-import { Search, ChevronDown, X } from "lucide-react";
+import { Search, ChevronDown, X, Clock } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";
 import { getDateLocale } from "@/i18n/date-locale";
@@ -64,6 +69,7 @@ export function ConversationList({
     { label: t("filterWaiting"), value: "waiting" },
     { label: t("filterUnassigned"), value: "unassigned" },
     { label: t("filterExpiring"), value: "expiring" },
+    { label: t("filterExpired"), value: "expired" },
     { label: t("filterOpen"), value: "open" },
     { label: t("filterPending"), value: "pending" },
     { label: t("filterClosed"), value: "closed" },
@@ -419,6 +425,7 @@ export function ConversationList({
                 conversation={conv}
                 isActive={conv.id === activeConversationId}
                 onSelect={handleSelect}
+                now={now}
                 t={t}
               />
             ))}
@@ -433,13 +440,55 @@ interface ConversationItemProps {
   conversation: Conversation;
   isActive: boolean;
   onSelect: (conversation: Conversation) => void;
+  now: number;
   t: ReturnType<typeof useTranslations>;
+}
+
+/**
+ * Small pill for the 24 h reply window. Only shown on chats that are still
+ * open and where the customer actually wrote — broadcast-only threads (no
+ * inbound yet) would otherwise all read "expired" and drown the signal.
+ */
+function SessionPill({
+  conversation,
+  now,
+  t,
+}: {
+  conversation: Conversation;
+  now: number;
+  t: ReturnType<typeof useTranslations>;
+}) {
+  if (conversation.status === "closed" || !conversation.last_inbound_at) return null;
+  const win = sessionWindow(conversation.last_inbound_at, now);
+  if (win.state === "open") return null;
+  if (win.state === "expiring") {
+    const { hours, minutes } = splitDuration(win.msLeft);
+    const left = hours > 0 ? t("sessionLeftHm", { hours, minutes }) : t("sessionLeftM", { minutes });
+    return (
+      <span
+        className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400"
+        title={t("sessionExpiringTitle")}
+      >
+        <Clock className="h-2.5 w-2.5" />
+        {left}
+      </span>
+    );
+  }
+  return (
+    <span
+      className="inline-flex shrink-0 items-center rounded-full bg-red-500/10 px-1.5 py-0.5 text-[10px] font-medium text-red-600 dark:text-red-400"
+      title={t("sessionExpiredTitle")}
+    >
+      {t("sessionExpired")}
+    </span>
+  );
 }
 
 function ConversationItem({
   conversation,
   isActive,
   onSelect,
+  now,
   t,
 }: ConversationItemProps) {
   const dateLocale = getDateLocale(useLocale());
@@ -502,6 +551,7 @@ function ConversationItem({
             {conversation.last_message_text || t("noMessagesYet")}
           </p>
           <div className="flex shrink-0 items-center gap-1.5">
+            <SessionPill conversation={conversation} now={now} t={t} />
             {conversation.unread_count > 0 && (
               <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
                 {conversation.unread_count}

@@ -9,6 +9,7 @@ import {
 } from "react";
 import {
   Send,
+  Clock,
   LayoutTemplate,
   Paperclip,
   Library,
@@ -115,6 +116,9 @@ interface MediaDraft {
 interface MessageComposerProps {
   conversationId: string;
   sessionExpired: boolean;
+  /** Pre-formatted time left ("Sisa 1 jam") while the 24 h window is in
+   *  its last 2 hours; null otherwise. */
+  sessionExpiringIn?: string | null;
   onSend: (text: string, replyToId?: string) => void;
   onSendMedia: (payload: SendMediaPayload) => void;
   onSendInteractive: (payload: InteractiveMessagePayload, replyToId?: string) => void;
@@ -140,6 +144,7 @@ const OPUS_ENCODER_PATH = "/opus/encoderWorker.min.js";
 export function MessageComposer({
   conversationId,
   sessionExpired,
+  sessionExpiringIn = null,
   onSend,
   onSendMedia,
   onSendInteractive,
@@ -571,23 +576,46 @@ export function MessageComposer({
           />
         </div>
       )}
-      {sessionExpired && (
-        <div className="mb-2 flex items-center justify-between rounded-lg bg-amber-500/10 px-3 py-2">
-          <p className="text-xs text-amber-400">
-            {whatsappFeatures ? t("sessionExpiredHint") : t("sessionExpiredHintSocial")}
-          </p>
+      {sessionExpired ? (
+        // Window closed: free-form text is blocked, so make the one action
+        // that still works — a template follow-up — the obvious next step.
+        <div
+          role="status"
+          className="mb-2 flex flex-col gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="flex min-w-0 items-start gap-2">
+            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-foreground">{t("sessionExpiredTitle")}</p>
+              <p className="text-xs text-muted-foreground">
+                {whatsappFeatures ? t("sessionExpiredHint") : t("sessionExpiredHintSocial")}
+              </p>
+            </div>
+          </div>
           {whatsappFeatures && (
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-7 text-xs text-amber-400 hover:text-amber-300"
-            onClick={onOpenTemplates}
-          >
-            <LayoutTemplate className="mr-1 h-3 w-3" />
-            {t("templates")}
-          </Button>
+            <GatedButton
+              size="sm"
+              canAct={!readOnly}
+              gateReason={tGate("reasons.sendMessages")}
+              className="h-8 shrink-0 self-start bg-primary text-xs hover:bg-primary/90 sm:self-auto"
+              onClick={onOpenTemplates}
+            >
+              <LayoutTemplate className="mr-1.5 h-3.5 w-3.5" />
+              {t("followUpWithTemplate")}
+            </GatedButton>
           )}
         </div>
+      ) : (
+        sessionExpiringIn && (
+          <div className="mb-2 flex items-center gap-2 rounded-lg bg-amber-500/10 px-3 py-1.5">
+            <Clock className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <p className="text-xs text-amber-700 dark:text-amber-300">
+              {whatsappFeatures
+                ? t("sessionExpiringHint", { remaining: sessionExpiringIn })
+                : t("sessionExpiringHintSocial", { remaining: sessionExpiringIn })}
+            </p>
+          </div>
+        )
       )}
 
       {/* Media library (migration 065): reuse an uploaded asset. The draft

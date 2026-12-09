@@ -395,7 +395,13 @@
         "whatsapp": "WhatsApp user",
         "instagram": "Instagram user",
         "messenger": "Messenger user"
-      }
+      },
+      "filterExpired": "Session expired (template only)",
+      "sessionLeftHm": "{hours}h {minutes}m",
+      "sessionLeftM": "{minutes}m",
+      "sessionExpired": "Expired",
+      "sessionExpiringTitle": "24-hour reply window closing soon",
+      "sessionExpiredTitle": "24-hour reply window closed. Follow up with a template."
     },
     "messageThread": {
       "backToConversations": "Back to conversations",
@@ -444,7 +450,8 @@
       "expired": "Expired",
       "xhRemaining": "{hours}h remaining",
       "xmRemaining": "{minutes}m remaining",
-      "noCustomerMessages": "No customer messages"
+      "noCustomerMessages": "No customer messages",
+      "badgeTitle": "24-hour reply window, counted from the customer's last message"
     },
     "composer": {
       "draftHint": "Tap the ✨ to draft a reply with AI — you can edit it before sending",
@@ -492,7 +499,11 @@
       "uploadFailed": "Upload failed.",
       "fromLibrary": "From media library",
       "sessionExpiredHintSocial": "More than 24 hours since the customer's last message — Instagram and Messenger only allow replies within 24 hours.",
-      "sessionExpiredPlaceholderSocial": "Window closed — wait for the customer to message again"
+      "sessionExpiredPlaceholderSocial": "Window closed — wait for the customer to message again",
+      "sessionExpiredTitle": "24-hour session has ended",
+      "followUpWithTemplate": "Follow up with template",
+      "sessionExpiringHint": "Session ends soon ({remaining}). After that you can only follow up with a template.",
+      "sessionExpiringHintSocial": "Reply window closes soon ({remaining})."
     },
     "bubble": {
       "photo": "Photo",

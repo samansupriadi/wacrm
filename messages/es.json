@@ -395,7 +395,13 @@
         "whatsapp": "WhatsApp user",
         "instagram": "Instagram user",
         "messenger": "Messenger user"
-      }
+      },
+      "filterExpired": "Sesión expirada (solo plantilla)",
+      "sessionLeftHm": "{hours}h {minutes}m",
+      "sessionLeftM": "{minutes}m",
+      "sessionExpired": "Expirada",
+      "sessionExpiringTitle": "La ventana de respuesta de 24 horas cierra pronto",
+      "sessionExpiredTitle": "La ventana de 24 horas está cerrada. Haz seguimiento con una plantilla."
     },
     "messageThread": {
       "backToConversations": "Volver a las conversaciones",
@@ -444,7 +450,8 @@
       "expired": "Expirada",
       "xhRemaining": "{hours}h restantes",
       "xmRemaining": "{minutes}min restantes",
-      "noCustomerMessages": "Sin mensajes del cliente"
+      "noCustomerMessages": "Sin mensajes del cliente",
+      "badgeTitle": "Ventana de respuesta de 24 horas, desde el último mensaje del cliente"
     },
     "composer": {
       "draftHint": "Toca ✨ para redactar una respuesta con IA; puedes editarla antes de enviarla",
@@ -492,7 +499,11 @@
       "uploadFailed": "Falló la carga.",
       "fromLibrary": "From media library",
       "sessionExpiredHintSocial": "More than 24 hours since the customer's last message — Instagram and Messenger only allow replies within 24 hours.",
-      "sessionExpiredPlaceholderSocial": "Window closed — wait for the customer to message again"
+      "sessionExpiredPlaceholderSocial": "Window closed — wait for the customer to message again",
+      "sessionExpiredTitle": "La sesión de 24 horas terminó",
+      "followUpWithTemplate": "Seguimiento con plantilla",
+      "sessionExpiringHint": "La sesión termina pronto ({remaining}). Después solo podrás hacer seguimiento con una plantilla.",
+      "sessionExpiringHintSocial": "La ventana de respuesta cierra pronto ({remaining})."
     },
     "bubble": {
       "photo": "Foto",

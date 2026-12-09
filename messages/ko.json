@@ -395,7 +395,13 @@
         "whatsapp": "WhatsApp user",
         "instagram": "Instagram user",
         "messenger": "Messenger user"
-      }
+      },
+      "filterExpired": "세션 만료 (템플릿만 가능)",
+      "sessionLeftHm": "{hours}시간 {minutes}분",
+      "sessionLeftM": "{minutes}분",
+      "sessionExpired": "만료됨",
+      "sessionExpiringTitle": "24시간 응답 창이 곧 닫힙니다",
+      "sessionExpiredTitle": "24시간 응답 창이 닫혔습니다. 템플릿으로 후속 연락하세요."
     },
     "messageThread": {
       "backToConversations": "대화 목록으로 돌아가기",
@@ -444,7 +450,8 @@
       "expired": "만료됨",
       "xhRemaining": "{hours}시간 남음",
       "xmRemaining": "{minutes}분 남음",
-      "noCustomerMessages": "고객 메시지 없음"
+      "noCustomerMessages": "고객 메시지 없음",
+      "badgeTitle": "고객의 마지막 메시지부터 계산한 24시간 응답 창"
     },
     "composer": {
       "draftHint": "✨를 눌러 AI로 답장 초안을 작성하세요 — 보내기 전에 수정할 수 있습니다",
@@ -492,7 +499,11 @@
       "uploadFailed": "업로드에 실패했습니다.",
       "fromLibrary": "From media library",
       "sessionExpiredHintSocial": "More than 24 hours since the customer's last message — Instagram and Messenger only allow replies within 24 hours.",
-      "sessionExpiredPlaceholderSocial": "Window closed — wait for the customer to message again"
+      "sessionExpiredPlaceholderSocial": "Window closed — wait for the customer to message again",
+      "sessionExpiredTitle": "24시간 세션이 종료되었습니다",
+      "followUpWithTemplate": "템플릿으로 후속 연락",
+      "sessionExpiringHint": "세션이 곧 종료됩니다 ({remaining}). 이후에는 템플릿으로만 후속 연락할 수 있습니다.",
+      "sessionExpiringHintSocial": "응답 창이 곧 닫힙니다 ({remaining})."
     },
     "bubble": {
       "photo": "사진",

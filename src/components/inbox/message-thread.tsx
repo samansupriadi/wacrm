@@ -28,7 +28,13 @@ import {
   PanelRightOpen,
   PanelRightClose,
 } from "lucide-react";
-import { format, isToday, isYesterday, differenceInHours } from "date-fns";
+import { format, isToday, isYesterday } from "date-fns";
+import {
+  latestTimestamp,
+  sessionWindow,
+  splitDuration,
+  type SessionState,
+} from "@/lib/inbox/inbox-filters";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -292,32 +298,51 @@ export function MessageThread({
     };
   }, [profilesVersion]);
 
-  // 24-hour session timer
-  const sessionInfo = useMemo(() => {
-    if (!messages.length) return { expired: false, remaining: "" };
+  // 24-hour session timer. Re-evaluated every minute so the badge and the
+  // composer lock flip on their own when the window closes, not only when a
+  // new message arrives.
+  const [sessionNow, setSessionNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setSessionNow(Date.now()), 60_000);
+    return () => window.clearInterval(id);
+  }, []);
 
-    // Find last customer message
+  const sessionInfo = useMemo((): {
+    expired: boolean;
+    state: SessionState | null;
+    remaining: string;
+  } => {
+    // The conversation row's `last_inbound_at` (migration 059 trigger)
+    // covers customer messages outside the loaded page of history; the
+    // newest loaded customer message covers the realtime gap before the
+    // row update lands.
     const lastCustomerMsg = [...messages]
       .reverse()
       .find((m) => m.sender_type === "customer");
+    const lastInbound = latestTimestamp(
+      conversation?.last_inbound_at,
+      lastCustomerMsg?.created_at,
+    );
 
-    if (!lastCustomerMsg) return { expired: true, remaining: tTimer("noCustomerMessages") };
-
-    const hoursSince = differenceInHours(new Date(), new Date(lastCustomerMsg.created_at));
-    const expired = hoursSince >= 24;
-
-    if (expired) {
-      return { expired: true, remaining: tTimer("expired") };
+    if (!lastInbound) {
+      // Nothing loaded yet: don't lock the composer on a guess.
+      if (!messages.length) return { expired: false, state: null, remaining: "" };
+      return { expired: true, state: "expired", remaining: tTimer("noCustomerMessages") };
     }
 
-    const hoursLeft = 24 - hoursSince;
-    const remaining =
-      hoursLeft >= 1
-        ? tTimer("xhRemaining", { hours: Math.floor(hoursLeft) })
-        : tTimer("xmRemaining", { minutes: Math.floor(hoursLeft * 60) });
+    const win = sessionWindow(lastInbound, sessionNow);
+    if (win.state === "expired") {
+      return { expired: true, state: "expired", remaining: tTimer("expired") };
+    }
 
-    return { expired, remaining };
-  }, [messages, tTimer]);
+    const { hours, minutes } = splitDuration(win.msLeft);
+    const remaining =
+      hours >= 1
+        ? tTimer("xhRemaining", { hours })
+        : tTimer("xmRemaining", { minutes: Math.max(1, minutes) });
+
+    return { expired: false, state: win.state, remaining };
+  }, [messages, conversation?.last_inbound_at, sessionNow, tTimer]);
 
   // Store latest callback in a ref so fetchMessages doesn't need to
   // depend on `onMessagesLoaded` — otherwise parent re-renders cause
@@ -1045,16 +1070,23 @@ export function MessageThread({
           </div>
           {/* Session timer badge — hidden on the narrowest phones so
               the name + back arrow keep their room. */}
+          {sessionInfo.remaining && (
           <Badge
             variant="outline"
+            title={tTimer("badgeTitle")}
             className={cn(
               "ml-1 hidden gap-1 border-border text-[10px] sm:inline-flex sm:ml-2",
-              sessionInfo.expired ? "text-red-400" : "text-primary"
+              sessionInfo.state === "expired"
+                ? "border-red-500/30 text-red-500 dark:text-red-400"
+                : sessionInfo.state === "expiring"
+                  ? "border-amber-500/40 text-amber-600 dark:text-amber-400"
+                  : "text-primary"
             )}
           >
             <Clock className="h-3 w-3" />
             {sessionInfo.remaining}
           </Badge>
+          )}
         </div>
 
         <div className="flex items-center gap-2">
@@ -1307,6 +1339,7 @@ export function MessageThread({
       <MessageComposer
         conversationId={conversation.id}
         sessionExpired={sessionInfo.expired}
+        sessionExpiringIn={sessionInfo.state === "expiring" ? sessionInfo.remaining : null}
         onSend={handleSend}
         onSendMedia={handleSendMedia}
         onSendInteractive={handleSendInteractive}

@@ -395,7 +395,13 @@
         "whatsapp": "Pengguna WhatsApp",
         "instagram": "Pengguna Instagram",
         "messenger": "Pengguna Messenger"
-      }
+      },
+      "filterExpired": "Sesi berakhir (perlu template)",
+      "sessionLeftHm": "{hours}j {minutes}m",
+      "sessionLeftM": "{minutes}m",
+      "sessionExpired": "Kedaluwarsa",
+      "sessionExpiringTitle": "Jendela balasan 24 jam segera ditutup",
+      "sessionExpiredTitle": "Jendela balasan 24 jam sudah ditutup. Follow up hanya bisa dengan template."
     },
     "messageThread": {
       "backToConversations": "Kembali ke percakapan",
@@ -444,7 +450,8 @@
       "expired": "Kedaluwarsa",
       "xhRemaining": "Sisa {hours} jam",
       "xmRemaining": "Sisa {minutes} mnt",
-      "noCustomerMessages": "Tidak ada pesan pelanggan"
+      "noCustomerMessages": "Tidak ada pesan pelanggan",
+      "badgeTitle": "Jendela balasan 24 jam, dihitung dari pesan terakhir pelanggan"
     },
     "composer": {
       "draftHint": "Ketuk ✨ untuk membuat draf balasan dengan AI — Anda dapat mengeditnya sebelum dikirim",
@@ -492,7 +499,11 @@
       "uploadFailed": "Unggahan gagal.",
       "fromLibrary": "Dari pustaka media",
       "sessionExpiredHintSocial": "Sudah lebih dari 24 jam sejak pesan terakhir pelanggan — Instagram dan Messenger hanya mengizinkan balasan dalam 24 jam.",
-      "sessionExpiredPlaceholderSocial": "Jendela 24 jam berakhir — tunggu pelanggan mengirim pesan lagi"
+      "sessionExpiredPlaceholderSocial": "Jendela 24 jam berakhir — tunggu pelanggan mengirim pesan lagi",
+      "sessionExpiredTitle": "Sesi 24 jam sudah berakhir",
+      "followUpWithTemplate": "Follow up dengan template",
+      "sessionExpiringHint": "Sesi berakhir sebentar lagi ({remaining}). Setelah itu, follow up hanya bisa dengan template.",
+      "sessionExpiringHintSocial": "Jendela balasan ditutup sebentar lagi ({remaining})."
     },
     "bubble": {
       "photo": "Foto",
