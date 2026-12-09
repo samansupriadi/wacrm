@@ -572,7 +572,7 @@ export function TemplateManager() {
                         {status.label}
                       </Badge>
                       {template.language && (
-                        <span className="text-xs text-muted-foreground uppercase">
+                        <span className="text-xs text-muted-foreground">
                           {template.language}
                         </span>
                       )}

@@ -29,14 +29,10 @@ export function ConnectWhatsAppHero({ canConnect }: { canConnect: boolean }) {
 
   return (
     <section className="border-border bg-card relative overflow-hidden rounded-xl border px-6 py-10 text-center">
-      <div
-        aria-hidden
-        className="bg-primary/10 pointer-events-none absolute -top-24 -right-24 size-64 rounded-full blur-3xl"
-      />
       <div className="bg-primary text-primary-foreground mx-auto flex size-14 items-center justify-center rounded-2xl shadow-sm">
         <MessageCircle className="size-7" />
       </div>
-      <h2 className="text-foreground mt-5 text-2xl font-bold tracking-tight">
+      <h2 className="text-foreground mt-5 text-xl font-medium">
         {t('title')}
       </h2>
       <p className="text-muted-foreground mx-auto mt-2 max-w-xl text-sm">
@@ -61,7 +57,7 @@ export function ConnectWhatsAppHero({ canConnect }: { canConnect: boolean }) {
       </div>
 
       <div className="border-border mx-auto mt-6 max-w-3xl rounded-lg border border-dashed p-4">
-        <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+        <p className="text-muted-foreground text-xs font-semibold">
           {t('stepsTitle')}
         </p>
         <ol className="mt-3 grid gap-3 text-left sm:grid-cols-3">

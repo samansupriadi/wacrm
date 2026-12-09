@@ -209,7 +209,7 @@ export default function RecipientListDetailPage() {
             <ArrowLeft className="h-3 w-3" />
             {t('detail.backToLists')}
           </Link>
-          <h1 className="truncate text-2xl font-bold text-foreground">{list.name}</h1>
+          <h1 className="truncate text-xl font-medium text-foreground">{list.name}</h1>
           {list.description && (
             <p className="mt-1 text-sm text-muted-foreground">{list.description}</p>
           )}

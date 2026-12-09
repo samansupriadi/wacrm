@@ -73,7 +73,7 @@ export default function HelpPage() {
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <h1 className="text-foreground text-2xl font-bold tracking-tight">
+        <h1 className="text-foreground text-xl font-medium">
           {t('title')}
         </h1>
         <p className="text-muted-foreground mt-1 text-sm">{t('description')}</p>

@@ -97,7 +97,7 @@ export default function RecipientListsPage() {
             <ArrowLeft className="h-3 w-3" />
             {t('backToBroadcasts')}
           </Link>
-          <h1 className="text-2xl font-bold text-foreground">{t('title')}</h1>
+          <h1 className="text-xl font-medium text-foreground">{t('title')}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{t('subtitle')}</p>
         </div>
         <GatedButton

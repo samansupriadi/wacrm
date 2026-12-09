@@ -123,7 +123,7 @@ export default function PlatformAdminPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold tracking-tight">
+        <h1 className="text-foreground flex items-center gap-2 text-xl font-medium">
           <Building2 className="text-primary size-6" /> {t('title')}
         </h1>
         <p className="text-muted-foreground mt-1 text-sm">{t('description')}</p>
