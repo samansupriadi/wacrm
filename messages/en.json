@@ -379,7 +379,7 @@
       "whatsappNotConnected": "WhatsApp® is not connected. Go to Settings to connect your account."
     },
     "conversationList": {
-      "searchPlaceholder": "Search conversations...",
+      "searchPlaceholder": "Search name or message",
       "filterAll": "All",
       "filterUnread": "Unread",
       "filterWaiting": "Waiting for reply",
@@ -410,7 +410,10 @@
       "allDivisions": "All divisions",
       "noDivision": "No division",
       "queueUnassigned": "Unassigned: {count}",
-      "queueWaiting": "Awaiting reply: {count}"
+      "queueWaiting": "Awaiting reply: {count}",
+      "rowClosed": "Resolved",
+      "rowPending": "Pending",
+      "rowUnassigned": "Unassigned"
     },
     "messageThread": {
       "backToConversations": "Back to conversations",
@@ -468,7 +471,7 @@
       "templates": "Templates",
       "readOnlyPlaceholder": "Read-only — viewers can browse but not reply",
       "sessionExpiredPlaceholder": "Session expired - use a template",
-      "typeMessagePlaceholder": "Type a message... (Shift+Enter for new line)",
+      "typeMessagePlaceholder": "Type a message",
       "readOnlyTitle": "Read-only — your role can't send messages",
       "recording": "Recording… {current} / {max}",
       "cancel": "Cancel",

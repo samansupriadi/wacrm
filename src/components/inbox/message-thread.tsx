@@ -164,10 +164,14 @@ function groupMessagesByDate(messages: Message[]) {
 }
 
 const STATUS_OPTIONS: { label: string; value: ConversationStatus; color: string }[] = [
-  { label: "Open", value: "open", color: "text-primary" },
-  { label: "Pending", value: "pending", color: "text-amber-400" },
-  { label: "Closed", value: "closed", color: "text-muted-foreground" },
+  { label: "Open", value: "open", color: "bg-emerald-500" },
+  { label: "Pending", value: "pending", color: "bg-amber-500" },
+  { label: "Closed", value: "closed", color: "bg-muted-foreground" },
 ];
+
+/** Bordered header control (status, division, assignee). */
+const HEADER_CONTROL =
+  "inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-border bg-card px-2.5 text-xs text-foreground transition-colors hover:bg-muted data-popup-open:bg-muted";
 
 /**
  * WhatsApp-style doodle background applied to the chat area (both the
@@ -178,8 +182,7 @@ const STATUS_OPTIONS: { label: string; value: ConversationStatus; color: string 
  * Defined once at module scope so the two render paths can't drift —
  * if we ever switch the asset, both spots update together.
  */
-const DOODLE_BG_CLASSES =
-  "bg-background bg-[url('/inbox-doodle.svg')] bg-repeat";
+const DOODLE_BG_CLASSES = "bg-background";
 
 export function MessageThread({
   conversation,
@@ -1045,8 +1048,8 @@ export function MessageThread({
     <div className={cn("flex min-w-0 flex-1 flex-col", DOODLE_BG_CLASSES)}>
       {/* Header — solid card surface sits on top of the doodle so the
           name/avatar/dropdowns stay legible. */}
-      <div className="flex items-center justify-between gap-2 border-b border-border bg-card px-3 py-3 sm:px-4">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+      <div className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-3 sm:px-4">
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
           {/* Back-to-list button — mobile only. Hidden on lg+ where the
               conversation list is always visible next to the thread. */}
           {onBack && (
@@ -1062,39 +1065,41 @@ export function MessageThread({
           <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground">
             {displayName.charAt(0).toUpperCase()}
           </div>
-          <div className="min-w-24">
-            <h2 className="flex items-center gap-1.5 truncate text-sm font-semibold text-foreground">
+          <div className="min-w-0 flex-1">
+            <h2 className="flex items-center gap-1.5 truncate text-sm font-medium text-foreground">
               {conversation.channel && conversation.channel !== "whatsapp" && (
                 <ChannelIcon channel={conversation.channel} label={conversation.channel} />
               )}
               <span className="truncate">{displayName}</span>
             </h2>
-            <p className="truncate text-xs text-muted-foreground">
-              {contactHandle(contact)}
-            </p>
+            <div className="flex min-w-0 items-center gap-2">
+              <p className="truncate text-xs text-muted-foreground">
+                {contactHandle(contact)}
+              </p>
+              {/* Session timer badge — hidden on the narrowest phones so
+                  the name + back arrow keep their room. */}
+              {sessionInfo.remaining && (
+              <Badge
+                variant="outline"
+                title={tTimer("badgeTitle")}
+                className={cn(
+                  "hidden h-5 shrink-0 gap-1 border-border px-1.5 font-mono text-[10px] tabular-nums sm:inline-flex",
+                  sessionInfo.state === "expired"
+                    ? "border-red-500/30 text-red-600 dark:text-red-400"
+                    : sessionInfo.state === "expiring"
+                      ? "border-amber-500/40 text-amber-700 dark:text-amber-400"
+                      : "text-muted-foreground"
+                )}
+              >
+                <Clock className="h-3 w-3" />
+                {sessionInfo.remaining}
+              </Badge>
+              )}
+            </div>
           </div>
-          {/* Session timer badge — hidden on the narrowest phones so
-              the name + back arrow keep their room. */}
-          {sessionInfo.remaining && (
-          <Badge
-            variant="outline"
-            title={tTimer("badgeTitle")}
-            className={cn(
-              "ml-1 hidden gap-1 border-border text-[10px] sm:inline-flex sm:ml-2",
-              sessionInfo.state === "expired"
-                ? "border-red-500/30 text-red-500 dark:text-red-400"
-                : sessionInfo.state === "expiring"
-                  ? "border-amber-500/40 text-amber-600 dark:text-amber-400"
-                  : "text-primary"
-            )}
-          >
-            <Clock className="h-3 w-3" />
-            {sessionInfo.remaining}
-          </Badge>
-          )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
           {/* Contact-panel toggle — desktop only. The contact sidebar
               eats a chunk of horizontal width that crowds the thread on
               smaller laptops; this lets agents reclaim it when they just
@@ -1110,8 +1115,8 @@ export function MessageThread({
               title={contactPanelOpen ? t("hideContact") : t("showContact")}
               aria-pressed={contactPanelOpen}
               className={cn(
-                "hidden h-7 w-7 items-center justify-center rounded-md transition-colors hover:bg-muted hover:text-foreground lg:inline-flex",
-                contactPanelOpen ? "text-primary" : "text-muted-foreground",
+                "hidden size-8 items-center justify-center rounded-md transition-colors hover:bg-muted hover:text-foreground lg:inline-flex",
+                contactPanelOpen ? "text-foreground" : "text-muted-foreground",
               )}
             >
               {contactPanelOpen ? (
@@ -1135,7 +1140,7 @@ export function MessageThread({
               aria-label={t("refreshConversation")}
               title={t("refresh")}
               className={cn(
-                "inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-60",
+                "inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-60",
               )}
             >
               <RefreshCw
@@ -1146,12 +1151,10 @@ export function MessageThread({
 
           {/* Status dropdown */}
           <DropdownMenu>
-            <DropdownMenuTrigger className={cn(
-                  "inline-flex items-center justify-center h-7 gap-1 px-2 text-xs rounded-md hover:bg-muted",
-                  currentStatus?.color ?? "text-muted-foreground"
-                )}>
+            <DropdownMenuTrigger className={HEADER_CONTROL}>
+                <span className={cn("size-1.5 rounded-full", currentStatus?.color ?? "bg-muted-foreground")} />
                 {currentStatus ? t(`status${currentStatus.label}`) : t("status")}
-                <ChevronDown className="h-3 w-3" />
+                <ChevronDown className="size-3 text-muted-foreground" />
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
@@ -1161,8 +1164,9 @@ export function MessageThread({
                 <DropdownMenuItem
                   key={opt.value}
                   onClick={() => handleStatusChange(opt.value)}
-                  className={cn("text-sm", opt.color)}
+                  className="text-sm"
                 >
+                  <span className={cn("mr-1 size-1.5 rounded-full", opt.color)} />
                   {t(`status${opt.label}`)}
                 </DropdownMenuItem>
               ))}
@@ -1180,14 +1184,11 @@ export function MessageThread({
           {/* Assign dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger
-              className={cn(
-                "inline-flex items-center justify-center h-7 gap-1 px-2 text-xs rounded-md hover:bg-muted",
-                assignedAgentId ? "text-primary" : "text-muted-foreground"
-              )}
+              className={cn(HEADER_CONTROL, !assignedAgentId && "text-muted-foreground")}
             >
-              <UserPlus className="h-3 w-3" />
-              <span className="hidden sm:inline">{assignLabel}</span>
-              <ChevronDown className="h-3 w-3" />
+              <UserPlus className="size-3.5 text-muted-foreground" />
+              <span className="hidden max-w-32 truncate sm:inline">{assignLabel}</span>
+              <ChevronDown className="size-3 text-muted-foreground" />
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"

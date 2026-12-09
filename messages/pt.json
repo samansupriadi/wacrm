@@ -379,7 +379,7 @@
       "whatsappNotConnected": "O WhatsApp® não está conectado. Vá em Configurações para conectar sua conta."
     },
     "conversationList": {
-      "searchPlaceholder": "Buscar conversas...",
+      "searchPlaceholder": "Search name or message",
       "filterAll": "Todas",
       "filterUnread": "Não lidas",
       "filterWaiting": "Aguardando resposta",
@@ -410,7 +410,10 @@
       "allDivisions": "All divisions",
       "noDivision": "No division",
       "queueUnassigned": "Unassigned: {count}",
-      "queueWaiting": "Awaiting reply: {count}"
+      "queueWaiting": "Awaiting reply: {count}",
+      "rowClosed": "Resolved",
+      "rowPending": "Pending",
+      "rowUnassigned": "Unassigned"
     },
     "messageThread": {
       "backToConversations": "Voltar às conversas",
@@ -468,7 +471,7 @@
       "templates": "Modelos",
       "readOnlyPlaceholder": "Somente leitura — visualizadores podem navegar, mas não responder",
       "sessionExpiredPlaceholder": "Sessão expirada - use um modelo",
-      "typeMessagePlaceholder": "Digite uma mensagem... (Shift+Enter para nova linha)",
+      "typeMessagePlaceholder": "Type a message",
       "readOnlyTitle": "Somente leitura — sua função não pode enviar mensagens",
       "recording": "Gravando… {current} / {max}",
       "cancel": "Cancelar",

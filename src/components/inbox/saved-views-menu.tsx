@@ -102,8 +102,8 @@ export function SavedViewsMenu({ current, onApply }: Props) {
       <DropdownMenu>
         <DropdownMenuTrigger
           className={cn(
-            "inline-flex max-w-40 items-center justify-center h-7 gap-1 px-2 text-xs rounded-md hover:bg-muted",
-            active ? "text-primary" : "text-muted-foreground hover:text-foreground",
+            "inline-flex h-7 max-w-40 shrink-0 items-center gap-1 rounded-md px-2 text-xs hover:bg-muted",
+            active ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground",
           )}
           aria-label={t("title")}
         >

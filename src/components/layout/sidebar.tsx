@@ -304,7 +304,7 @@ function ModulePanel({
   return (
     <nav
       aria-label={t("moduleNav", { module: title })}
-      className="flex w-56 shrink-0 flex-col overflow-y-auto border-r border-border bg-sidebar"
+      className="flex w-52 shrink-0 flex-col overflow-y-auto border-r border-border bg-sidebar"
     >
       <div className="flex h-14 shrink-0 items-center px-5">
         <p className="text-[15px] font-medium text-foreground">{title}</p>

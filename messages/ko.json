@@ -379,7 +379,7 @@
       "whatsappNotConnected": "WhatsApp®이 연결되어 있지 않습니다. 설정으로 이동해 계정을 연결하세요."
     },
     "conversationList": {
-      "searchPlaceholder": "대화 검색...",
+      "searchPlaceholder": "Search name or message",
       "filterAll": "전체",
       "filterUnread": "읽지 않음",
       "filterWaiting": "답장 대기",
@@ -410,7 +410,10 @@
       "allDivisions": "All divisions",
       "noDivision": "No division",
       "queueUnassigned": "Unassigned: {count}",
-      "queueWaiting": "Awaiting reply: {count}"
+      "queueWaiting": "Awaiting reply: {count}",
+      "rowClosed": "Resolved",
+      "rowPending": "Pending",
+      "rowUnassigned": "Unassigned"
     },
     "messageThread": {
       "backToConversations": "대화 목록으로 돌아가기",
@@ -468,7 +471,7 @@
       "templates": "템플릿",
       "readOnlyPlaceholder": "읽기 전용 — 뷰어는 열람만 가능하고 답장할 수 없습니다",
       "sessionExpiredPlaceholder": "세션 만료 - 템플릿을 사용하세요",
-      "typeMessagePlaceholder": "메시지를 입력하세요... (줄바꿈은 Shift+Enter)",
+      "typeMessagePlaceholder": "Type a message",
       "readOnlyTitle": "읽기 전용 — 현재 역할로는 메시지를 보낼 수 없습니다",
       "recording": "녹음 중… {current} / {max}",
       "cancel": "취소",

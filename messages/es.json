@@ -379,7 +379,7 @@
       "whatsappNotConnected": "WhatsApp® no está conectado. Ve a Configuración para conectar tu cuenta."
     },
     "conversationList": {
-      "searchPlaceholder": "Buscar conversaciones...",
+      "searchPlaceholder": "Search name or message",
       "filterAll": "Todas",
       "filterUnread": "Sin leer",
       "filterWaiting": "Esperan respuesta",
@@ -410,7 +410,10 @@
       "allDivisions": "All divisions",
       "noDivision": "No division",
       "queueUnassigned": "Unassigned: {count}",
-      "queueWaiting": "Awaiting reply: {count}"
+      "queueWaiting": "Awaiting reply: {count}",
+      "rowClosed": "Resolved",
+      "rowPending": "Pending",
+      "rowUnassigned": "Unassigned"
     },
     "messageThread": {
       "backToConversations": "Volver a las conversaciones",
@@ -468,7 +471,7 @@
       "templates": "Plantillas",
       "readOnlyPlaceholder": "Solo lectura: los observadores pueden navegar, pero no responder",
       "sessionExpiredPlaceholder": "Sesión expirada - usa una plantilla",
-      "typeMessagePlaceholder": "Escribe un mensaje... (Shift+Enter para nueva línea)",
+      "typeMessagePlaceholder": "Type a message",
       "readOnlyTitle": "Solo lectura: tu rol no puede enviar mensajes",
       "recording": "Grabando… {current} / {max}",
       "cancel": "Cancelar",

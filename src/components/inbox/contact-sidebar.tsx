@@ -167,7 +167,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
 
   if (!contact) {
     return (
-      <div className="flex h-full w-70 items-center justify-center border-l border-border bg-card">
+      <div className="flex h-full w-68 items-center justify-center border-l border-border bg-card">
         <p className="text-sm text-muted-foreground">{tThread("selectConversation")}</p>
       </div>
     );
@@ -177,7 +177,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
   const initials = displayName.charAt(0).toUpperCase();
 
   return (
-    <div className="flex h-full w-70 flex-col border-l border-border bg-card">
+    <div className="flex h-full w-68 flex-col border-l border-border bg-card">
       <ScrollArea className="flex-1">
         <div className="p-4">
           {/* Contact Info */}
@@ -233,8 +233,8 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
           {/* Tags */}
           <div>
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                <TagIcon className="h-3 w-3" />
+              <div className="flex items-center gap-2 px-1 text-[13px] font-medium text-foreground">
+                <TagIcon className="size-3.5 text-muted-foreground" />
                 {tSidebar("tags")}
               </div>
               {canManageContactTags && (
@@ -323,8 +323,8 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
 
           {/* Active Deals */}
           <div>
-            <div className="flex items-center gap-2 px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              <DollarSign className="h-3 w-3" />
+            <div className="flex items-center gap-2 px-1 text-[13px] font-medium text-foreground">
+              <DollarSign className="size-3.5 text-muted-foreground" />
               {tSidebar("deals")}
             </div>
             <div className="mt-2 space-y-2">
@@ -367,8 +367,8 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
 
           {/* Notes */}
           <div>
-            <div className="flex items-center gap-2 px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              <StickyNote className="h-3 w-3" />
+            <div className="flex items-center gap-2 px-1 text-[13px] font-medium text-foreground">
+              <StickyNote className="size-3.5 text-muted-foreground" />
               {tSidebar("notes")}
             </div>
             <div className="mt-2">

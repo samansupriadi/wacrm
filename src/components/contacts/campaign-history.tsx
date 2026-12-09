@@ -61,8 +61,8 @@ export function CampaignHistory({ contactId, className }: { contactId: string; c
 
   return (
     <div className={className}>
-      <div className="flex items-center gap-2 px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-        <Megaphone className="h-3 w-3" />
+      <div className="flex items-center gap-2 px-1 text-[13px] font-medium text-foreground">
+        <Megaphone className="size-3.5 text-muted-foreground" />
         {t('title')}
       </div>
       <div className="mt-2 space-y-2">

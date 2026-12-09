@@ -379,7 +379,7 @@
       "whatsappNotConnected": "WhatsApp® belum terhubung. Buka Pengaturan untuk menghubungkan akun Anda."
     },
     "conversationList": {
-      "searchPlaceholder": "Cari percakapan...",
+      "searchPlaceholder": "Cari nama atau pesan",
       "filterAll": "Semua",
       "filterUnread": "Belum dibaca",
       "filterWaiting": "Menunggu balasan",
@@ -410,7 +410,10 @@
       "allDivisions": "Semua divisi",
       "noDivision": "Tanpa divisi",
       "queueUnassigned": "Belum ditugaskan: {count}",
-      "queueWaiting": "Menunggu balasan: {count}"
+      "queueWaiting": "Menunggu balasan: {count}",
+      "rowClosed": "Selesai",
+      "rowPending": "Tertunda",
+      "rowUnassigned": "Belum ditugaskan"
     },
     "messageThread": {
       "backToConversations": "Kembali ke percakapan",
@@ -468,7 +471,7 @@
       "templates": "Template",
       "readOnlyPlaceholder": "Hanya-baca — pengamat dapat melihat tetapi tidak dapat membalas",
       "sessionExpiredPlaceholder": "Sesi berakhir - gunakan template",
-      "typeMessagePlaceholder": "Ketik pesan... (Shift+Enter untuk baris baru)",
+      "typeMessagePlaceholder": "Ketik pesan",
       "readOnlyTitle": "Hanya-baca — peran Anda tidak dapat mengirim pesan",
       "recording": "Merekam… {current} / {max}",
       "cancel": "Batal",
