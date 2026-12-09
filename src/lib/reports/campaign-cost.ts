@@ -213,10 +213,14 @@ export function estimateBroadcastCost(
   return { category: resolved, rate, cost: roundMoney(Math.max(0, recipients) * rate) };
 }
 
-/** Currency amount; falls back to "CODE 1,234" for an invalid ISO code. */
-export function formatMoney(value: number, currency: string, fractionDigits = 0): string {
+/**
+ * Currency amount in the app's locale (pass next-intl's `useLocale()`;
+ * the browser default otherwise). Falls back to "CODE 1234" for an
+ * invalid ISO code.
+ */
+export function formatMoney(value: number, currency: string, fractionDigits = 0, locale?: string): string {
   try {
-    return new Intl.NumberFormat(undefined, {
+    return new Intl.NumberFormat(locale, {
       style: 'currency',
       currency,
       minimumFractionDigits: fractionDigits,

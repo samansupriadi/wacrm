@@ -75,7 +75,9 @@
     "affiliate": "Affiliate program",
     "media": "Media library",
     "social": "Social posts",
-    "reports": "Reports"
+    "reports": "Reports",
+    "agents": "AI agent",
+    "flows": "Flows"
   },
   "ModeToggle": {
     "switchMode": "{mode} 모드로 전환"
@@ -2411,17 +2413,17 @@
         "saveFailed": "Couldn't save the assignment settings.",
         "saveSuccess": "Assignment settings saved.",
         "autoAssign": "Assign automatically",
-        "autoAssignHint": "New unassigned conversations go to the online agent with the fewest open conversations.",
+        "autoAssignHint": "New unassigned conversations go to the online member with the Agent role who has the fewest open conversations.",
         "cap": "Open conversations per agent (limit)",
         "capPlaceholder": "No limit",
         "capHint": "Agents at the limit get no new conversations from automatic assignment. Leave empty for no limit.",
         "capInvalid": "Enter 1–1000, or leave empty.",
         "idleReassign": "Move when the agent doesn't reply",
-        "idleReassignHint": "If the assigned agent hasn't answered the customer's message after the time below, the conversation moves to another online agent (once per customer message).",
+        "idleReassignHint": "If the assigned agent hasn't replied after the time below (counted from the customer's message or the assignment, whichever is later), the conversation moves to another online agent, once per customer message.",
         "idleMinutes": "Wait time (minutes)",
         "idleHint": "5–1440 minutes.",
         "idleInvalid": "Enter 5–1440.",
-        "rules": "Applies to customer messages from the last 24 hours. An agent counts as online when their status is Online and they were active in the last 5 minutes. If a conversation's division has agents, only its members are picked. Conversations the AI is answering are skipped. Runs every minute in the inbox cron.",
+        "rules": "Applies to customer messages from the last 24 hours. Only members with the Agent role are picked, never admins or owners. An agent counts as online when their status is Online and they were active in the last 5 minutes. If a conversation's division has agents, only its members are picked. Conversations the AI is answering are skipped. Runs every minute in the inbox cron.",
         "save": "Save",
         "adminOnly": "Only admins can change these settings."
       }
@@ -4479,7 +4481,8 @@
         "score": "Score",
         "respondedAt": "Answered",
         "error": "Error"
-      }
+      },
+      "columnResponses": "Responses"
     },
     "exports": {
       "newExport": "New export",

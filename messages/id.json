@@ -75,7 +75,9 @@
     "affiliate": "Program afiliasi",
     "media": "Pustaka media",
     "social": "Posting Sosmed",
-    "reports": "Laporan"
+    "reports": "Laporan",
+    "agents": "Agen AI",
+    "flows": "Flow"
   },
   "ModeToggle": {
     "switchMode": "Beralih ke mode {mode}"
@@ -2411,17 +2413,17 @@
         "saveFailed": "Gagal menyimpan pengaturan penugasan.",
         "saveSuccess": "Pengaturan penugasan disimpan.",
         "autoAssign": "Tugaskan otomatis",
-        "autoAssignHint": "Percakapan baru yang belum ditugaskan diberikan ke agen online dengan percakapan terbuka paling sedikit.",
+        "autoAssignHint": "Percakapan baru yang belum ditugaskan diberikan ke agen (peran Agen) yang online dengan percakapan terbuka paling sedikit.",
         "cap": "Batas percakapan terbuka per agen",
         "capPlaceholder": "Tanpa batas",
         "capHint": "Agen yang sudah mencapai batas tidak mendapat percakapan baru dari penugasan otomatis. Kosongkan untuk tanpa batas.",
         "capInvalid": "Isi angka 1–1000, atau kosongkan.",
         "idleReassign": "Pindahkan jika agen tidak membalas",
-        "idleReassignHint": "Jika agen yang ditugaskan belum membalas pesan pelanggan setelah waktu di bawah, percakapan dipindahkan ke agen online lain (sekali per pesan pelanggan).",
+        "idleReassignHint": "Jika agen yang ditugaskan belum membalas setelah waktu di bawah (dihitung dari pesan pelanggan atau saat percakapan ditugaskan, mana yang lebih akhir), percakapan dipindahkan ke agen online lain, sekali per pesan pelanggan.",
         "idleMinutes": "Waktu tunggu (menit)",
         "idleHint": "5–1440 menit.",
         "idleInvalid": "Isi angka 5–1440.",
-        "rules": "Berlaku untuk pesan pelanggan dalam 24 jam terakhir. Agen dianggap online jika statusnya Online dan aktif dalam 5 menit terakhir. Jika percakapan punya divisi yang beranggotakan agen, hanya anggota divisi itu yang dipilih. Percakapan yang sedang dijawab AI dilewati. Diproses tiap menit oleh cron inbox.",
+        "rules": "Berlaku untuk pesan pelanggan dalam 24 jam terakhir. Hanya anggota berperan Agen yang dipilih; admin dan pemilik tidak. Agen dianggap online jika statusnya Online dan aktif dalam 5 menit terakhir. Jika percakapan punya divisi yang beranggotakan agen, hanya anggota divisi itu yang dipilih. Percakapan yang sedang dijawab AI dilewati. Diproses tiap menit oleh cron inbox.",
         "save": "Simpan",
         "adminOnly": "Hanya admin yang bisa mengubah pengaturan ini."
       }
@@ -4479,7 +4481,8 @@
         "score": "Skor",
         "respondedAt": "Dijawab",
         "error": "Error"
-      }
+      },
+      "columnResponses": "Jawaban"
     },
     "exports": {
       "newExport": "Ekspor baru",

@@ -26,7 +26,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { ArrowLeft, Send, Loader2, Users, Save, Wallet } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 interface Step4Props {
   name: string;
@@ -76,7 +76,8 @@ export function Step4ScheduleSend({
   }, [accountId]);
 
   const estimate = estimateBroadcastCost(estimatedReach, template.category, rates);
-  const estimatedCost = formatMoney(estimate.cost, rates.currency);
+  const locale = useLocale();
+  const estimatedCost = formatMoney(estimate.cost, rates.currency, 0, locale);
 
   useEffect(() => {
     async function calculateReach() {
@@ -166,7 +167,7 @@ export function Step4ScheduleSend({
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   {t('scheduleSend.estimatedCostHint', {
                     count: estimatedReach,
-                    rate: formatMoney(estimate.rate, rates.currency, 2),
+                    rate: formatMoney(estimate.rate, rates.currency, 2, locale),
                     category: estimate.category,
                   })}
                 </p>
