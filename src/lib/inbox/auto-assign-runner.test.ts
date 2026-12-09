@@ -48,11 +48,13 @@ function base() {
   return {
     accounts: [{ id: ACC, auto_assign_enabled: true, max_open_per_agent: 2, idle_reassign_minutes: 15 }],
     profiles: [
+      { user_id: 'own', account_id: ACC, account_role: 'owner' },
       { user_id: 'a1', account_id: ACC, account_role: 'agent' },
       { user_id: 'a2', account_id: ACC, account_role: 'agent' },
       { user_id: 'v1', account_id: ACC, account_role: 'viewer' },
     ],
     member_presence: [
+      { user_id: 'own', account_id: ACC, status: 'online', last_seen_at: ago(0) },
       { user_id: 'a1', account_id: ACC, status: 'online', last_seen_at: ago(1) },
       { user_id: 'a2', account_id: ACC, status: 'online', last_seen_at: ago(2) },
       { user_id: 'v1', account_id: ACC, status: 'online', last_seen_at: ago(1) },
@@ -95,6 +97,7 @@ describe('runAssignment', () => {
     expect(by.old).toBeNull();
     expect(by.answered).toBeNull();
     expect(Object.values(by)).not.toContain('v1');
+    expect(Object.values(by)).not.toContain('own'); // owners/admins are never auto-picked
   });
 
   it('moves an unanswered conversation once, to another online agent', async () => {

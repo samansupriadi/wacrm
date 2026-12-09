@@ -53,6 +53,8 @@ export interface AssignableConversation {
   last_inbound_at: string | null;
   last_reply_at: string | null;
   auto_reassigned_at?: string | null;
+  /** When the current assignee got the conversation (migration 079 trigger). */
+  assigned_at?: string | null;
 }
 
 function ms(v: string | null | undefined): number {
@@ -69,12 +71,16 @@ export function awaitingReply(c: AssignableConversation, now: number): boolean {
 
 /**
  * The assigned agent left the customer's last message unanswered for
- * `minutes`, and this message hasn't already caused a reassignment.
+ * `minutes` — counted from that message or from when they got the
+ * conversation, whichever is later — and this message hasn't already
+ * caused a reassignment.
  */
 export function needsIdleReassign(c: AssignableConversation, minutes: number, now: number): boolean {
   if (!awaitingReply(c, now)) return false;
   const inbound = ms(c.last_inbound_at);
-  if (now - inbound < minutes * 60_000) return false;
+  const assigned = ms(c.assigned_at);
+  const since = Number.isFinite(assigned) ? Math.max(inbound, assigned) : inbound;
+  if (now - since < minutes * 60_000) return false;
   const moved = ms(c.auto_reassigned_at);
   return !Number.isFinite(moved) || moved < inbound;
 }

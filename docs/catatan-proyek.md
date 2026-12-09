@@ -75,7 +75,9 @@ menampilkan antrean "Belum ditugaskan" dan "Menunggu balasan".
 `/api/inbox/cron` menugaskan percakapan yang menunggu balasan ke agen online
 dengan beban paling sedikit (di dalam divisinya bila divisi punya anggota),
 menghormati batas percakapan terbuka per agen, dan memindahkan percakapan
-yang tidak dibalas agen setelah X menit (sekali per pesan pelanggan).
+yang tidak dibalas agen setelah X menit (sekali per pesan pelanggan; waktu
+dihitung dari pesan pelanggan atau `conversations.assigned_at`, mana yang
+lebih akhir). Hanya anggota berperan Agen yang dipilih otomatis.
 Hanya pesan pelanggan 24 jam terakhir; percakapan yang dijawab AI dilewati.
 Langkah otomasi "assign → round robin" kini memakai pemilih yang sama.
 

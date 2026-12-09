@@ -50,6 +50,12 @@ describe('awaitingReply / needsIdleReassign', () => {
     expect(needsIdleReassign({ ...c, auto_reassigned_at: ago(5) }, 15, NOW)).toBe(false);
     expect(needsIdleReassign({ ...c, auto_reassigned_at: ago(30) }, 15, NOW)).toBe(true);
   });
+  it('starts the idle clock at the assignment when that is later', () => {
+    const c = { last_inbound_at: ago(40), last_reply_at: null };
+    expect(needsIdleReassign({ ...c, assigned_at: ago(1) }, 15, NOW)).toBe(false);
+    expect(needsIdleReassign({ ...c, assigned_at: ago(20) }, 15, NOW)).toBe(true);
+    expect(needsIdleReassign({ ...c, assigned_at: ago(60) }, 15, NOW)).toBe(true);
+  });
 });
 
 describe('parseOptionalInt', () => {

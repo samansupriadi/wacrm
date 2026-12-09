@@ -20,7 +20,10 @@ import {
 type Db = ReturnType<typeof supabaseAdmin>;
 
 const SCAN_LIMIT = 200;
-const ASSIGNABLE_ROLES = ['owner', 'admin', 'agent'];
+/** Automatic assignment only picks agents; owners/admins assign themselves. */
+const AUTO_ROLES = ['agent'];
+/** Automation "round robin" fallback when the account has no agents. */
+const ANY_TEAM_ROLES = ['owner', 'admin', 'agent'];
 
 export interface AssignmentResult {
   assigned: number;
@@ -54,9 +57,14 @@ export async function runAssignment(db: Db = supabaseAdmin(), now = Date.now()):
   return result;
 }
 
-async function loadCandidates(db: Db, accountId: string, now: number): Promise<AgentCandidate[]> {
+async function loadCandidates(
+  db: Db,
+  accountId: string,
+  now: number,
+  roles: string[] = AUTO_ROLES,
+): Promise<AgentCandidate[]> {
   const [members, presence, divisions, open] = await Promise.all([
-    db.from('profiles').select('user_id, account_role').eq('account_id', accountId).in('account_role', ASSIGNABLE_ROLES),
+    db.from('profiles').select('user_id, account_role').eq('account_id', accountId).in('account_role', roles),
     db.from('member_presence').select('user_id, status, last_seen_at').eq('account_id', accountId),
     db.from('division_members').select('division_id, user_id').eq('account_id', accountId),
     db
@@ -153,7 +161,7 @@ async function runForAccount(db: Db, account: AccountRow, now: number): Promise<
     const cutoff = new Date(now - minutes * 60_000).toISOString();
     let q = db
       .from('conversations')
-      .select('id, division_id, assigned_agent_id, last_inbound_at, last_reply_at, auto_reassigned_at')
+      .select('id, division_id, assigned_agent_id, assigned_at, last_inbound_at, last_reply_at, auto_reassigned_at')
       .eq('account_id', account.id)
       .eq('status', 'open')
       .not('assigned_agent_id', 'is', null)
@@ -200,7 +208,8 @@ export async function chooseAgentForAccount(
   accountId: string,
   now = Date.now(),
 ): Promise<string | null> {
-  const candidates = await loadCandidates(db, accountId, now);
+  let candidates = await loadCandidates(db, accountId, now);
+  if (candidates.length === 0) candidates = await loadCandidates(db, accountId, now, ANY_TEAM_ROLES);
   const { data } = await db.from('accounts').select('max_open_per_agent').eq('id', accountId).maybeSingle();
   const cap = (data?.max_open_per_agent as number | null | undefined) ?? null;
   return (
