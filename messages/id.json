@@ -91,7 +91,7 @@
   },
   "Dashboard": {
     "activityFeed": {
-      "title": "Aktivitas Terbaru",
+      "title": "Aktivitas terbaru",
       "viewAll": "Lihat semua →",
       "noActivity": "Belum ada aktivitas",
       "noActivityHint": "Aktivitas dari pesan, deal, broadcast, dan otomasi akan muncul di sini.",
@@ -175,7 +175,7 @@
         "waitingNone": "Semua sudah dibalas",
         "unassigned": "Belum ditugaskan",
         "onlineNow": "{count, plural, =0 {Tidak ada rekan tim yang online} =1 {1 rekan tim online} other {# rekan tim online}}",
-        "closing": "Jendela balasan akan ditutup",
+        "closing": "Sesi hampir habis",
         "closingMeta": "Balasan gratis berakhir dalam 2 jam",
         "failed": "Pesan gagal",
         "failedMeta": "24 jam terakhir · lihat penyebabnya"

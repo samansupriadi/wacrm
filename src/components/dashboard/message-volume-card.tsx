@@ -99,7 +99,7 @@ export function MessageVolumeCard({ data }: { data: DashboardOverview | null }) 
                   <Stat label={outgoingLabel} value={format.number(totalOut)} />
                   <Stat
                     label={byHour ? t('perHour') : t('perDay')}
-                    value={format.number(totalIn / Math.max(1, series.length), { maximumFractionDigits: 0 })}
+                    value={format.number(totalIn / Math.max(1, series.length), { maximumFractionDigits: 1 })}
                   />
                   <Stat label={byHour ? t('busiestHour') : t('busiestDay')} value={busiestLabel} />
                 </>
@@ -122,7 +122,7 @@ export function MessageVolumeCard({ data }: { data: DashboardOverview | null }) 
                 data={timeData}
                 index="label"
                 categories={[incomingLabel, outgoingLabel]}
-                colors={['teal', 'violet']}
+                colors={['brand', 'brandAlt']}
                 type="stacked"
                 yAxisWidth={36}
                 legendPosition="right"
@@ -134,7 +134,7 @@ export function MessageVolumeCard({ data }: { data: DashboardOverview | null }) 
                 data={hoursData}
                 index="label"
                 categories={[averageLabel]}
-                colors={['teal']}
+                colors={['brand']}
                 yAxisWidth={36}
                 showLegend={false}
                 valueFormatter={(v) => format.number(v, { maximumFractionDigits: 1 })}

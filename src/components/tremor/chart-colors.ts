@@ -14,6 +14,20 @@
 export type ColorUtility = "bg" | "stroke" | "fill" | "text"
 
 export const chartColors = {
+  // Theme-aware: follow the account's accent (--chart-1) and its
+  // companion colour (--chart-2), so charts match the rest of the app.
+  brand: {
+    bg: "bg-chart-1",
+    stroke: "stroke-chart-1",
+    fill: "fill-chart-1",
+    text: "text-chart-1",
+  },
+  brandAlt: {
+    bg: "bg-chart-2",
+    stroke: "stroke-chart-2",
+    fill: "fill-chart-2",
+    text: "text-chart-2",
+  },
   blue: {
     bg: "bg-blue-500",
     stroke: "stroke-blue-500",

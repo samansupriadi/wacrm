@@ -91,7 +91,7 @@
   },
   "Dashboard": {
     "activityFeed": {
-      "title": "Recent Activity",
+      "title": "Recent activity",
       "viewAll": "View all →",
       "noActivity": "No activity yet",
       "noActivityHint": "Activity from messages, deals, broadcasts, and automations will appear here.",

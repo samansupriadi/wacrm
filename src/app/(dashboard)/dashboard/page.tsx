@@ -29,6 +29,7 @@ import { OverviewHeader } from '@/components/dashboard/overview-header'
 import { PipelineCard } from '@/components/dashboard/pipeline-card'
 import { ReplyQueueCard } from '@/components/dashboard/reply-queue-card'
 import { SetupChecklist } from '@/components/dashboard/setup-checklist'
+import { SetupStrip } from '@/components/dashboard/setup-strip'
 import { ConnectWhatsAppHero } from '@/components/dashboard/connect-whatsapp-hero'
 import { TeamCard } from '@/components/dashboard/team-card'
 
@@ -152,15 +153,16 @@ function DashboardPageInner() {
         onRangeChange={handleRangeChange}
       />
 
-      {data && !data.setup.whatsappConnected ? (
+      {data && needsSetup(data.setup) ? (
+        // Brand-new workspace with no conversations yet: the numbers
+        // would all be zero, so lead with the full setup guide.
         <>
-          <ConnectWhatsAppHero canConnect={canEditSettings} />
+          {!data.setup.whatsappConnected ? <ConnectWhatsAppHero canConnect={canEditSettings} /> : null}
           <SetupChecklist setup={data.setup} />
         </>
-      ) : data && needsSetup(data.setup) ? (
-        <SetupChecklist setup={data.setup} />
       ) : (
         <>
+          {data ? <SetupStrip setup={data.setup} canEdit={canEditSettings} /> : null}
           <AttentionRow data={data} now={now} onlineCount={onlineCount} />
           <KpiRow data={data} currency={defaultCurrency} />
 
