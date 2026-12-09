@@ -9,6 +9,7 @@ import {
 } from "@/lib/inbox/conversations";
 import {
   applyInboxFilter,
+  isAwaitingReply,
   sessionWindow,
   splitDuration,
   type InboxFilter,
@@ -31,6 +32,8 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { ChannelIcon } from "@/components/channels/channel-icon";
 import { useContactMask } from "@/hooks/use-contact-mask";
 import { useDivisions } from "@/hooks/use-divisions";
+import { SavedViewsMenu } from "@/components/inbox/saved-views-menu";
+import type { SavedViewFilters } from "@/lib/inbox/saved-views";
 
 interface ConversationListProps {
   activeConversationId: string | null;
@@ -227,6 +230,30 @@ export function ConversationList({
     setSelectedDivision(null);
   }, []);
 
+  const currentView = useMemo<SavedViewFilters>(
+    () => ({ filter, tagIds: selectedTagIds, company: selectedCompany, division: selectedDivision }),
+    [filter, selectedTagIds, selectedCompany, selectedDivision]
+  );
+
+  const applyView = useCallback((v: SavedViewFilters) => {
+    setFilter(v.filter);
+    setSelectedTagIds(v.tagIds);
+    setSelectedCompany(v.company);
+    setSelectedDivision(v.division);
+  }, []);
+
+  // Queue counters for the footer (across all loaded conversations,
+  // independent of the active filters).
+  const queue = useMemo(() => {
+    let unassigned = 0;
+    let waiting = 0;
+    for (const c of conversations) {
+      if (c.status === "open" && !c.assigned_agent_id) unassigned++;
+      if (isAwaitingReply(c)) waiting++;
+    }
+    return { unassigned, waiting };
+  }, [conversations]);
+
   const hasContactFilters =
     selectedTagIds.length > 0 || selectedCompany !== null || selectedDivision !== null;
 
@@ -264,6 +291,7 @@ export function ConversationList({
         </div>
 
         <div className="flex flex-wrap items-center gap-1">
+          <SavedViewsMenu current={currentView} onApply={applyView} />
           <DropdownMenu>
             <DropdownMenuTrigger className="inline-flex items-center justify-center h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground rounded-md hover:bg-muted">
                 {activeFilter?.label ?? t("filterAll")}
@@ -499,6 +527,26 @@ export function ConversationList({
           </div>
         )}
       </ScrollArea>
+
+      {/* Queue counters: click to jump to the matching filter. */}
+      {!loading && (
+        <div className="flex items-center gap-3 border-t border-border px-3 py-2 text-xs text-muted-foreground">
+          <button
+            type="button"
+            onClick={() => applyView({ filter: "unassigned", tagIds: [], company: null, division: null })}
+            className={cn("hover:text-foreground", queue.unassigned > 0 && "font-medium text-amber-700 dark:text-amber-400")}
+          >
+            {t("queueUnassigned", { count: queue.unassigned })}
+          </button>
+          <button
+            type="button"
+            onClick={() => applyView({ filter: "waiting", tagIds: [], company: null, division: null })}
+            className="hover:text-foreground"
+          >
+            {t("queueWaiting", { count: queue.waiting })}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

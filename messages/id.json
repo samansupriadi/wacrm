@@ -406,7 +406,9 @@
       "sessionExpiredTitle": "Jendela balasan 24 jam sudah ditutup. Follow up hanya bisa dengan template.",
       "division": "Divisi",
       "allDivisions": "Semua divisi",
-      "noDivision": "Tanpa divisi"
+      "noDivision": "Tanpa divisi",
+      "queueUnassigned": "Belum ditugaskan: {count}",
+      "queueWaiting": "Menunggu balasan: {count}"
     },
     "messageThread": {
       "backToConversations": "Kembali ke percakapan",
@@ -611,6 +613,22 @@
       "none": "Tanpa divisi",
       "clear": "Hapus dari divisi",
       "updateFailed": "Gagal memindahkan percakapan ke divisi."
+    },
+    "views": {
+      "title": "Tampilan",
+      "empty": "Belum ada tampilan tersimpan.",
+      "saveCurrent": "Simpan filter saat ini",
+      "limit": "Maksimal {max} tampilan",
+      "saveTitle": "Simpan tampilan",
+      "namePlaceholder": "Mis. Donatur belum dibalas",
+      "saveHint": "Menyimpan filter status, tag, perusahaan, dan divisi yang sedang aktif. Hanya terlihat oleh Anda.",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "saved": "Tampilan disimpan.",
+      "saveFailed": "Gagal menyimpan tampilan.",
+      "delete": "Hapus tampilan",
+      "deleteConfirm": "Hapus tampilan \"{name}\"?",
+      "deleteFailed": "Gagal menghapus tampilan."
     }
   },
   "Contacts": {
@@ -3304,6 +3322,13 @@
       "too_many_keywords": "Maksimal 10 kata kunci.",
       "keyword_too_long": "Setiap kata kunci maksimal 100 karakter.",
       "limit": "Maksimal {max} test case per akun."
+    },
+    "inboxViews": {
+      "name_required": "Nama tampilan wajib diisi.",
+      "name_too_long": "Nama tampilan maksimal 60 karakter.",
+      "invalid_filters": "Filter tidak valid.",
+      "limit": "Maksimal {max} tampilan tersimpan per pengguna.",
+      "duplicate": "Sudah ada tampilan dengan nama ini."
     }
   },
   "Billing": {

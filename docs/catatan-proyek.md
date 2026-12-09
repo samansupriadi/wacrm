@@ -66,7 +66,12 @@ tak terjawab (`ai_unanswered_questions`), dan test case (`ai_test_cases`).
 
 Riwayat campaign per kontak tampil di panel kontak inbox dan tab Campaign di detail kontak (index migrasi 077).
 
-Migrasi terakhir: `077_broadcast_recipients_contact_idx.sql`.
+**Tampilan inbox tersimpan** (migrasi 078, `inbox_views`): tiap pengguna
+menyimpan kombinasi filter (status, tag, perusahaan, divisi) lewat menu
+"Tampilan" di daftar percakapan; hanya terlihat pemiliknya. Footer daftar
+menampilkan antrean "Belum ditugaskan" dan "Menunggu balasan".
+
+Migrasi terakhir: `078_inbox_views.sql`.
 
 ## Server produksi
 

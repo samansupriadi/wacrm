@@ -406,7 +406,9 @@
       "sessionExpiredTitle": "La ventana de 24 horas está cerrada. Haz seguimiento con una plantilla.",
       "division": "Division",
       "allDivisions": "All divisions",
-      "noDivision": "No division"
+      "noDivision": "No division",
+      "queueUnassigned": "Unassigned: {count}",
+      "queueWaiting": "Awaiting reply: {count}"
     },
     "messageThread": {
       "backToConversations": "Volver a las conversaciones",
@@ -611,6 +613,22 @@
       "none": "No division",
       "clear": "Remove from division",
       "updateFailed": "Couldn't move the conversation to the division."
+    },
+    "views": {
+      "title": "Views",
+      "empty": "No saved views yet.",
+      "saveCurrent": "Save current filters",
+      "limit": "At most {max} views",
+      "saveTitle": "Save view",
+      "namePlaceholder": "e.g. Donors awaiting reply",
+      "saveHint": "Saves the status, tag, company and division filters now active. Only you can see it.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "View saved.",
+      "saveFailed": "Couldn't save the view.",
+      "delete": "Delete view",
+      "deleteConfirm": "Delete the view \"{name}\"?",
+      "deleteFailed": "Couldn't delete the view."
     }
   },
   "Contacts": {
@@ -3304,6 +3322,13 @@
       "too_many_keywords": "At most 10 keywords.",
       "keyword_too_long": "Each keyword can be at most 100 characters.",
       "limit": "At most {max} test cases per account."
+    },
+    "inboxViews": {
+      "name_required": "A view name is required.",
+      "name_too_long": "The view name can be at most 60 characters.",
+      "invalid_filters": "Invalid filters.",
+      "limit": "At most {max} saved views per user.",
+      "duplicate": "A view with this name already exists."
     }
   },
   "Billing": {
