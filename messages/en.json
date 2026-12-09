@@ -2339,7 +2339,25 @@
       "saving": "Saving...",
       "saveFailed": "Couldn't save the reply time target",
       "saveSuccess": "Reply time target updated",
-      "loadFailed": "Couldn't load the reply time target"
+      "loadFailed": "Couldn't load the reply time target",
+      "autoResolve": {
+        "title": "Auto-resolve & CSAT survey",
+        "description": "Close conversations the customer stopped answering, then ask for a 1–5 rating.",
+        "loadFailed": "Couldn't load the settings.",
+        "autoResolve": "Resolve idle conversations",
+        "autoResolveHint": "A conversation is closed when your team replied last and the customer stays silent for the duration below.",
+        "idleMinutes": "Idle time (minutes)",
+        "idleHint": "15 to 10080 minutes (7 days). Default 1440 (24 hours).",
+        "idleInvalid": "Enter a whole number from 15 to 10080.",
+        "csat": "Send CSAT survey",
+        "csatHint": "Sent after a conversation is resolved, while the WhatsApp 24-hour window is still open. The customer's answer does not reopen the conversation.",
+        "question": "Survey question",
+        "questionPlaceholder": "Thanks for contacting us. How satisfied are you with our service?",
+        "save": "Save",
+        "saveSuccess": "Settings saved.",
+        "saveFailed": "Couldn't save the settings.",
+        "adminOnly": "Only admins can change these settings."
+      }
     },
     "aiConfig": {
       "title": "Agent setup",
@@ -4264,6 +4282,57 @@
         "sla": "SLA",
         "resolvedAt": "Resolved"
       }
+    },
+    "csat": {
+      "loadFailed": "Couldn't load the CSAT report.",
+      "exportCsv": "Export CSV",
+      "unnamed": "Unnamed",
+      "formerMember": "Former member",
+      "unassigned": "Unassigned",
+      "unknownContact": "Unnamed contact",
+      "empty": "No CSAT surveys in this period.",
+      "enableLink": "Turn on CSAT surveys in Settings → Inbox",
+      "kpi": {
+        "average": "Average score",
+        "outOf": "out of 5",
+        "satisfied": "Satisfied (4–5)",
+        "sent": "Surveys sent",
+        "failed": "{count, plural, =0 {no failures} other {# failed to send}}",
+        "responseRate": "Response rate",
+        "responses": "{count, plural, =1 {# response} other {# responses}}"
+      },
+      "distribution": "Score distribution",
+      "byAgent": "By agent",
+      "recent": "Recent surveys",
+      "autoResolvedBadge": "Auto-resolved",
+      "yes": "Yes",
+      "no": "No",
+      "status": {
+        "failed": "Send failed",
+        "waiting": "Awaiting answer",
+        "queued": "Queued"
+      },
+      "csv": {
+        "closedAt": "Resolved",
+        "contact": "Contact",
+        "phone": "Phone",
+        "agent": "Agent",
+        "autoResolved": "Auto",
+        "sentAt": "Survey sent",
+        "score": "Score",
+        "respondedAt": "Answered",
+        "error": "Error"
+      }
     }
+  },
+  "Csat": {
+    "question": "Thanks for contacting us. How satisfied are you with our service?",
+    "button": "Rate us",
+    "section": "Rating",
+    "score5": "5 - Very satisfied",
+    "score4": "4 - Satisfied",
+    "score3": "3 - Neutral",
+    "score2": "2 - Dissatisfied",
+    "score1": "1 - Very dissatisfied"
   }
 }

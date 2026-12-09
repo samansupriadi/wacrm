@@ -2339,7 +2339,25 @@
       "saving": "Menyimpan...",
       "saveFailed": "Tidak dapat menyimpan target waktu balasan",
       "saveSuccess": "Target waktu balasan diperbarui",
-      "loadFailed": "Tidak dapat memuat target waktu balasan"
+      "loadFailed": "Tidak dapat memuat target waktu balasan",
+      "autoResolve": {
+        "title": "Selesaikan otomatis & survei CSAT",
+        "description": "Tutup percakapan yang tidak dibalas pelanggan, lalu minta penilaian 1–5.",
+        "loadFailed": "Gagal memuat pengaturan.",
+        "autoResolve": "Selesaikan percakapan idle",
+        "autoResolveHint": "Percakapan ditutup bila balasan terakhir dari tim dan pelanggan diam selama durasi di bawah.",
+        "idleMinutes": "Durasi idle (menit)",
+        "idleHint": "15 menit sampai 10080 menit (7 hari). Default 1440 (24 jam).",
+        "idleInvalid": "Masukkan angka bulat 15–10080.",
+        "csat": "Kirim survei CSAT",
+        "csatHint": "Dikirim setelah percakapan diselesaikan, selama jendela 24 jam WhatsApp masih terbuka. Jawaban pelanggan tidak membuka ulang percakapan.",
+        "question": "Pertanyaan survei",
+        "questionPlaceholder": "Terima kasih sudah menghubungi kami. Seberapa puas Anda dengan layanan kami?",
+        "save": "Simpan",
+        "saveSuccess": "Pengaturan disimpan.",
+        "saveFailed": "Gagal menyimpan pengaturan.",
+        "adminOnly": "Hanya admin yang dapat mengubah pengaturan ini."
+      }
     },
     "aiConfig": {
       "title": "Pengaturan agen",
@@ -4264,6 +4282,57 @@
         "sla": "SLA",
         "resolvedAt": "Diselesaikan"
       }
+    },
+    "csat": {
+      "loadFailed": "Gagal memuat laporan CSAT.",
+      "exportCsv": "Ekspor CSV",
+      "unnamed": "Tanpa nama",
+      "formerMember": "Bekas anggota",
+      "unassigned": "Tidak ditugaskan",
+      "unknownContact": "Kontak tanpa nama",
+      "empty": "Belum ada survei CSAT pada periode ini.",
+      "enableLink": "Aktifkan survei CSAT di Pengaturan → Inbox",
+      "kpi": {
+        "average": "Rata-rata skor",
+        "outOf": "dari 5",
+        "satisfied": "Puas (4–5)",
+        "sent": "Survei terkirim",
+        "failed": "{count, plural, =0 {tanpa kegagalan} other {# gagal dikirim}}",
+        "responseRate": "Tingkat respons",
+        "responses": "{count, plural, =1 {# jawaban} other {# jawaban}}"
+      },
+      "distribution": "Sebaran skor",
+      "byAgent": "Per agen",
+      "recent": "Survei terbaru",
+      "autoResolvedBadge": "Diselesaikan otomatis",
+      "yes": "Ya",
+      "no": "Tidak",
+      "status": {
+        "failed": "Gagal kirim",
+        "waiting": "Menunggu jawaban",
+        "queued": "Antre"
+      },
+      "csv": {
+        "closedAt": "Diselesaikan",
+        "contact": "Kontak",
+        "phone": "Nomor",
+        "agent": "Agen",
+        "autoResolved": "Otomatis",
+        "sentAt": "Survei dikirim",
+        "score": "Skor",
+        "respondedAt": "Dijawab",
+        "error": "Error"
+      }
     }
+  },
+  "Csat": {
+    "question": "Terima kasih sudah menghubungi kami. Seberapa puas Anda dengan layanan kami?",
+    "button": "Beri nilai",
+    "section": "Penilaian",
+    "score5": "5 - Sangat puas",
+    "score4": "4 - Puas",
+    "score3": "3 - Cukup",
+    "score2": "2 - Kurang puas",
+    "score1": "1 - Tidak puas"
   }
 }

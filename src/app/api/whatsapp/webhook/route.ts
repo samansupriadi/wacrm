@@ -1,4 +1,6 @@
 import { NextResponse, after } from 'next/server'
+import { parseCsatReply } from '@/lib/inbox/csat'
+import { captureCsatReply } from '@/lib/inbox/auto-resolve-runner'
 import { createClient } from '@supabase/supabase-js'
 import { decrypt, encrypt, isLegacyFormat } from '@/lib/whatsapp/encryption'
 import { getMediaUrl, downloadMedia } from '@/lib/whatsapp/meta-api'
@@ -813,6 +815,20 @@ async function processMessage(
   // separate conditional statement rather than a `status` field on the
   // update above so the write can be gated on the row's CURRENT status in
   // SQL — see the helper for why that matters.
+  // A tap on the CSAT rating list (migration 073) is the customer
+  // answering the survey of a conversation we just closed: record it and
+  // stop — no reopen, no flows, automations or AI reply.
+  const csatReply = parseCsatReply(interactiveReplyId)
+  if (csatReply) {
+    await captureCsatReply(supabaseAdmin(), {
+      accountId,
+      conversationId: conversation.id,
+      surveyId: csatReply.surveyId,
+      score: csatReply.score,
+    })
+    return
+  }
+
   await reopenClosedConversation(supabaseAdmin(), conversation)
 
   // If this contact was a recent broadcast recipient, flag the reply
