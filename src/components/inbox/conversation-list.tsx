@@ -47,7 +47,9 @@ interface ConversationListProps {
    * or the tab was throttled. Optional so existing callers keep working.
    */
   resyncToken?: number;
-  initialFilter?: InboxFilter;
+  /** Active list filter; owned by the page (it lives in the URL). */
+  filter?: InboxFilter;
+  onFilterChange?: (filter: InboxFilter) => void;
 }
 
 const STATUS_COLORS: Record<ConversationStatus, string> = {
@@ -63,7 +65,8 @@ export function ConversationList({
   conversations,
   onConversationsLoaded,
   resyncToken = 0,
-  initialFilter = "all",
+  filter = "all",
+  onFilterChange,
 }: ConversationListProps) {
   const t = useTranslations("Inbox.conversationList");
   
@@ -80,7 +83,10 @@ export function ConversationList({
   ], [t]);
 
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<InboxFilter>(initialFilter);
+  const setFilter = useCallback(
+    (next: InboxFilter) => onFilterChange?.(next),
+    [onFilterChange],
+  );
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -240,7 +246,7 @@ export function ConversationList({
     setSelectedTagIds(v.tagIds);
     setSelectedCompany(v.company);
     setSelectedDivision(v.division);
-  }, []);
+  }, [setFilter]);
 
   // Queue counters for the footer (across all loaded conversations,
   // independent of the active filters).

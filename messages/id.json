@@ -4580,5 +4580,51 @@
     "score3": "3 - Cukup",
     "score2": "2 - Kurang puas",
     "score1": "1 - Tidak puas"
+  },
+  "Nav": {
+    "primary": "Navigasi utama",
+    "moduleNav": "Navigasi {module}",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "collapsePanel": "Sembunyikan panel menu",
+    "expandPanel": "Tampilkan panel menu",
+    "notifications": "Notifikasi",
+    "unreadNotifications": "{count} notifikasi belum dibaca",
+    "unreadConversations": "{count} percakapan belum dibaca",
+    "help": "Bantuan",
+    "affiliate": "Afiliasi",
+    "platformAdmin": "Admin platform",
+    "beta": "Beta",
+    "modules": {
+      "dashboard": "Dasbor",
+      "inbox": "Kotak masuk",
+      "contacts": "Kontak",
+      "marketing": "Pemasaran",
+      "reports": "Laporan",
+      "automation": "Otomasi",
+      "settings": "Pengaturan"
+    },
+    "items": {
+      "inboxAll": "Semua percakapan",
+      "inboxUnread": "Belum dibaca",
+      "inboxWaiting": "Menunggu balasan",
+      "inboxUnassigned": "Belum ditugaskan",
+      "inboxExpiring": "Sesi hampir habis",
+      "inboxExpired": "Sesi berakhir",
+      "inboxClosed": "Selesai",
+      "contacts": "Kontak",
+      "pipelines": "Pipeline",
+      "broadcasts": "Broadcast",
+      "recipientLists": "Daftar penerima",
+      "social": "Posting sosmed",
+      "media": "Media",
+      "reportCampaigns": "Campaign & biaya",
+      "reportSla": "SLA & agen",
+      "reportCsat": "CSAT",
+      "reportExports": "Ekspor",
+      "automations": "Otomasi",
+      "flows": "Flow",
+      "agents": "Agen AI"
+    }
   }
 }

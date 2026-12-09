@@ -11,7 +11,7 @@ import {
 import type { Conversation, Message, Contact, ConversationStatus } from "@/types";
 import { useRealtime } from "@/hooks/use-realtime";
 import { ConversationList } from "@/components/inbox/conversation-list";
-import { latestTimestamp, parseInboxFilter } from "@/lib/inbox/inbox-filters";
+import { latestTimestamp, parseInboxFilter, type InboxFilter } from "@/lib/inbox/inbox-filters";
 import { MessageThread } from "@/components/inbox/message-thread";
 import { ContactSidebar } from "@/components/inbox/contact-sidebar";
 import { toast } from "sonner";
@@ -36,6 +36,20 @@ const CONTACT_PANEL_MEDIA_QUERY = "(min-width: 64rem)";
 // `useSearchParams` (the `?c=<id>` deep link below) requires a Suspense
 // boundary or the production build bails to CSR and errors out. Thin
 // wrapper supplies it; the inner component holds all the inbox state.
+/**
+ * The inbox URL with some params changed (`null` removes one). Reads the
+ * live location so callbacks don't need the search params as a dependency.
+ */
+function inboxUrl(changes: Record<string, string | null>): string {
+  const params = new URLSearchParams(window.location.search);
+  for (const [k, v] of Object.entries(changes)) {
+    if (v === null) params.delete(k);
+    else params.set(k, v);
+  }
+  const qs = params.toString();
+  return qs ? `/inbox?${qs}` : "/inbox";
+}
+
 export default function InboxPage() {
   return (
     <Suspense fallback={null}>
@@ -512,7 +526,7 @@ function InboxPageInner() {
       // Reflect the selection in the URL so a refresh lands the user
       // back in the same thread, and so copy-paste links work. Use
       // replace() to avoid polluting browser history with every click.
-      router.replace(`/inbox?c=${conv.id}`, { scroll: false });
+      router.replace(inboxUrl({ c: conv.id }), { scroll: false });
     },
     [activeConversation?.id, router]
   );
@@ -527,8 +541,18 @@ function InboxPageInner() {
     // Clearing the ref lets the deep-link auto-selector fire again if
     // the user later visits /inbox?c=<same-id> — desirable UX.
     autoSelectedForDeepLinkRef.current = null;
-    router.replace("/inbox", { scroll: false });
+    router.replace(inboxUrl({ c: null }), { scroll: false });
   }, [router]);
+
+  // The list filter lives in the URL (?filter=) so the module panel's
+  // links and the list's own filter menu stay in step.
+  const inboxFilter = parseInboxFilter(searchParams.get("filter"));
+  const handleFilterChange = useCallback(
+    (next: InboxFilter) => {
+      router.replace(inboxUrl({ filter: next === "all" ? null : next }), { scroll: false });
+    },
+    [router],
+  );
 
 
   const handleMessagesLoaded = useCallback(
@@ -639,7 +663,8 @@ function InboxPageInner() {
             conversations={conversations}
             onConversationsLoaded={handleConversationsLoaded}
             resyncToken={resyncToken}
-            initialFilter={parseInboxFilter(searchParams.get("filter"))}
+            filter={inboxFilter}
+            onFilterChange={handleFilterChange}
           />
         </div>
 

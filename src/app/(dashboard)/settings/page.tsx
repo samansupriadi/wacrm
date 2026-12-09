@@ -92,20 +92,16 @@ function SettingsPageInner() {
   };
 
   return (
-    <div>
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          {t('pageTitle')}
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {t('pageDesc')}
-        </p>
+    <div className="mx-auto max-w-5xl">
+      {/* On desktop the module panel lists the sections; phones keep the
+          horizontal section strip. */}
+      <div className="lg:hidden">
+        <h1 className="text-xl font-medium text-foreground">{t('pageTitle')}</h1>
+        <div className="mt-4">
+          <SettingsRail active={section} onSelect={go} hints={hints} />
+        </div>
       </div>
-
-      <div className="mt-6 grid gap-6 lg:grid-cols-[236px_minmax(0,1fr)] lg:items-start">
-        <SettingsRail active={section} onSelect={go} hints={hints} />
-        <div className="min-w-0">{panel[section]}</div>
-      </div>
+      <div className="mt-6 min-w-0 lg:mt-0">{panel[section]}</div>
     </div>
   );
 }

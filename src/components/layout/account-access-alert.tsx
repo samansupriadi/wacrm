@@ -42,7 +42,7 @@ export function AccountAccessAlert() {
   };
 
   return (
-    <Alert variant="destructive" className="mb-4">
+    <Alert variant="destructive" className="shrink-0 rounded-none border-x-0 border-t-0">
       <TriangleAlert />
       <AlertTitle>
         {accountStatus === "unlinked" ? t("unlinkedTitle") : t("errorTitle")}
