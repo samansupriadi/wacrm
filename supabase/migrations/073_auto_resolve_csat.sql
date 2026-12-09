@@ -55,7 +55,7 @@ CREATE INDEX IF NOT EXISTS idx_conversations_open_last_reply
   WHERE status <> 'closed';
 
 -- ============================================================
--- redeem_invitation — redefined with the 073 tables added to the
+-- redeem_invitation â€” redefined with the 073 tables added to the
 -- "old account has data" check.
 -- ============================================================
 CREATE OR REPLACE FUNCTION public.redeem_invitation(
