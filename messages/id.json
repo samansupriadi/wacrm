@@ -1173,7 +1173,10 @@
         "language": "Bahasa",
         "confirmTitle": "Konfirmasi Broadcast",
         "confirmDesc": "Anda akan mengirim broadcast ini ke <b>{count, number}</b> {count, plural, =1 {kontak} other {kontak}} menggunakan template <b>{template}</b>. Tindakan ini tidak dapat dibatalkan.",
-        "audienceList": "{count, plural, =1 {# daftar penerima} other {# daftar penerima}}"
+        "audienceList": "{count, plural, =1 {# daftar penerima} other {# daftar penerima}}",
+        "estimatedCost": "Estimasi biaya",
+        "estimatedCostHint": "{count, plural, =0 {Belum ada penerima} other {# penerima}} × {rate} ({category}). Batas atas: Meta menagih per pesan terkirim; tarif diatur di Laporan → Campaign & biaya.",
+        "confirmCost": "Estimasi biaya maksimal: {cost}."
       }
     },
     "sending": {

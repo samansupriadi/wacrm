@@ -1173,7 +1173,10 @@
         "language": "Idioma",
         "confirmTitle": "Confirmar disparo",
         "confirmDesc": "Você está prestes a enviar este disparo para <b>{count, number}</b> {count, plural, =1 {contato} other {contatos}} usando o modelo <b>{template}</b>. Esta ação não pode ser desfeita.",
-        "audienceList": "{count, plural, =1 {# recipient list} other {# recipient lists}}"
+        "audienceList": "{count, plural, =1 {# recipient list} other {# recipient lists}}",
+        "estimatedCost": "Estimated cost",
+        "estimatedCostHint": "{count, plural, =0 {No recipients yet} =1 {# recipient} other {# recipients}} × {rate} ({category}). Upper bound: Meta bills per delivered message; set rates in Reports → Campaigns & cost.",
+        "confirmCost": "Estimated cost at most: {cost}."
       }
     },
     "sending": {

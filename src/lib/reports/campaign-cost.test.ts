@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_RATE_CARD,
+  estimateBroadcastCost,
+  rateCardFromRow,
   buildCategoryLookup,
   parseRate,
   rate,
@@ -88,5 +90,33 @@ describe('rate / parseRate', () => {
     expect(parseRate('-1')).toBeNull();
     expect(parseRate('abc')).toBeNull();
     expect(parseRate('1.23456')).toBeNull();
+  });
+});
+
+describe('rateCardFromRow / estimateBroadcastCost', () => {
+  it('parses NUMERIC strings and falls back on bad values', () => {
+    expect(
+      rateCardFromRow({
+        wa_rate_currency: 'IDR',
+        wa_rate_marketing: '600.5000',
+        wa_rate_utility: null,
+        wa_rate_authentication: 'abc',
+      }),
+    ).toEqual({ currency: 'IDR', Marketing: 600.5, Utility: 356.65, Authentication: 356.65 });
+    expect(rateCardFromRow(null)).toEqual(DEFAULT_RATE_CARD);
+  });
+
+  it('multiplies recipients by the category rate, Marketing when unknown', () => {
+    expect(estimateBroadcastCost(100, 'UTILITY', DEFAULT_RATE_CARD)).toEqual({
+      category: 'Utility',
+      rate: 356.65,
+      cost: 35665,
+    });
+    expect(estimateBroadcastCost(3, undefined, DEFAULT_RATE_CARD)).toEqual({
+      category: 'Marketing',
+      rate: 586.33,
+      cost: 1758.99,
+    });
+    expect(estimateBroadcastCost(-5, 'Marketing', DEFAULT_RATE_CARD).cost).toBe(0);
   });
 });

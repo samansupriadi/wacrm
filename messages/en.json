@@ -1173,7 +1173,10 @@
         "language": "Language",
         "confirmTitle": "Confirm Broadcast",
         "confirmDesc": "You are about to send this broadcast to <b>{count, number}</b> {count, plural, =1 {contact} other {contacts}} using the <b>{template}</b> template. This action cannot be undone.",
-        "audienceList": "{count, plural, =1 {# recipient list} other {# recipient lists}}"
+        "audienceList": "{count, plural, =1 {# recipient list} other {# recipient lists}}",
+        "estimatedCost": "Estimated cost",
+        "estimatedCostHint": "{count, plural, =0 {No recipients yet} =1 {# recipient} other {# recipients}} × {rate} ({category}). Upper bound: Meta bills per delivered message; set rates in Reports → Campaigns & cost.",
+        "confirmCost": "Estimated cost at most: {cost}."
       }
     },
     "sending": {

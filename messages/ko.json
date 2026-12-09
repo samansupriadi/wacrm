@@ -1173,7 +1173,10 @@
         "language": "언어",
         "confirmTitle": "브로드캐스트 확인",
         "confirmDesc": "<b>{template}</b> 템플릿으로 연락처 <b>{count, number}</b>명에게 이 브로드캐스트를 보내려고 합니다. 이 작업은 되돌릴 수 없습니다.",
-        "audienceList": "{count, plural, =1 {# recipient list} other {# recipient lists}}"
+        "audienceList": "{count, plural, =1 {# recipient list} other {# recipient lists}}",
+        "estimatedCost": "Estimated cost",
+        "estimatedCostHint": "{count, plural, =0 {No recipients yet} =1 {# recipient} other {# recipients}} × {rate} ({category}). Upper bound: Meta bills per delivered message; set rates in Reports → Campaigns & cost.",
+        "confirmCost": "Estimated cost at most: {cost}."
       }
     },
     "sending": {

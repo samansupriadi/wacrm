@@ -1173,7 +1173,10 @@
         "language": "Idioma",
         "confirmTitle": "Confirmar difusión",
         "confirmDesc": "Estás a punto de enviar esta difusión a <b>{count, number}</b> {count, plural, =1 {contacto} other {contactos}} con la plantilla <b>{template}</b>. Esta acción no se puede deshacer.",
-        "audienceList": "{count, plural, =1 {# recipient list} other {# recipient lists}}"
+        "audienceList": "{count, plural, =1 {# recipient list} other {# recipient lists}}",
+        "estimatedCost": "Estimated cost",
+        "estimatedCostHint": "{count, plural, =0 {No recipients yet} =1 {# recipient} other {# recipients}} × {rate} ({category}). Upper bound: Meta bills per delivered message; set rates in Reports → Campaigns & cost.",
+        "confirmCost": "Estimated cost at most: {cost}."
       }
     },
     "sending": {

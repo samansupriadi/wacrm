@@ -171,3 +171,58 @@ export function parseRate(raw: string): number | null {
   const value = Number(normalized);
   return Number.isFinite(value) && value <= 1_000_000 ? value : null;
 }
+
+/** accounts columns holding the rate card (migration 071). */
+export const RATE_CARD_COLUMNS =
+  'wa_rate_currency, wa_rate_marketing, wa_rate_utility, wa_rate_authentication';
+
+export interface RateCardRow {
+  wa_rate_currency: string | null;
+  wa_rate_marketing: number | string | null;
+  wa_rate_utility: number | string | null;
+  wa_rate_authentication: number | string | null;
+}
+
+/** NUMERIC comes back from PostgREST as a string; fall back to defaults when missing. */
+export function rateCardFromRow(row: RateCardRow | null | undefined): RateCard {
+  if (!row) return DEFAULT_RATE_CARD;
+  const num = (v: number | string | null, fallback: number) => {
+    const n = Number(v);
+    return v !== null && Number.isFinite(n) && n >= 0 ? n : fallback;
+  };
+  return {
+    currency: row.wa_rate_currency || DEFAULT_RATE_CARD.currency,
+    Marketing: num(row.wa_rate_marketing, DEFAULT_RATE_CARD.Marketing),
+    Utility: num(row.wa_rate_utility, DEFAULT_RATE_CARD.Utility),
+    Authentication: num(row.wa_rate_authentication, DEFAULT_RATE_CARD.Authentication),
+  };
+}
+
+/**
+ * Upper-bound cost of sending a template to `recipients` contacts:
+ * assumes every message is delivered (Meta bills on delivery). Unknown
+ * categories use the Marketing rate, like the campaign report.
+ */
+export function estimateBroadcastCost(
+  recipients: number,
+  category: string | null | undefined,
+  rates: RateCard,
+): { category: TemplateCategory; rate: number; cost: number } {
+  const resolved = toCategory(category) ?? 'Marketing';
+  const rate = rates[resolved];
+  return { category: resolved, rate, cost: roundMoney(Math.max(0, recipients) * rate) };
+}
+
+/** Currency amount; falls back to "CODE 1,234" for an invalid ISO code. */
+export function formatMoney(value: number, currency: string, fractionDigits = 0): string {
+  try {
+    return new Intl.NumberFormat(undefined, {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: fractionDigits,
+      maximumFractionDigits: fractionDigits,
+    }).format(value);
+  } catch {
+    return `${currency} ${value.toFixed(fractionDigits)}`;
+  }
+}

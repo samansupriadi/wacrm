@@ -2,6 +2,16 @@
 
 import { useEffect, useState } from 'react';
 import { countAudience, type AudienceConfig } from '@/lib/broadcast-audience';
+import {
+  DEFAULT_RATE_CARD,
+  RATE_CARD_COLUMNS,
+  estimateBroadcastCost,
+  formatMoney,
+  rateCardFromRow,
+  type RateCard,
+  type RateCardRow,
+} from '@/lib/reports/campaign-cost';
+import { useAuth } from '@/hooks/use-auth';
 import { createClient } from '@/lib/supabase/client';
 import { MessageTemplate } from '@/types';
 import { Button } from '@/components/ui/button';
@@ -15,7 +25,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { ArrowLeft, Send, Loader2, Users, Save } from 'lucide-react';
+import { ArrowLeft, Send, Loader2, Users, Save, Wallet } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 interface Step4Props {
@@ -45,6 +55,28 @@ export function Step4ScheduleSend({
   const [showConfirm, setShowConfirm] = useState(false);
   const [estimatedReach, setEstimatedReach] = useState<number>(0);
   const [loadingReach, setLoadingReach] = useState(true);
+  const { accountId } = useAuth();
+  const [rates, setRates] = useState<RateCard>(DEFAULT_RATE_CARD);
+
+  // Account rate card (Reports → Campaigns & cost, migration 071).
+  useEffect(() => {
+    if (!accountId) return;
+    let cancelled = false;
+    createClient()
+      .from('accounts')
+      .select(RATE_CARD_COLUMNS)
+      .eq('id', accountId)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (!cancelled && data) setRates(rateCardFromRow(data as RateCardRow));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [accountId]);
+
+  const estimate = estimateBroadcastCost(estimatedReach, template.category, rates);
+  const estimatedCost = formatMoney(estimate.cost, rates.currency);
 
   useEffect(() => {
     async function calculateReach() {
@@ -121,6 +153,26 @@ export function Step4ScheduleSend({
             <p className="text-xs text-muted-foreground">{t('scheduleSend.language')}</p>
             <p className="text-foreground">{template.language ?? 'en_US'}</p>
           </div>
+          <div className="col-span-2 border-t border-border pt-3">
+            <p className="text-xs text-muted-foreground">{t('scheduleSend.estimatedCost')}</p>
+            {loadingReach ? (
+              <Loader2 className="mt-1 h-3 w-3 animate-spin text-primary" />
+            ) : (
+              <>
+                <p className="flex items-center gap-1.5 font-medium text-foreground">
+                  <Wallet className="h-3.5 w-3.5 text-primary" />
+                  {estimatedCost}
+                </p>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {t('scheduleSend.estimatedCostHint', {
+                    count: estimatedReach,
+                    rate: formatMoney(estimate.rate, rates.currency, 2),
+                    category: estimate.category,
+                  })}
+                </p>
+              </>
+            )}
+          </div>
         </div>
       </div>
 
@@ -190,6 +242,9 @@ export function Step4ScheduleSend({
                     <span className="font-medium text-popover-foreground">{chunks}</span>
                   ),
                 })}
+                <span className="mt-2 block">
+                  {t('scheduleSend.confirmCost', { cost: estimatedCost })}
+                </span>
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
