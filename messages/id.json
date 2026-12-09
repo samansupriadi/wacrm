@@ -51,7 +51,8 @@
     },
     "affiliate": "Afiliasi",
     "media": "Media",
-    "social": "Posting Sosmed"
+    "social": "Posting Sosmed",
+    "reports": "Laporan"
   },
   "Header": {
     "dashboard": "Dasbor",
@@ -73,7 +74,8 @@
     "help": "Bantuan",
     "affiliate": "Program afiliasi",
     "media": "Pustaka media",
-    "social": "Posting Sosmed"
+    "social": "Posting Sosmed",
+    "reports": "Laporan"
   },
   "ModeToggle": {
     "switchMode": "Beralih ke mode {mode}"
@@ -4144,6 +4146,68 @@
         "unknownAccount": "Salah satu akun tidak terhubung.",
         "tooMany": "Maksimal 50 aturan.",
         "notFound": "Aturan tidak ditemukan."
+      }
+    }
+  },
+  "Reports": {
+    "title": "Laporan",
+    "subtitle": "Kinerja campaign, layanan, dan kepuasan pelanggan.",
+    "period": "Periode",
+    "lastDays": "{days} hari",
+    "tabs": {
+      "campaigns": "Campaign & biaya",
+      "sla": "SLA & agen",
+      "csat": "CSAT",
+      "exports": "Ekspor"
+    },
+    "campaigns": {
+      "loadFailed": "Gagal memuat laporan campaign.",
+      "editRates": "Tarif pesan",
+      "exportCsv": "Ekspor CSV",
+      "kpi": {
+        "messages": "Pesan campaign",
+        "campaigns": "{count, plural, =1 {# campaign} other {# campaign}}",
+        "delivered": "Terkirim",
+        "read": "Dibaca",
+        "replied": "Dibalas",
+        "failed": "Gagal",
+        "cost": "Biaya",
+        "estimate": "Perkiraan"
+      },
+      "perMessage": "{rate} / pesan",
+      "deliveredCount": "{count, plural, =1 {# pesan terkirim} other {# pesan terkirim}}",
+      "unknownNote": "{count, plural, =1 {# pesan} other {# pesan}} memakai template yang sudah tidak ada di daftar; dihitung dengan tarif Marketing.",
+      "unknownCategory": "Tidak diketahui",
+      "empty": "Belum ada campaign pada periode ini.",
+      "disclaimer": "Biaya adalah perkiraan: jumlah pesan terkirim × tarif kategori template. Tagihan sebenarnya mengikuti invoice Meta atau BSP Anda.",
+      "csv": {
+        "date": "Tanggal",
+        "campaign": "Campaign",
+        "template": "Template",
+        "category": "Kategori",
+        "recipients": "Penerima",
+        "sent": "Dikirim",
+        "delivered": "Terkirim",
+        "read": "Dibaca",
+        "replied": "Dibalas",
+        "failed": "Gagal",
+        "ratePerMessage": "Tarif per pesan ({currency})",
+        "cost": "Biaya ({currency})"
+      },
+      "rates": {
+        "title": "Tarif pesan WhatsApp",
+        "description": "Dipakai untuk menghitung perkiraan biaya campaign per pesan terkirim.",
+        "currency": "Mata uang",
+        "category": {
+          "Marketing": "Marketing",
+          "Utility": "Utility",
+          "Authentication": "Authentication"
+        },
+        "hint": "Default: tarif Meta untuk Indonesia. Sesuaikan dengan tarif BSP Anda.",
+        "cancel": "Batal",
+        "save": "Simpan",
+        "saved": "Tarif disimpan.",
+        "saveFailed": "Gagal menyimpan tarif."
       }
     }
   }

@@ -51,7 +51,8 @@
     },
     "affiliate": "Affiliate",
     "media": "Media",
-    "social": "Social posts"
+    "social": "Social posts",
+    "reports": "Reports"
   },
   "Header": {
     "dashboard": "Painel",
@@ -73,7 +74,8 @@
     "help": "Help",
     "affiliate": "Affiliate program",
     "media": "Media library",
-    "social": "Social posts"
+    "social": "Social posts",
+    "reports": "Reports"
   },
   "ModeToggle": {
     "switchMode": "Mudar para o modo {mode}"
@@ -4144,6 +4146,68 @@
         "unknownAccount": "One of the accounts isn't connected.",
         "tooMany": "Up to 50 rules.",
         "notFound": "Rule not found."
+      }
+    }
+  },
+  "Reports": {
+    "title": "Reports",
+    "subtitle": "Campaign, service and customer satisfaction performance.",
+    "period": "Period",
+    "lastDays": "{days} days",
+    "tabs": {
+      "campaigns": "Campaigns & cost",
+      "sla": "SLA & agents",
+      "csat": "CSAT",
+      "exports": "Exports"
+    },
+    "campaigns": {
+      "loadFailed": "Couldn't load the campaign report.",
+      "editRates": "Message rates",
+      "exportCsv": "Export CSV",
+      "kpi": {
+        "messages": "Campaign messages",
+        "campaigns": "{count, plural, =1 {# campaign} other {# campaigns}}",
+        "delivered": "Delivered",
+        "read": "Read",
+        "replied": "Replied",
+        "failed": "Failed",
+        "cost": "Cost",
+        "estimate": "Estimate"
+      },
+      "perMessage": "{rate} / message",
+      "deliveredCount": "{count, plural, =1 {# message delivered} other {# messages delivered}}",
+      "unknownNote": "{count, plural, =1 {# message} other {# messages}} used a template no longer in your list; priced at the Marketing rate.",
+      "unknownCategory": "Unknown",
+      "empty": "No campaigns in this period.",
+      "disclaimer": "Cost is an estimate: delivered messages × template category rate. Your actual bill follows the Meta or BSP invoice.",
+      "csv": {
+        "date": "Date",
+        "campaign": "Campaign",
+        "template": "Template",
+        "category": "Category",
+        "recipients": "Recipients",
+        "sent": "Sent",
+        "delivered": "Delivered",
+        "read": "Read",
+        "replied": "Replied",
+        "failed": "Failed",
+        "ratePerMessage": "Rate per message ({currency})",
+        "cost": "Cost ({currency})"
+      },
+      "rates": {
+        "title": "WhatsApp message rates",
+        "description": "Used to estimate campaign cost per delivered message.",
+        "currency": "Currency",
+        "category": {
+          "Marketing": "Marketing",
+          "Utility": "Utility",
+          "Authentication": "Authentication"
+        },
+        "hint": "Defaults: Meta's rates for Indonesia. Adjust to your BSP's rates.",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saved": "Rates saved.",
+        "saveFailed": "Couldn't save the rates."
       }
     }
   }
