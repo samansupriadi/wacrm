@@ -4209,6 +4209,61 @@
         "saved": "Rates saved.",
         "saveFailed": "Couldn't save the rates."
       }
+    },
+    "duration": {
+      "dh": "{days}d {hours}h",
+      "hm": "{hours}h {minutes}m",
+      "ms": "{minutes}m {seconds}s"
+    },
+    "sla": {
+      "loadFailed": "Couldn't load the SLA report.",
+      "exportCsv": "Export CSV",
+      "unnamed": "Unnamed",
+      "formerMember": "Former member",
+      "unknownContact": "Unnamed contact",
+      "kpi": {
+        "firstResponse": "First response",
+        "response": "Response time",
+        "resolution": "Resolution time",
+        "slaMet": "SLA met",
+        "sessions": "Sessions",
+        "unassigned": "Unassigned",
+        "assigned": "Assigned",
+        "resolved": "Resolved",
+        "target": "Target {minutes} min",
+        "resolvedCount": "{count, plural, =1 {# conversation} other {# conversations}}",
+        "slaCounts": "{met} met · {breached} breached · {pending} pending"
+      },
+      "agentsTitle": "Agent performance",
+      "agent": "Agent",
+      "open": "Open",
+      "replies": "Replies",
+      "presence": {
+        "online": "Online",
+        "away": "Away",
+        "offline": "Offline"
+      },
+      "sessionsTitle": "Conversation sessions",
+      "filterAll": "All",
+      "status": {
+        "met": "Met",
+        "breached": "Breached",
+        "pending": "Pending"
+      },
+      "emptySessions": "No sessions match this filter.",
+      "truncated": "Showing {shown} of {total} sessions. Export CSV for all of them.",
+      "definitions": "A session starts when the customer writes after more than 24 hours of silence. First response = session start → first agent reply. Resolution = session start → conversation closed. Only human agent replies count; set the target in Settings → Inbox.",
+      "csv": {
+        "startedAt": "Session start",
+        "contact": "Contact",
+        "phone": "Phone",
+        "channel": "Channel",
+        "assigned": "Assigned to",
+        "respondedBy": "Responded by",
+        "firstResponseMinutes": "First response (minutes)",
+        "sla": "SLA",
+        "resolvedAt": "Resolved"
+      }
     }
   }
 }

@@ -4209,6 +4209,61 @@
         "saved": "Tarif disimpan.",
         "saveFailed": "Gagal menyimpan tarif."
       }
+    },
+    "duration": {
+      "dh": "{days}h {hours}j",
+      "hm": "{hours}j {minutes}m",
+      "ms": "{minutes}m {seconds}d"
+    },
+    "sla": {
+      "loadFailed": "Gagal memuat laporan SLA.",
+      "exportCsv": "Ekspor CSV",
+      "unnamed": "Tanpa nama",
+      "formerMember": "Bekas anggota",
+      "unknownContact": "Kontak tanpa nama",
+      "kpi": {
+        "firstResponse": "Respons pertama",
+        "response": "Waktu respons",
+        "resolution": "Waktu penyelesaian",
+        "slaMet": "Sesuai SLA",
+        "sessions": "Sesi",
+        "unassigned": "Belum ditugaskan",
+        "assigned": "Ditugaskan",
+        "resolved": "Diselesaikan",
+        "target": "Target {minutes} menit",
+        "resolvedCount": "{count, plural, =1 {# percakapan} other {# percakapan}}",
+        "slaCounts": "{met} sesuai · {breached} lewat · {pending} menunggu"
+      },
+      "agentsTitle": "Performa agen",
+      "agent": "Agen",
+      "open": "Aktif",
+      "replies": "Balasan",
+      "presence": {
+        "online": "Online",
+        "away": "Tidak di tempat",
+        "offline": "Offline"
+      },
+      "sessionsTitle": "Sesi percakapan",
+      "filterAll": "Semua",
+      "status": {
+        "met": "Sesuai",
+        "breached": "Lewat",
+        "pending": "Menunggu"
+      },
+      "emptySessions": "Tidak ada sesi pada filter ini.",
+      "truncated": "Menampilkan {shown} dari {total} sesi. Ekspor CSV untuk semua.",
+      "definitions": "Sesi dimulai saat pelanggan menulis setelah jeda lebih dari 24 jam. Respons pertama = awal sesi → balasan agen pertama. Penyelesaian = awal sesi → percakapan ditutup. Hanya balasan agen manusia yang dihitung; target diatur di Pengaturan → Inbox.",
+      "csv": {
+        "startedAt": "Mulai sesi",
+        "contact": "Kontak",
+        "phone": "Nomor",
+        "channel": "Kanal",
+        "assigned": "Ditugaskan ke",
+        "respondedBy": "Dibalas oleh",
+        "firstResponseMinutes": "Respons pertama (menit)",
+        "sla": "SLA",
+        "resolvedAt": "Diselesaikan"
+      }
     }
   }
 }
