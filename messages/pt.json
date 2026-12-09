@@ -707,7 +707,8 @@
         "tags": "Tags",
         "noTags": "Sem tags",
         "noDeals": "Sem negócios",
-        "addNotePlaceholder": "Adicionar uma nota..."
+        "addNotePlaceholder": "Adicionar uma nota...",
+        "campaigns": "Campaigns"
       },
       "actions": {
         "edit": "Editar",
@@ -831,6 +832,20 @@
       "toastRenameFailed": "Não foi possível renomear o campo.",
       "toastDeleteFailed": "Não foi possível excluir o campo.",
       "toastDeleted": "\"{name}\" excluído."
+    },
+    "campaignHistory": {
+      "title": "Campaign history",
+      "empty": "Hasn't received any broadcast yet.",
+      "deleted": "Deleted broadcast",
+      "latestOnly": "Showing the latest {count}.",
+      "status": {
+        "pending": "Pending",
+        "sent": "Sent",
+        "delivered": "Delivered",
+        "read": "Read",
+        "replied": "Replied",
+        "failed": "Failed"
+      }
     }
   },
   "Pipelines": {

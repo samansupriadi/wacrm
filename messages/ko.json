@@ -707,7 +707,8 @@
         "tags": "태그",
         "noTags": "태그 없음",
         "noDeals": "딜 없음",
-        "addNotePlaceholder": "메모 추가..."
+        "addNotePlaceholder": "메모 추가...",
+        "campaigns": "Campaigns"
       },
       "actions": {
         "edit": "수정",
@@ -831,6 +832,20 @@
       "toastRenameFailed": "필드 이름을 변경할 수 없습니다.",
       "toastDeleteFailed": "필드를 삭제할 수 없습니다.",
       "toastDeleted": "\"{name}\"을(를) 삭제했습니다."
+    },
+    "campaignHistory": {
+      "title": "Campaign history",
+      "empty": "Hasn't received any broadcast yet.",
+      "deleted": "Deleted broadcast",
+      "latestOnly": "Showing the latest {count}.",
+      "status": {
+        "pending": "Pending",
+        "sent": "Sent",
+        "delivered": "Delivered",
+        "read": "Read",
+        "replied": "Replied",
+        "failed": "Failed"
+      }
     }
   },
   "Pipelines": {

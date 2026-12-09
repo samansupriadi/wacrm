@@ -64,7 +64,9 @@ bukan batas akses data.
 batas balasan AI tercapai (`ai_configs.handoff_on_limit`), daftar pertanyaan
 tak terjawab (`ai_unanswered_questions`), dan test case (`ai_test_cases`).
 
-Migrasi terakhir: `076_ai_quality.sql`.
+Riwayat campaign per kontak tampil di panel kontak inbox dan tab Campaign di detail kontak (index migrasi 077).
+
+Migrasi terakhir: `077_broadcast_recipients_contact_idx.sql`.
 
 ## Server produksi
 

@@ -707,7 +707,8 @@
         "tags": "Tag",
         "noTags": "Tidak ada tag",
         "noDeals": "Tidak ada deal",
-        "addNotePlaceholder": "Tambahkan catatan..."
+        "addNotePlaceholder": "Tambahkan catatan...",
+        "campaigns": "Campaign"
       },
       "actions": {
         "edit": "Edit",
@@ -831,6 +832,20 @@
       "toastRenameFailed": "Tidak dapat mengganti nama kolom.",
       "toastDeleteFailed": "Tidak dapat menghapus kolom.",
       "toastDeleted": "\"{name}\" dihapus."
+    },
+    "campaignHistory": {
+      "title": "Riwayat campaign",
+      "empty": "Belum pernah menerima broadcast.",
+      "deleted": "Broadcast dihapus",
+      "latestOnly": "Menampilkan {count} terbaru.",
+      "status": {
+        "pending": "Menunggu",
+        "sent": "Terkirim",
+        "delivered": "Sampai",
+        "read": "Dibaca",
+        "replied": "Dibalas",
+        "failed": "Gagal"
+      }
     }
   },
   "Pipelines": {
