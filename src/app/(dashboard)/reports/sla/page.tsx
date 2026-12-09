@@ -7,6 +7,7 @@ import { format } from 'date-fns';
 import { Download, Loader2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { getDateLocale } from '@/i18n/date-locale';
+import { useContactMask } from '@/hooks/use-contact-mask';
 import { cn } from '@/lib/utils';
 import {
   effectivePresence,
@@ -45,6 +46,7 @@ export default function SlaReportPage() {
   const t = useTranslations('Reports.sla');
   const dateLocale = getDateLocale(useLocale());
   const duration = useDurationFormatter();
+  const { phone: phoneOut } = useContactMask();
 
   const [period, setPeriod] = useState<ReportPeriod>(7);
   const [report, setReport] = useState<SlaReport | null>(null);
@@ -95,7 +97,7 @@ export default function SlaReportPage() {
     ];
     const rows = report.sessions.map((s) => [
       format(new Date(s.startedAt), 'yyyy-MM-dd HH:mm'),
-      s.contactName ?? '', s.contactPhone ?? '', s.channel ?? 'whatsapp',
+      s.contactName ?? '', phoneOut(s.contactPhone), s.channel ?? 'whatsapp',
       agentName(s.assignedAgentId), agentName(s.responderId),
       s.firstResponseMinutes === null ? '' : Math.round(s.firstResponseMinutes * 10) / 10,
       t(`status.${s.sla}`),
@@ -233,7 +235,7 @@ export default function SlaReportPage() {
                       <TableRow key={`${s.conversationId}-${s.startedAt}`}>
                         <TableCell>
                           <Link href={`/inbox?c=${s.conversationId}`} className="font-medium text-foreground hover:text-primary">
-                            {s.contactName || s.contactPhone || t('unknownContact')}
+                            {s.contactName || phoneOut(s.contactPhone) || t('unknownContact')}
                           </Link>
                           <p className="text-xs text-muted-foreground md:hidden">
                             {format(new Date(s.startedAt), 'd MMM HH:mm', { locale: dateLocale })}

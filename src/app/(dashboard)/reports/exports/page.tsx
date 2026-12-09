@@ -7,6 +7,7 @@ import { Download, Loader2, RotateCcw } from 'lucide-react';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
+import { useContactMask } from '@/hooks/use-contact-mask';
 import { getDateLocale } from '@/i18n/date-locale';
 import { cn } from '@/lib/utils';
 import { fetchAllPages } from '@/lib/supabase/paged-query';
@@ -52,6 +53,7 @@ export default function ExportsPage() {
   const t = useTranslations('Reports.exports');
   const dateLocale = getDateLocale(useLocale());
   const { accountId, user } = useAuth();
+  const { phone: phoneOut } = useContactMask();
 
   const [kind, setKind] = useState<ExportKind>('conversations');
   const [period, setPeriod] = useState<ReportPeriod>(30);
@@ -113,7 +115,7 @@ export default function ExportsPage() {
         );
         return {
           header: cols(['id', 'contact', 'phone', 'channel', 'status', 'agent', 'unread', 'createdAt', 'lastMessageAt', 'closedAt', 'lastMessage']),
-          rows: rows.map((r) => conversationCells(r, memberName)),
+          rows: rows.map((r) => conversationCells(r, memberName, phoneOut)),
         };
       }
 
@@ -139,7 +141,7 @@ export default function ExportsPage() {
                 : t('sender.bot');
         return {
           header: cols(['time', 'conversationId', 'contact', 'phone', 'sender', 'type', 'content', 'status']),
-          rows: rows.map((r) => messageCells(r, sender)),
+          rows: rows.map((r) => messageCells(r, sender, phoneOut)),
         };
       }
 
@@ -157,7 +159,7 @@ export default function ExportsPage() {
         );
         return {
           header: cols(['campaign', 'template', 'contact', 'phone', 'status', 'sentAt', 'deliveredAt', 'readAt', 'repliedAt', 'error']),
-          rows: rows.map(recipientCells),
+          rows: rows.map((r) => recipientCells(r, phoneOut)),
         };
       }
 
@@ -173,7 +175,7 @@ export default function ExportsPage() {
           rows: report.sessions.map((s) => [
             stamp(s.startedAt),
             s.contactName ?? '',
-            s.contactPhone ?? '',
+            phoneOut(s.contactPhone),
             s.channel ?? 'whatsapp',
             memberName(s.assignedAgentId),
             memberName(s.responderId),
@@ -210,7 +212,7 @@ export default function ExportsPage() {
           return [
             stamp(r.closed_at),
             contact?.name ?? '',
-            contact?.phone ?? '',
+            phoneOut(contact?.phone),
             memberName(r.agent_id),
             r.auto_resolved ? t('yes') : t('no'),
             stamp(r.sent_at),
@@ -221,7 +223,7 @@ export default function ExportsPage() {
         }),
       };
     },
-    [memberName, t],
+    [memberName, phoneOut, t],
   );
 
   async function run(what: ExportKind, days: ReportPeriod, runKey: string) {

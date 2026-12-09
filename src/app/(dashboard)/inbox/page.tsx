@@ -568,6 +568,18 @@ function InboxPageInner() {
     [activeConversation]
   );
 
+  const handleDivisionChange = useCallback(
+    (conversationId: string, divisionId: string | null) => {
+      setConversations((prev) =>
+        prev.map((c) => (c.id === conversationId ? { ...c, division_id: divisionId } : c))
+      );
+      setActiveConversation((prev) =>
+        prev && prev.id === conversationId ? { ...prev, division_id: divisionId } : prev
+      );
+    },
+    []
+  );
+
   const handleAssignChange = useCallback(
     (conversationId: string, assignedAgentId: string | null) => {
       setConversations((prev) =>
@@ -654,6 +666,7 @@ function InboxPageInner() {
             onUpdateMessage={handleUpdateMessage}
             onStatusChange={handleStatusChange}
             onAssignChange={handleAssignChange}
+            onDivisionChange={handleDivisionChange}
             onBack={handleCloseConversation}
             resyncToken={resyncToken}
             onRefresh={handleManualRefresh}

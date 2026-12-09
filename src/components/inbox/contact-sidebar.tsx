@@ -34,6 +34,7 @@ import { format } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";
 import { getDateLocale } from "@/i18n/date-locale";
 import { contactHandle } from "@/lib/whatsapp/wa-identity";
+import { useContactMask } from "@/hooks/use-contact-mask";
 import { addContactTag, deleteContactTag } from "@/lib/contacts/tag-api";
 
 interface ContactSidebarProps {
@@ -41,6 +42,7 @@ interface ContactSidebarProps {
 }
 
 export function ContactSidebar({ contact }: ContactSidebarProps) {
+  const { masked, handle: maskedHandle } = useContactMask();
   const tSidebar = useTranslations("Inbox.sidebar");
   const dateLocale = getDateLocale(useLocale());
   const tThread = useTranslations("Inbox.messageThread");
@@ -122,7 +124,8 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
   const handleCopyPhone = useCallback(async () => {
     // Copies whatever the row displays — a BSUID-only contact has no
     // phone number to copy, but its @username still identifies them.
-    const handle = contact ? contactHandle(contact) : '';
+    // A masked member (migration 075) cannot copy the number either.
+    const handle = contact && !masked ? contactHandle(contact) : '';
     if (!handle) return;
     await navigator.clipboard.writeText(handle);
     setCopied(true);
@@ -130,7 +133,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
     // Dep is the whole `contact` object (not `contact?.phone`) so the
     // React Compiler's inference agrees with the manual dep list —
     // fixes the `preserve-manual-memoization` lint error.
-  }, [contact]);
+  }, [contact, masked]);
 
   const handleAddNote = useCallback(async () => {
     if (!contact || !newNote.trim()) return;
@@ -169,7 +172,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
     );
   }
 
-  const displayName = contact.name || contactHandle(contact) || "—";
+  const displayName = contact.name || maskedHandle(contact) || "—";
   const initials = displayName.charAt(0).toUpperCase();
 
   return (
@@ -206,9 +209,9 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
             >
               <Phone className="h-4 w-4 text-muted-foreground" />
               <span className="flex-1 text-left">
-                {contactHandle(contact)}
+                {maskedHandle(contact)}
               </span>
-              {copied ? (
+              {masked ? null : copied ? (
                 <Check className="h-3 w-3 text-primary" />
               ) : (
                 <Copy className="h-3 w-3 text-muted-foreground" />

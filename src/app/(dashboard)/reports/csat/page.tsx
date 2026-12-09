@@ -7,6 +7,7 @@ import { format } from 'date-fns';
 import { Download, Loader2, Star } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
+import { useContactMask } from '@/hooks/use-contact-mask';
 import { getDateLocale } from '@/i18n/date-locale';
 import { fetchAllPages } from '@/lib/supabase/paged-query';
 import { CSAT_SCORES, summarizeScores } from '@/lib/inbox/csat';
@@ -54,6 +55,7 @@ export default function CsatReportPage() {
   const t = useTranslations('Reports.csat');
   const dateLocale = getDateLocale(useLocale());
   const { accountId } = useAuth();
+  const { phone: phoneOut } = useContactMask();
 
   const [period, setPeriod] = useState<ReportPeriod>(30);
   const [rows, setRows] = useState<SurveyRow[]>([]);
@@ -129,7 +131,7 @@ export default function CsatReportPage() {
     ];
     const data = rows.map((r) => [
       format(new Date(r.closed_at), 'yyyy-MM-dd HH:mm'),
-      r.contact?.name ?? '', r.contact?.phone ?? '', agentName(r.agent_id),
+      r.contact?.name ?? '', phoneOut(r.contact?.phone), agentName(r.agent_id),
       r.auto_resolved ? t('yes') : t('no'),
       r.sent_at ? format(new Date(r.sent_at), 'yyyy-MM-dd HH:mm') : '',
       r.score ?? '',
@@ -256,7 +258,7 @@ export default function CsatReportPage() {
                     <TableRow key={r.id}>
                       <TableCell>
                         <Link href={`/inbox?c=${r.conversation_id}`} className="font-medium text-foreground hover:text-primary">
-                          {r.contact?.name || r.contact?.phone || t('unknownContact')}
+                          {r.contact?.name || phoneOut(r.contact?.phone) || t('unknownContact')}
                         </Link>
                         {r.auto_resolved && <p className="text-xs text-muted-foreground">{t('autoResolvedBadge')}</p>}
                       </TableCell>

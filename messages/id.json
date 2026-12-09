@@ -403,7 +403,10 @@
       "sessionLeftM": "{minutes}m",
       "sessionExpired": "Kedaluwarsa",
       "sessionExpiringTitle": "Jendela balasan 24 jam segera ditutup",
-      "sessionExpiredTitle": "Jendela balasan 24 jam sudah ditutup. Follow up hanya bisa dengan template."
+      "sessionExpiredTitle": "Jendela balasan 24 jam sudah ditutup. Follow up hanya bisa dengan template.",
+      "division": "Divisi",
+      "allDivisions": "Semua divisi",
+      "noDivision": "Tanpa divisi"
     },
     "messageThread": {
       "backToConversations": "Kembali ke percakapan",
@@ -602,6 +605,12 @@
       "resumed": "AI dilanjutkan.",
       "updateError": "Tidak dapat memperbarui asisten AI.",
       "networkError": "Tidak dapat menghubungi server."
+    },
+    "divisions": {
+      "label": "Divisi",
+      "none": "Tanpa divisi",
+      "clear": "Hapus dari divisi",
+      "updateFailed": "Gagal memindahkan percakapan ke divisi."
     }
   },
   "Contacts": {
@@ -2146,7 +2155,8 @@
       "members": "Anggota tim",
       "api": "API key",
       "billing": "Paket & tagihan",
-      "channels": "Instagram & Messenger"
+      "channels": "Instagram & Messenger",
+      "divisions": "Divisi"
     },
     "groups": {
       "account": "Akun",
@@ -2453,6 +2463,26 @@
       "textPlaceholder": "Teks pesan yang akan disisipkan",
       "cancel": "Batal",
       "save": "Simpan"
+    },
+    "divisions": {
+      "title": "Divisi",
+      "description": "Kelompokkan agen per tim, arahkan percakapan ke divisi, dan samarkan nomor kontak untuk divisi tertentu.",
+      "maskingNote": "Penyamaran nomor berlaku di tampilan aplikasi (inbox, kontak, laporan, dan ekspor) untuk agen dan viewer di divisi yang disamarkan. Ini bukan batas akses data: anggota yang memakai API atau alat developer browser masih dapat membaca nomor asli. Admin dan owner selalu melihat nomor lengkap.",
+      "namePlaceholder": "Nama divisi, mis. Sales",
+      "mask": "Samarkan nomor kontak",
+      "create": "Tambah divisi",
+      "created": "Divisi ditambahkan.",
+      "saved": "Divisi disimpan.",
+      "deleted": "Divisi dihapus.",
+      "membersSaved": "Anggota divisi disimpan.",
+      "saveFailed": "Gagal menyimpan divisi.",
+      "loadFailed": "Gagal memuat divisi.",
+      "empty": "Belum ada divisi.",
+      "maskedBadge": "Nomor disamarkan",
+      "memberCount": "{count, plural, =0 {belum ada anggota} other {# anggota}}",
+      "delete": "Hapus divisi {name}",
+      "deleteConfirm": "Hapus divisi {name}? Percakapan di divisi ini tetap ada, hanya divisinya dikosongkan.",
+      "unnamed": "Tanpa nama"
     }
   },
   "SignupPage": {
@@ -3193,6 +3223,12 @@
       "contactIdsRequired": "Pilih minimal satu kontak.",
       "tooManyContacts": "Terlalu banyak kontak dalam satu permintaan; kirim maksimal 1000 sekaligus.",
       "nameTaken": "Daftar penerima dengan nama ini sudah ada."
+    },
+    "divisions": {
+      "nameRequired": "Nama divisi wajib diisi.",
+      "nameTooLong": "Nama divisi maksimal 80 karakter.",
+      "nameTaken": "Sudah ada divisi dengan nama ini.",
+      "invalidMembers": "Daftar anggota tidak valid atau berisi pengguna di luar akun ini."
     }
   },
   "Billing": {

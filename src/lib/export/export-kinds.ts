@@ -21,6 +21,10 @@ export function isExportKind(value: string): value is ExportKind {
 
 export type ContactRef = { name: string | null; phone: string | null } | null;
 
+/** Phone formatter; the export page passes the contact mask (migration 075). */
+export type PhoneFormat = (phone: string | null | undefined) => string;
+const plainPhone: PhoneFormat = (p) => p ?? '';
+
 /** PostgREST may type a to-one embed as an array; take the first. */
 export function one<T>(value: T | T[] | null | undefined): T | null {
   if (Array.isArray(value)) return value[0] ?? null;
@@ -52,12 +56,13 @@ export interface ConversationExportRow {
 export function conversationCells(
   row: ConversationExportRow,
   agentName: (id: string | null) => string,
+  phone: PhoneFormat = plainPhone,
 ): CsvValue[] {
   const contact = one(row.contact);
   return [
     row.id,
     contact?.name ?? '',
-    contact?.phone ?? '',
+    phone(contact?.phone),
     row.channel ?? 'whatsapp',
     row.status,
     agentName(row.assigned_agent_id),
@@ -85,13 +90,14 @@ export interface MessageExportRow {
 export function messageCells(
   row: MessageExportRow,
   senderLabel: (row: MessageExportRow) => string,
+  phone: PhoneFormat = plainPhone,
 ): CsvValue[] {
   const contact = one(one(row.conversation)?.contact);
   return [
     stamp(row.created_at),
     row.conversation_id,
     contact?.name ?? '',
-    contact?.phone ?? '',
+    phone(contact?.phone),
     senderLabel(row),
     row.content_type,
     row.content_text ?? row.media_url ?? '',
@@ -111,14 +117,14 @@ export interface RecipientExportRow {
   contact: ContactRef | ContactRef[];
 }
 
-export function recipientCells(row: RecipientExportRow): CsvValue[] {
+export function recipientCells(row: RecipientExportRow, phone: PhoneFormat = plainPhone): CsvValue[] {
   const broadcast = one(row.broadcast);
   const contact = one(row.contact);
   return [
     broadcast?.name ?? '',
     broadcast?.template_name ?? '',
     contact?.name ?? '',
-    contact?.phone ?? '',
+    phone(contact?.phone),
     row.status,
     stamp(row.sent_at),
     stamp(row.delivered_at),

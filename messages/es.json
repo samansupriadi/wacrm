@@ -403,7 +403,10 @@
       "sessionLeftM": "{minutes}m",
       "sessionExpired": "Expirada",
       "sessionExpiringTitle": "La ventana de respuesta de 24 horas cierra pronto",
-      "sessionExpiredTitle": "La ventana de 24 horas está cerrada. Haz seguimiento con una plantilla."
+      "sessionExpiredTitle": "La ventana de 24 horas está cerrada. Haz seguimiento con una plantilla.",
+      "division": "Division",
+      "allDivisions": "All divisions",
+      "noDivision": "No division"
     },
     "messageThread": {
       "backToConversations": "Volver a las conversaciones",
@@ -602,6 +605,12 @@
       "resumed": "IA reanudada.",
       "updateError": "No se pudo actualizar el asistente de IA.",
       "networkError": "No se pudo conectar con el servidor."
+    },
+    "divisions": {
+      "label": "Division",
+      "none": "No division",
+      "clear": "Remove from division",
+      "updateFailed": "Couldn't move the conversation to the division."
     }
   },
   "Contacts": {
@@ -2146,7 +2155,8 @@
       "members": "Miembros del equipo",
       "api": "Claves de API",
       "billing": "Plan & billing",
-      "channels": "Instagram & Messenger"
+      "channels": "Instagram & Messenger",
+      "divisions": "Divisions"
     },
     "groups": {
       "account": "Cuenta",
@@ -2453,6 +2463,26 @@
       "textPlaceholder": "El texto del mensaje que se insertará",
       "cancel": "Cancelar",
       "save": "Guardar"
+    },
+    "divisions": {
+      "title": "Divisions",
+      "description": "Group agents into teams, route conversations to a division, and mask contact numbers for selected divisions.",
+      "maskingNote": "Number masking applies to the app's screens (inbox, contacts, reports and exports) for agents and viewers in a masked division. It is not a data-access boundary: members using the API or browser developer tools can still read the real numbers. Admins and owners always see full numbers.",
+      "namePlaceholder": "Division name, e.g. Sales",
+      "mask": "Mask contact numbers",
+      "create": "Add division",
+      "created": "Division added.",
+      "saved": "Division saved.",
+      "deleted": "Division deleted.",
+      "membersSaved": "Division members saved.",
+      "saveFailed": "Couldn't save the division.",
+      "loadFailed": "Couldn't load divisions.",
+      "empty": "No divisions yet.",
+      "maskedBadge": "Numbers masked",
+      "memberCount": "{count, plural, =0 {no members yet} =1 {# member} other {# members}}",
+      "delete": "Delete division {name}",
+      "deleteConfirm": "Delete division {name}? Its conversations stay; only their division is cleared.",
+      "unnamed": "Unnamed"
     }
   },
   "SignupPage": {
@@ -3193,6 +3223,12 @@
       "contactIdsRequired": "Pick at least one contact.",
       "tooManyContacts": "Too many contacts in one request; send at most 1000 at a time.",
       "nameTaken": "A recipient list with this name already exists."
+    },
+    "divisions": {
+      "nameRequired": "Division name is required.",
+      "nameTooLong": "Division name can be at most 80 characters.",
+      "nameTaken": "A division with this name already exists.",
+      "invalidMembers": "Invalid member list, or it includes users outside this account."
     }
   },
   "Billing": {
