@@ -983,7 +983,7 @@
       "totalDealsTooltip": "Jumlah semua deal di pipeline ini yang tidak ditandai Kalah. Deal yang Menang tetap dihitung.",
       "pipelineValue": "Nilai pipeline",
       "pipelineValueTooltip": "Jumlah nilai dolar semua deal di pipeline ini, tidak termasuk deal yang ditandai Kalah.",
-      "avgDealSize": "Rata-rata Nilai Deal",
+      "avgDealSize": "Rata-rata nilai deal",
       "avgDealSizeTooltip": "Nilai Pipeline dibagi Total Deal — rata-rata nilai satu deal yang tidak kalah.",
       "weightedValue": "Nilai tertimbang",
       "weightedValueTooltip": "Perkiraan pendapatan: nilai setiap deal terbuka × probabilitas tahapnya. Tahap pertama ≈ 10%, tahap berikutnya naik hingga 90%, Menang = 100%. Deal yang Kalah tidak dihitung.",

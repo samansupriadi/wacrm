@@ -273,6 +273,11 @@ html[data-theme="rose"] {
   body {
     @apply bg-background text-foreground;
   }
+  /* Native checkboxes, radios, ranges and progress bars (a few settings
+   * forms still use them) take the account accent instead of browser blue. */
+  html {
+    accent-color: var(--primary);
+  }
   .recharts-cartesian-axis-tick-value {
     fill: var(--muted-foreground);
   }

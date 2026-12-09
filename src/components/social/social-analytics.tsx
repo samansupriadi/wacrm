@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { BarChart3, ExternalLink, Loader2 } from 'lucide-react';
+import { ExternalLink, Loader2 } from 'lucide-react';
 
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
@@ -124,8 +124,8 @@ export function SocialAnalytics() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-foreground flex items-center gap-2 text-xl font-medium">
-            <BarChart3 className="text-primary size-6" /> {t('title')}
+          <h1 className="text-foreground text-xl font-medium">
+            {t('title')}
           </h1>
           <p className="text-muted-foreground mt-1 text-sm">
             {t('description')}

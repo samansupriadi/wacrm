@@ -230,7 +230,7 @@ export default function NotificationsPage() {
           </p>
         </div>
       ) : (
-        <ul className="space-y-2">
+        <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
           {notifications.map((n) => {
             const Icon = TYPE_ICON[n.type] ?? Bell;
             const isUnread = !n.read_at;
@@ -244,22 +244,19 @@ export default function NotificationsPage() {
                   type="button"
                   onClick={() => handleClick(n)}
                   className={cn(
-                    "flex w-full items-start gap-3 rounded-xl border p-4 text-left transition-colors",
-                    isUnread
-                      ? "border-primary/30 bg-primary/5 hover:border-primary/50"
-                      : "border-border bg-card hover:border-border/70",
+                    "flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/50",
+                    isUnread && "bg-primary/[0.04]",
                   )}
                 >
                   <div
                     className={cn(
-                      "flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg",
-                      isUnread ? "bg-primary/15" : "bg-muted",
+                      "flex size-9 flex-shrink-0 items-center justify-center rounded-full bg-muted",
                     )}
                     aria-hidden
                   >
                     <Icon
                       className={cn(
-                        "h-5 w-5",
+                        "size-4",
                         isUnread ? "text-primary" : "text-muted-foreground",
                       )}
                     />
@@ -268,7 +265,7 @@ export default function NotificationsPage() {
                     <div className="flex items-center gap-2">
                       <span
                         className={cn(
-                          "truncate text-sm font-semibold",
+                          "truncate text-sm font-medium",
                           isUnread ? "text-foreground" : "text-muted-foreground",
                         )}
                       >
