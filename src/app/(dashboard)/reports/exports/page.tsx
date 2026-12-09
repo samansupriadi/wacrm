@@ -35,6 +35,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { PeriodSelect, periodStart, type ReportPeriod } from '@/components/reports/period-select';
+import { formatNumber } from '@/lib/app-locale';
 
 interface ExportJob {
   id: string;
@@ -324,7 +325,7 @@ export default function ExportsPage() {
                     </TableCell>
                     <TableCell className="hidden text-sm md:table-cell">{t('lastDays', { days: job.period_days })}</TableCell>
                     <TableCell className="hidden text-sm md:table-cell">{memberName(job.user_id)}</TableCell>
-                    <TableCell className="text-right tabular-nums">{job.row_count.toLocaleString()}</TableCell>
+                    <TableCell className="text-right tabular-nums">{formatNumber(job.row_count)}</TableCell>
                     <TableCell className="text-right">
                       <Button
                         variant="ghost"

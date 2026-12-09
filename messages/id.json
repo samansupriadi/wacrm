@@ -51,7 +51,7 @@
     },
     "affiliate": "Afiliasi",
     "media": "Media",
-    "social": "Posting Sosmed",
+    "social": "Posting sosmed",
     "reports": "Laporan"
   },
   "Header": {
@@ -74,7 +74,7 @@
     "help": "Bantuan",
     "affiliate": "Program afiliasi",
     "media": "Pustaka media",
-    "social": "Posting Sosmed",
+    "social": "Posting sosmed",
     "reports": "Laporan",
     "agents": "Agen AI",
     "flows": "Flow"
@@ -669,11 +669,11 @@
       "deleteAction": "Hapus",
       "showingPagination": "Menampilkan {start}-{end} dari {total}",
       "pageCount": "Halaman {page} dari {total}",
-      "deleteContactTitle": "Hapus Kontak",
+      "deleteContactTitle": "Hapus kontak",
       "deleteContactDesc": "Yakin ingin menghapus {name}? Tindakan ini tidak dapat dibatalkan.",
       "cancel": "Batal",
       "deleteBtn": "Hapus",
-      "deleteBulkTitle": "Hapus Kontak",
+      "deleteBulkTitle": "Hapus kontak",
       "deleteBulkDesc": "Yakin ingin menghapus {count} kontak yang dipilih? Tindakan ini tidak dapat dibatalkan.",
       "toastFailedLoad": "Gagal memuat kontak",
       "toastFailedDelete": "Gagal menghapus kontak",
@@ -687,11 +687,11 @@
     "form": {
       "addTitle": "Tambah kontak",
       "addDesc": "Buat kontak baru. Nama wajib diisi.",
-      "editTitle": "Edit Kontak",
+      "editTitle": "Edit kontak",
       "editDesc": "Perbarui detail dan tag kontak.",
       "nameLabel": "Nama",
       "namePlaceholder": "Siti Rahayu",
-      "phoneLabel": "Nomor Telepon",
+      "phoneLabel": "Nomor telepon",
       "phonePlaceholder": "+6281234567890",
       "phoneHint": "Sertakan kode negara, mis. +62 untuk Indonesia",
       "emailLabel": "Email",
@@ -703,7 +703,7 @@
       "noTagsFound": "Tag tidak ditemukan.",
       "createTagAction": "Buat tag \"{value}\"",
       "cancel": "Batal",
-      "save": "Simpan Kontak",
+      "save": "Simpan kontak",
       "update": "Perbarui",
       "create": "Buat",
       "toastSuccessAdd": "Kontak berhasil dibuat",
@@ -735,29 +735,29 @@
       },
       "actions": {
         "edit": "Edit",
-        "message": "Kirim Pesan",
+        "message": "Kirim pesan",
         "delete": "Hapus"
       },
-      "contactInfo": "Informasi Kontak",
+      "contactInfo": "Informasi kontak",
       "unnamed": "Tidak diketahui",
       "contactDetailsDesc": "Detail kontak",
       "name": "Nama",
       "phone": "Telepon",
       "email": "Email",
       "company": "Perusahaan",
-      "createdAt": "Dibuat Pada",
+      "createdAt": "Dibuat pada",
       "customFields": "Kolom kustom",
       "noCustomFields": "Belum ada kolom kustom. Buat di Pengaturan.",
       "manageFields": "Kelola kolom",
       "enterCustomField": "Masukkan {name}...",
       "activityTab": {
-        "title": "Riwayat Aktivitas",
+        "title": "Riwayat aktivitas",
         "noActivity": "Belum ada aktivitas."
       },
       "notesTab": {
-        "title": "Catatan Internal",
+        "title": "Catatan internal",
         "placeholder": "Tulis catatan...",
-        "save": "Tambah Catatan",
+        "save": "Tambah catatan",
         "noNotes": "Belum ada catatan."
       },
       "dealsTab": {
@@ -769,7 +769,7 @@
       },
       "sendTemplateBtn": "Kirim template",
       "saveChangesBtn": "Simpan perubahan",
-      "saveCustomFieldsBtn": "Simpan Kolom Kustom",
+      "saveCustomFieldsBtn": "Simpan kolom kustom",
       "toastPhoneRequired": "Nomor telepon wajib diisi",
       "toastPhoneNeedsCountryCode": "Sertakan kode negara — nomor harus diawali + (mis. +6281234567890)",
       "toastUpdateFailed": "Gagal memperbarui kontak",
@@ -786,7 +786,7 @@
       "networkError": "kesalahan jaringan"
     },
     "importModal": {
-      "title": "Impor Kontak",
+      "title": "Impor kontak",
       "desc": "Unggah CSV dengan kolom wajib <phoneCode>phone</phoneCode>. Opsional: <nameCode>name</nameCode>, <emailCode>email</emailCode>, <companyCode>company</companyCode>, <tagsCode>tags</tagsCode> (pisahkan dengan koma; beri tanda kutip pada sel yang berisi beberapa tag).",
       "uploadDropzone": "Klik untuk memilih file CSV",
       "uploadHint": ".csv hingga batas browser Anda",
@@ -873,20 +873,20 @@
   },
   "Pipelines": {
     "page": {
-      "selectPipeline": "Pilih Pipeline",
+      "selectPipeline": "Pilih pipeline",
       "noPipelinesYet": "Belum ada pipeline",
-      "managePipelines": "Kelola Pipeline",
-      "addPipeline": "Tambah Pipeline",
-      "addDeal": "Tambah Deal",
+      "managePipelines": "Kelola pipeline",
+      "addPipeline": "Tambah pipeline",
+      "addDeal": "Tambah deal",
       "createToStartTracking": "Buat pipeline untuk mulai melacak deal",
-      "createPipeline": "Buat Pipeline",
-      "newPipeline": "Pipeline Baru",
-      "pipelineName": "Nama Pipeline",
+      "createPipeline": "Buat pipeline",
+      "newPipeline": "Pipeline baru",
+      "pipelineName": "Nama pipeline",
       "pipelineNamePlaceholder": "mis., Penjualan Enterprise",
       "defaultStagesDesc": "Tahap default (Prospek Baru → Menang) akan dibuat secara otomatis.",
       "cancel": "Batal",
       "creating": "Membuat...",
-      "createPipelineBtn": "Buat Pipeline",
+      "createPipelineBtn": "Buat pipeline",
       "toastFailedLoadPipelines": "Gagal memuat pipeline",
       "toastFailedMoveDeal": "Gagal memindahkan deal",
       "toastFailedCreatePipeline": "Gagal membuat pipeline",
@@ -903,7 +903,7 @@
     },
     "board": {
       "dropDealHere": "Letakkan deal di sini",
-      "addDeal": "Tambah Deal"
+      "addDeal": "Tambah deal"
     },
     "card": {
       "noContact": "Tanpa kontak",
@@ -911,8 +911,8 @@
       "lost": "Kalah"
     },
     "form": {
-      "editDeal": "Edit Deal",
-      "newDeal": "Deal Baru",
+      "editDeal": "Edit deal",
+      "newDeal": "Deal baru",
       "title": "Judul",
       "titlePlaceholder": "Judul deal",
       "contact": "Kontak",
@@ -920,25 +920,25 @@
       "searchContacts": "Cari kontak berdasarkan nama atau nomor telepon",
       "linkToConversation": "Tautkan ke Percakapan",
       "value": "Nilai",
-      "currency": "Mata Uang",
-      "expectedCloseDate": "Perkiraan Tanggal Penutupan",
+      "currency": "Mata uang",
+      "expectedCloseDate": "Perkiraan tanggal penutupan",
       "stage": "Tahap",
-      "assignedTo": "Ditugaskan Kepada",
+      "assignedTo": "Ditugaskan kepada",
       "unassigned": "Belum ditugaskan",
       "notes": "Catatan",
       "notesPlaceholder": "Tambahkan catatan...",
       "status": "Status",
-      "markAsWon": "Tandai Menang",
-      "markAsLost": "Tandai Kalah",
+      "markAsWon": "Tandai menang",
+      "markAsLost": "Tandai kalah",
       "reopenDeal": "Buka kembali deal",
       "cancel": "Batal",
       "saving": "Menyimpan...",
       "saveChanges": "Simpan perubahan",
-      "createDeal": "Buat Deal",
+      "createDeal": "Buat deal",
       "deletePrompt": "Hapus deal ini?",
       "confirm": "Konfirmasi",
       "deleting": "Menghapus...",
-      "deleteDeal": "Hapus Deal",
+      "deleteDeal": "Hapus deal",
       "toastRequired": "Judul, kontak, dan tahap wajib diisi",
       "toastFailedSave": "Gagal menyimpan deal",
       "toastNotSignedIn": "Belum masuk",
@@ -954,13 +954,13 @@
       "toastDeleted": "Deal dihapus"
     },
     "settings": {
-      "managePipeline": "Kelola Pipeline",
-      "deletePipeline": "Hapus Pipeline",
+      "managePipeline": "Kelola pipeline",
+      "deletePipeline": "Hapus pipeline",
       "deletePipelineDesc": "Tindakan ini akan mengarsipkan semua deal di pipeline ini dan tidak dapat dibatalkan.",
       "cancel": "Batal",
       "deleting": "Menghapus...",
-      "deletePipelineBtn": "Hapus Pipeline",
-      "pipelineName": "Nama Pipeline",
+      "deletePipelineBtn": "Hapus pipeline",
+      "pipelineName": "Nama pipeline",
       "stages": "Tahap",
       "newStageNamePlaceholder": "Nama tahap baru",
       "add": "Tambah",
@@ -979,17 +979,17 @@
       "pickColor": "Pilih warna {color}"
     },
     "analytics": {
-      "totalDeals": "Total Deal",
+      "totalDeals": "Total deal",
       "totalDealsTooltip": "Jumlah semua deal di pipeline ini yang tidak ditandai Kalah. Deal yang Menang tetap dihitung.",
-      "pipelineValue": "Nilai Pipeline",
+      "pipelineValue": "Nilai pipeline",
       "pipelineValueTooltip": "Jumlah nilai dolar semua deal di pipeline ini, tidak termasuk deal yang ditandai Kalah.",
       "avgDealSize": "Rata-rata Nilai Deal",
       "avgDealSizeTooltip": "Nilai Pipeline dibagi Total Deal — rata-rata nilai satu deal yang tidak kalah.",
-      "weightedValue": "Nilai Tertimbang",
+      "weightedValue": "Nilai tertimbang",
       "weightedValueTooltip": "Perkiraan pendapatan: nilai setiap deal terbuka × probabilitas tahapnya. Tahap pertama ≈ 10%, tahap berikutnya naik hingga 90%, Menang = 100%. Deal yang Kalah tidak dihitung.",
-      "wonThisMonth": "Menang Bulan Ini",
+      "wonThisMonth": "Menang bulan ini",
       "wonThisMonthTooltip": "Deal yang ditandai Menang sejak hari pertama bulan ini.",
-      "lostThisMonth": "Kalah Bulan Ini",
+      "lostThisMonth": "Kalah bulan ini",
       "lostThisMonthTooltip": "Deal yang ditandai Kalah sejak hari pertama bulan ini.",
       "howCalculated": "Cara {label} dihitung"
     }
@@ -998,7 +998,7 @@
     "page": {
       "title": "Broadcast",
       "subtitle": "Kirim pesan massal ke kontak Anda menggunakan template yang telah disetujui.",
-      "newBroadcast": "Broadcast Baru",
+      "newBroadcast": "Broadcast baru",
       "noBroadcastsYet": "Belum ada broadcast",
       "createFirst": "Buat broadcast pertama Anda untuk menjangkau kontak dalam skala besar.",
       "table": {
@@ -1056,7 +1056,7 @@
         "error": "Error"
       },
       "stats": {
-        "totalRecipients": "Total Penerima",
+        "totalRecipients": "Total penerima",
         "sent": "Terkirim",
         "delivered": "Diterima",
         "read": "Dibaca",
@@ -1078,7 +1078,7 @@
       "unknownContact": "Tidak diketahui"
     },
     "new": {
-      "title": "Broadcast Baru",
+      "title": "Broadcast baru",
       "subtitle": "Buat dan kirim pesan broadcast ke kontak Anda.",
       "steps": {
         "template": "Template",
@@ -1100,28 +1100,28 @@
       "back": "Kembali",
       "cancel": "Batal",
       "chooseTemplate": {
-        "title": "Pilih Template",
+        "title": "Pilih template",
         "subtitle": "Pilih template pesan yang telah disetujui untuk broadcast Anda.",
         "noTemplates": "Tidak ada template yang tersedia.",
         "createFirst": "Buat template di Pengaturan terlebih dahulu.",
         "errorLoad": "Gagal memuat template"
       },
       "selectAudience": {
-        "title": "Pilih Audiens",
+        "title": "Pilih audiens",
         "subtitle": "Pilih siapa yang akan menerima broadcast ini.",
         "method": {
-          "all": "Semua Kontak",
+          "all": "Semua kontak",
           "tags": "Filter berdasarkan Tag",
           "customField": "Kolom kustom",
           "csv": "Unggah CSV",
-          "list": "Daftar Penerima"
+          "list": "Daftar penerima"
         },
         "allDesc": "Kirim ke semua {count} kontak di database Anda.",
         "allDescLoading": "Kirim ke semua kontak di database Anda.",
         "tagDesc": "Kirim ke kontak dengan tag tertentu.",
         "customFieldDesc": "Kirim ke kontak yang cocok dengan aturan kolom kustom.",
         "csvDesc": "Unggah CSV berisi nomor telepon (dan nama, opsional).",
-        "selectTags": "Pilih Tag",
+        "selectTags": "Pilih tag",
         "searchTags": "Cari tag...",
         "noTagsFound": "Tag tidak ditemukan.",
         "excludeTags": "Kecualikan Tag (Opsional)",
@@ -1134,7 +1134,7 @@
         "operatorContains": "Mengandung",
         "value": "Nilai",
         "valuePlaceholder": "Nilai yang dicocokkan",
-        "uploadCsv": "Unggah File CSV",
+        "uploadCsv": "Unggah file CSV",
         "csvFormatDesc": "Harus berisi kolom 'phone' (format E.164). Kolom 'name' bersifat opsional.",
         "csvContactsFound": "{count} kontak valid ditemukan di CSV.",
         "csvInvalidPhones": "{count} baris dilewati: nomor telepon harus diawali + dan kode negara (mis. +6281234567890).",
@@ -1142,7 +1142,7 @@
         "errorLoadFields": "Gagal memuat kolom kustom",
         "errorCsvParse": "Tidak dapat membaca file CSV.",
         "errorCsvMissingPhone": "CSV harus memiliki kolom 'phone'.",
-        "audienceSummary": "Ringkasan Audiens",
+        "audienceSummary": "Ringkasan audiens",
         "calculating": "Menghitung…",
         "estimatedRecipients": "perkiraan penerima",
         "selectTypeForEstimate": "Pilih jenis audiens untuk melihat perkiraan.",
@@ -1152,20 +1152,20 @@
         "noLists": "Belum ada daftar penerima. Buat di Broadcast → Daftar penerima."
       },
       "personalize": {
-        "title": "Personalisasi Variabel",
+        "title": "Personalisasi variabel",
         "subtitle": "Petakan variabel template ke kolom kontak atau isi dengan nilai statis.",
-        "headerImage": "Gambar Header",
+        "headerImage": "Gambar header",
         "headerImageDesc": "Template ini memerlukan gambar header.",
-        "imageUrl": "URL Gambar",
+        "imageUrl": "URL gambar",
         "imageUrlPlaceholder": "https://example.com/image.jpg",
         "variables": "Variabel",
         "varDesc": "Atur nilai untuk {{name}}",
         "type": "Jenis",
-        "typeStatic": "Nilai Statis",
-        "typeContact": "Kolom Kontak",
+        "typeStatic": "Nilai statis",
+        "typeContact": "Kolom kontak",
         "typeCustom": "Kolom kustom",
-        "staticValue": "Nilai Statis",
-        "contactField": "Kolom Kontak",
+        "staticValue": "Nilai statis",
+        "contactField": "Kolom kontak",
         "selectContactField": "Pilih kolom...",
         "customField": "Kolom kustom",
         "selectCustomField": "Pilih kolom kustom...",
@@ -1190,7 +1190,7 @@
       "scheduleSend": {
         "title": "Tinjau & Kirim",
         "subtitle": "Beri nama broadcast Anda dan konfirmasi pengiriman.",
-        "broadcastName": "Nama Broadcast",
+        "broadcastName": "Nama broadcast",
         "broadcastNamePlaceholder": "mis. Promo Akhir Tahun",
         "summary": "Ringkasan",
         "template": "Template:",
@@ -1202,14 +1202,14 @@
         "variables": "Variabel:",
         "variablesMapped": "{count} dipetakan",
         "saveDraft": "Simpan sebagai Draf",
-        "sendNow": "Kirim Broadcast",
+        "sendNow": "Kirim broadcast",
         "sending": "Mengirim...",
         "preparing": "Menyiapkan...",
         "progressDesc": "Memproses {current} dari {total} penerima...",
         "toastFailedPreview": "Gagal memuat data pratinjau",
-        "estimatedReach": "Perkiraan Jangkauan",
+        "estimatedReach": "Perkiraan jangkauan",
         "language": "Bahasa",
-        "confirmTitle": "Konfirmasi Broadcast",
+        "confirmTitle": "Konfirmasi broadcast",
         "confirmDesc": "Anda akan mengirim broadcast ini ke <b>{count, number}</b> {count, plural, =1 {kontak} other {kontak}} menggunakan template <b>{template}</b>. Tindakan ini tidak dapat dibatalkan.",
         "audienceList": "{count, plural, =1 {# daftar penerima} other {# daftar penerima}}",
         "estimatedCost": "Estimasi biaya",
@@ -1318,7 +1318,7 @@
     "list": {
       "title": "Otomasi",
       "subtitle": "Buat alur kerja yang merespons event WhatsApp® secara otomatis.",
-      "create": "Buat Otomasi",
+      "create": "Buat otomasi",
       "retry": "Coba lagi",
       "templatesTitle": "Template siap pakai",
       "emptyTitle": "Belum ada otomasi",
@@ -1330,7 +1330,7 @@
       "deactivate": "Nonaktifkan",
       "edit": "Edit",
       "duplicate": "Duplikat",
-      "viewLogs": "Lihat Log",
+      "viewLogs": "Lihat log",
       "delete": "Hapus",
       "cancel": "Batal",
       "deleteTitle": "Hapus otomasi",
@@ -1379,23 +1379,23 @@
     },
     "builder": {
       "steps": {
-        "send_message": "Kirim Pesan",
-        "send_buttons": "Kirim Tombol",
-        "send_list": "Kirim Daftar",
-        "send_template": "Kirim Template",
-        "add_tag": "Tambah Tag",
-        "remove_tag": "Hapus Tag",
-        "assign_conversation": "Tugaskan Percakapan",
-        "update_contact_field": "Perbarui Kolom Kontak",
-        "create_deal": "Buat Deal",
+        "send_message": "Kirim pesan",
+        "send_buttons": "Kirim tombol",
+        "send_list": "Kirim daftar",
+        "send_template": "Kirim template",
+        "add_tag": "Tambah tag",
+        "remove_tag": "Hapus tag",
+        "assign_conversation": "Tugaskan percakapan",
+        "update_contact_field": "Perbarui kolom kontak",
+        "create_deal": "Buat deal",
         "wait": "Tunggu",
         "condition": "Kondisi (Jika/Lainnya)",
-        "send_webhook": "Kirim Webhook",
-        "close_conversation": "Tutup Percakapan"
+        "send_webhook": "Kirim webhook",
+        "close_conversation": "Tutup percakapan"
       },
       "triggers": {
         "new_message_received": {
-          "label": "Pesan Baru Diterima",
+          "label": "Pesan baru diterima",
           "hint": "Setiap pesan masuk"
         },
         "first_inbound_message": {
@@ -1403,7 +1403,7 @@
           "hint": "Pertama kalinya kontak ini mengirim pesan kepada Anda (juga berlaku untuk kontak yang ditambahkan manual)"
         },
         "keyword_match": {
-          "label": "Kata Kunci Cocok",
+          "label": "Kata kunci cocok",
           "hint": "Pesan mengandung kata kunci tertentu"
         },
         "interactive_reply": {
@@ -1411,19 +1411,19 @@
           "hint": "Pelanggan mengetuk tombol atau baris daftar dengan id yang cocok — sambungkan menu antar-otomasi"
         },
         "new_contact_created": {
-          "label": "Kontak Baru Dibuat",
+          "label": "Kontak baru dibuat",
           "hint": "Saat kontak dibuat otomatis dari pesan masuk"
         },
         "conversation_assigned": {
-          "label": "Percakapan Ditugaskan",
+          "label": "Percakapan ditugaskan",
           "hint": "Saat ditugaskan ke agen"
         },
         "tag_added": {
-          "label": "Tag Ditambahkan",
+          "label": "Tag ditambahkan",
           "hint": "Saat tag ditambahkan ke kontak"
         },
         "time_based": {
-          "label": "Berbasis Waktu",
+          "label": "Berbasis waktu",
           "hint": "Sesuai jadwal berulang"
         }
       },
@@ -1440,7 +1440,7 @@
       "active": "Aktif",
       "activeAria": "Aktif",
       "save": "Simpan",
-      "saveDraft": "Simpan Draf",
+      "saveDraft": "Simpan draf",
       "untitled": "Otomasi tanpa judul",
       "backToAutomations": "Kembali ke otomasi",
       "toasts": {
@@ -1948,7 +1948,7 @@
       "submitFailedHttp": "Gagal mengajukan (HTTP {status})",
       "syncing": "Menyinkronkan…",
       "syncTitle": "Tarik template yang disetujui dari Akun WhatsApp Business Meta Anda",
-      "newTemplate": "Template Baru",
+      "newTemplate": "Template baru",
       "noTemplates": "Belum ada template.",
       "createFirst": "Buat template pesan pertama Anda untuk memulai.",
       "editTitle": "Mengedit akan memicu peninjauan ulang oleh Meta — status berubah menjadi PENDING.",
@@ -1961,12 +1961,12 @@
       "deleteLocallyAria": "Hapus template secara lokal",
       "deleteMetaLocallyTitle": "Hapus dari Meta dan lokal",
       "deleteLocallyTitle": "Hapus secara lokal",
-      "dialogEditTitle": "Edit Template Pesan",
-      "dialogNewTitle": "Template Pesan Baru",
+      "dialogEditTitle": "Edit template pesan",
+      "dialogNewTitle": "Template pesan baru",
       "dialogEditDesc": "Simpan perubahan untuk mengajukan ulang ke Meta. Status akan kembali menjadi PENDING selama peninjauan.",
       "dialogNewDesc": "Buat template dan ajukan ke Meta untuk disetujui. Setelah disetujui, Anda dapat menggunakannya di broadcast dan inbox.",
       "authWarning": "Template AUTHENTICATION memiliki bentuk body + tombol OTP yang tetap sehingga memerlukan builder berbeda. Untuk saat ini, buat di Meta WhatsApp Manager lalu gunakan <bold>Sinkronkan dari Meta</bold> untuk menariknya.",
-      "templateName": "Nama Template",
+      "templateName": "Nama template",
       "namePlaceholder": "mis. order_confirmation",
       "nameFixed": "Nama tidak dapat diubah setelah template ada di Meta — buat template baru untuk mengubahnya.",
       "nameHint": "Hanya huruf kecil, angka, dan garis bawah.",
@@ -2004,12 +2004,12 @@
       "footer": "Footer (opsional)",
       "footerPlaceholder": "Teks footer opsional (maks. 60 karakter)",
       "buttons": "Tombol (opsional)",
-      "addButton": "Tambah Tombol",
+      "addButton": "Tambah tombol",
       "buttonsLimit": "Maksimal {max} tombol. Tombol QUICK_REPLY harus diletakkan sebelum tombol URL / telepon / salin kode.",
-      "btnQuickReply": "Balasan Cepat",
+      "btnQuickReply": "Balasan cepat",
       "btnUrl": "URL",
       "btnPhone": "Telepon",
-      "btnCopyCode": "Salin Kode",
+      "btnCopyCode": "Salin kode",
       "btnLabelPlaceholder": "Label tombol",
       "urlPlaceholder": "https://example.com/path atau dengan akhiran {{1}}",
       "urlSamplePlaceholder": "Contoh nilai untuk {{1}} (wajib jika URL memiliki variabel)",
@@ -2069,9 +2069,9 @@
       "description": "Hubungkan Meta WhatsApp Business API Anda. Kredensial, webhook, dan langkah pengaturan semuanya ada di sini.",
       "tokenCorrupted": "Token yang tersimpan tidak dapat didekripsi",
       "resetting": "Mereset...",
-      "resetConfig": "Reset Konfigurasi",
+      "resetConfig": "Reset konfigurasi",
       "credentialsValid": "Kredensial valid",
-      "notConnected": "Tidak Terhubung",
+      "notConnected": "Tidak terhubung",
       "connectedDesc": "Access token Anda berhasil diautentikasi dengan Meta. Lihat Status pendaftaran di bawah untuk mengetahui apakah webhook benar-benar sudah terhubung.",
       "notConnectedDesc": "Konfigurasikan kredensial Meta API di bawah untuk menghubungkan akun WhatsApp Business Anda.",
       "registered": "Terdaftar — Meta akan mengirimkan event ke wacrm",
@@ -2100,10 +2100,10 @@
       "optional": "(opsional)",
       "pinPlaceholder": "PIN 6 digit dari Meta WhatsApp Manager",
       "pinHint": "Hanya diperlukan untuk menghubungkan pesan masuk pada nomor produksi. Atur di Meta Business Manager → WhatsApp Accounts → Phone Numbers → Two-step verification, lalu tempel di sini agar wacrm dapat mendaftarkan nomor tersebut — jika tidak, Meta akan meneruskan event masuk ke aplikasi mana pun yang terakhir mengklaimnya (gejala yang biasa terjadi pada nomor kedua di bawah WABA bersama). Nomor uji Meta tidak memiliki PIN dan sudah terdaftar — kosongkan untuk nomor tersebut. Mengosongkannya juga membiarkan pendaftaran yang sudah ada tetap utuh.",
-      "webhookTitle": "Konfigurasi Webhook",
+      "webhookTitle": "Konfigurasi webhook",
       "webhookDesc": "Gunakan URL ini sebagai callback webhook di Meta App Dashboard.",
       "webhookUrl": "Webhook Callback URL",
-      "mediaTitle": "Penyimpanan Lampiran",
+      "mediaTitle": "Penyimpanan lampiran",
       "mediaDesc": "Meta menghapus media yang diterima sekitar 30 hari setelah masuk. Lampiran dapat disalin ke penyimpanan Anda sendiri agar tetap dapat dilihat.",
       "mirrorInbound": "Simpan lampiran masuk",
       "mirrorInboundDesc": "Simpan salinan setiap foto, video, pesan suara, dan dokumen yang dikirim pelanggan. Menggunakan penyimpanan Supabase Anda; file di atas 16 MB dilewati.",
@@ -2132,26 +2132,26 @@
       "phoneNumberIdPlaceholder": "mis. 100234567890123",
       "wabaIdPlaceholder": "mis. 100234567890456",
       "saving": "Menyimpan...",
-      "saveConfig": "Simpan Konfigurasi",
+      "saveConfig": "Simpan konfigurasi",
       "testing": "Menguji...",
       "testConnection": "Uji Koneksi API",
-      "setupInstructions": "Petunjuk Pengaturan",
+      "setupInstructions": "Petunjuk pengaturan",
       "setupInstructionsDesc": "Ikuti langkah-langkah berikut untuk menghubungkan WhatsApp Business API Anda.",
       "step1": "Buat Meta App",
       "step1_1": "Buka developers.facebook.com",
       "step1_2": "Klik \"My Apps\" lalu \"Create App\"",
       "step1_3": "Pilih \"Business\" sebagai jenis aplikasi",
       "step1_4": "Isi detail aplikasi lalu buat",
-      "step2": "Tambahkan Produk WhatsApp",
+      "step2": "Tambahkan produk WhatsApp",
       "step2_1": "Di dashboard aplikasi, klik \"Add Product\"",
       "step2_2": "Cari \"WhatsApp\" lalu klik \"Set Up\"",
       "step2_3": "Ikuti wizard pengaturan untuk menautkan bisnis Anda",
-      "step3": "Dapatkan Kredensial API",
+      "step3": "Dapatkan kredensial API",
       "step3_1": "Buka WhatsApp > API Setup",
       "step3_2": "Salin <strong class=\"text-foreground\">Phone Number ID</strong> Anda",
       "step3_3": "Salin <strong class=\"text-foreground\">WhatsApp Business Account ID</strong> Anda",
       "step3_4": "Buat <strong class=\"text-foreground\">Permanent Access Token</strong> dari Business Settings > System Users",
-      "step4": "Konfigurasi Webhook",
+      "step4": "Konfigurasi webhook",
       "step4_1": "Buka WhatsApp > Configuration",
       "step4_2": "Klik \"Edit\" di bagian Webhook",
       "step4_3": "Tempel <strong class=\"text-foreground\">Webhook Callback URL</strong> dari atas",
@@ -2829,28 +2829,28 @@
     "REJECTED": "Ditolak",
     "PAUSED": "Dijeda",
     "DISABLED": "Dinonaktifkan",
-    "IN_APPEAL": "Dalam Banding",
-    "PENDING_DELETION": "Menunggu Penghapusan"
+    "IN_APPEAL": "Dalam banding",
+    "PENDING_DELETION": "Menunggu penghapusan"
   },
   "StarterAutomations": {
     "welcome_message": {
-      "name": "Pesan Sambutan",
+      "name": "Pesan sambutan",
       "description": "Balas otomatis kontak baru dengan sapaan.",
       "text": "Halo! 👋 Terima kasih telah menghubungi kami. Kami akan segera membalas pesan Anda."
     },
     "out_of_office": {
-      "name": "Di Luar Jam Kerja",
+      "name": "Di luar jam kerja",
       "description": "Balas otomatis di luar jam kerja agar tidak ada yang menunggu tanpa kabar.",
       "text": "Terima kasih atas pesan Anda! Tim kami sedang offline (09.00–18.00) dan akan membalas besok pagi."
     },
     "lead_qualifier": {
-      "name": "Kualifikasi Prospek",
+      "name": "Kualifikasi prospek",
       "description": "Ajukan pertanyaan kualifikasi untuk menyaring prospek yang masuk.",
       "keywords": "harga,penawaran,beli",
       "text": "Baik — dengan senang hati kami bantu soal harga! Satu pertanyaan singkat: kira-kira berapa banyak pengguna (seat) yang Anda butuhkan?"
     },
     "follow_up_reminder": {
-      "name": "Pengingat Tindak Lanjut",
+      "name": "Pengingat tindak lanjut",
       "description": "Kirim pengingat jika kontak belum membalas dalam 24 jam.",
       "text": "Sekadar menindaklanjuti — apakah ada pertanyaan lain untuk kami? Kami siap membantu!"
     }
@@ -3978,7 +3978,7 @@
     }
   },
   "Social": {
-    "title": "Posting Sosmed",
+    "title": "Posting sosmed",
     "description": "Rencanakan, jadwalkan, dan publikasikan ke Facebook Page, Instagram, dan Telegram dari satu kalender.",
     "manageAccounts": "Akun",
     "createPost": "Buat posting",
@@ -4395,9 +4395,9 @@
       }
     },
     "duration": {
-      "dh": "{days}h {hours}j",
-      "hm": "{hours}j {minutes}m",
-      "ms": "{minutes}m {seconds}d"
+      "dh": "{days} hr {hours} jam",
+      "hm": "{hours} jam {minutes} mnt",
+      "ms": "{minutes} mnt {seconds} dtk"
     },
     "sla": {
       "loadFailed": "Gagal memuat laporan SLA.",

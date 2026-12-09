@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/table';
 import { PeriodSelect, StatTile, type ReportPeriod } from '@/components/reports/period-select';
 import { useDurationFormatter } from '@/components/reports/duration';
+import { formatNumber, formatPercent } from '@/lib/app-locale';
 
 const SLA_FILTERS: (SlaStatus | 'all')[] = ['all', 'breached', 'pending', 'met'];
 
@@ -140,14 +141,14 @@ export default function SlaReportPage() {
             <StatTile label={t('kpi.resolution')} value={duration(summary.avgResolution)} hint={t('kpi.resolvedCount', { count: summary.resolved })} />
             <StatTile
               label={t('kpi.slaMet')}
-              value={metRate === null ? '—' : `${metRate}%`}
+              value={metRate === null ? '—' : formatPercent(metRate, 0)}
               hint={t('kpi.slaCounts', { met: summary.slaMet, breached: summary.slaBreached, pending: summary.slaPending })}
               tone={metRate === null ? undefined : metRate >= 90 ? 'good' : metRate >= 70 ? 'warn' : 'bad'}
             />
-            <StatTile label={t('kpi.sessions')} value={summary.sessions.toLocaleString()} />
-            <StatTile label={t('kpi.unassigned')} value={summary.unassigned.toLocaleString()} tone={summary.unassigned > 0 ? 'warn' : undefined} />
-            <StatTile label={t('kpi.assigned')} value={summary.assigned.toLocaleString()} />
-            <StatTile label={t('kpi.resolved')} value={summary.resolved.toLocaleString()} />
+            <StatTile label={t('kpi.sessions')} value={formatNumber(summary.sessions)} />
+            <StatTile label={t('kpi.unassigned')} value={formatNumber(summary.unassigned)} tone={summary.unassigned > 0 ? 'warn' : undefined} />
+            <StatTile label={t('kpi.assigned')} value={formatNumber(summary.assigned)} />
+            <StatTile label={t('kpi.resolved')} value={formatNumber(summary.resolved)} />
           </div>
 
           <section className="space-y-2">
@@ -180,7 +181,7 @@ export default function SlaReportPage() {
                         </TableCell>
                         <TableCell className="text-right tabular-nums">{a.open}</TableCell>
                         <TableCell className="text-right tabular-nums">{duration(a.avgFirstResponse)}</TableCell>
-                        <TableCell className="text-right tabular-nums">{agentRate === null ? '—' : `${agentRate}%`}</TableCell>
+                        <TableCell className="text-right tabular-nums">{agentRate === null ? '—' : formatPercent(agentRate, 0)}</TableCell>
                         <TableCell className="hidden text-right tabular-nums md:table-cell">{duration(a.avgResponse)}</TableCell>
                         <TableCell className="hidden text-right tabular-nums md:table-cell">{a.replies}</TableCell>
                         <TableCell className="text-right tabular-nums">{a.resolved}</TableCell>

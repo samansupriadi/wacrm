@@ -34,6 +34,7 @@ import {
 } from '@/components/ui/table';
 import { PeriodSelect, StatTile, periodStart, type ReportPeriod } from '@/components/reports/period-select';
 import { RateCardDialog } from '@/components/reports/rate-card-dialog';
+import { formatNumber, formatPercent } from '@/lib/app-locale';
 
 const BROADCAST_COLUMNS =
   'id, name, template_name, template_language, status, total_recipients, sent_count, delivered_count, read_count, replied_count, failed_count, created_at';
@@ -139,11 +140,11 @@ export default function CampaignReportPage() {
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-            <StatTile label={t('kpi.messages')} value={totals.recipients.toLocaleString()} hint={t('kpi.campaigns', { count: totals.campaigns })} />
-            <StatTile label={t('kpi.delivered')} value={`${rate(totals.delivered, base)}%`} hint={totals.delivered.toLocaleString()} />
-            <StatTile label={t('kpi.read')} value={`${rate(totals.read, base)}%`} hint={totals.read.toLocaleString()} />
-            <StatTile label={t('kpi.replied')} value={`${rate(totals.replied, base)}%`} hint={totals.replied.toLocaleString()} />
-            <StatTile label={t('kpi.failed')} value={`${rate(totals.failed, base)}%`} hint={totals.failed.toLocaleString()} tone={totals.failed > 0 ? 'bad' : undefined} />
+            <StatTile label={t('kpi.messages')} value={formatNumber(totals.recipients)} hint={t('kpi.campaigns', { count: totals.campaigns })} />
+            <StatTile label={t('kpi.delivered')} value={`${formatPercent(rate(totals.delivered, base))}`} hint={formatNumber(totals.delivered)} />
+            <StatTile label={t('kpi.read')} value={`${formatPercent(rate(totals.read, base))}`} hint={formatNumber(totals.read)} />
+            <StatTile label={t('kpi.replied')} value={`${formatPercent(rate(totals.replied, base))}`} hint={formatNumber(totals.replied)} />
+            <StatTile label={t('kpi.failed')} value={`${formatPercent(rate(totals.failed, base))}`} hint={formatNumber(totals.failed)} tone={totals.failed > 0 ? 'bad' : undefined} />
             <StatTile label={t('kpi.cost')} value={formatMoney(totals.cost, rates.currency, 0, locale)} hint={t('kpi.estimate')} />
           </div>
 
@@ -204,11 +205,11 @@ export default function CampaignReportPage() {
                       <TableCell className="hidden text-sm md:table-cell">
                         {r.category ? t(`rates.category.${r.category}`) : t('unknownCategory')}
                       </TableCell>
-                      <TableCell className="text-right tabular-nums">{r.recipients.toLocaleString()}</TableCell>
-                      <TableCell className="text-right tabular-nums">{rate(r.delivered, r.recipients)}%</TableCell>
-                      <TableCell className="hidden text-right tabular-nums lg:table-cell">{rate(r.read, r.recipients)}%</TableCell>
-                      <TableCell className="hidden text-right tabular-nums lg:table-cell">{rate(r.replied, r.recipients)}%</TableCell>
-                      <TableCell className="text-right tabular-nums">{r.failed.toLocaleString()}</TableCell>
+                      <TableCell className="text-right tabular-nums">{formatNumber(r.recipients)}</TableCell>
+                      <TableCell className="text-right tabular-nums">{formatPercent(rate(r.delivered, r.recipients))}</TableCell>
+                      <TableCell className="hidden text-right tabular-nums lg:table-cell">{formatPercent(rate(r.read, r.recipients))}</TableCell>
+                      <TableCell className="hidden text-right tabular-nums lg:table-cell">{formatPercent(rate(r.replied, r.recipients))}</TableCell>
+                      <TableCell className="text-right tabular-nums">{formatNumber(r.failed)}</TableCell>
                       <TableCell className="text-right tabular-nums">{formatMoney(r.cost, rates.currency, 0, locale)}</TableCell>
                     </TableRow>
                   ))}
