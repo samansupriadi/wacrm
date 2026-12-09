@@ -2,7 +2,10 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Dark mode is html[data-mode="dark"] (see the MODE blocks below), not a
+ * `.dark` class, so `dark:` utilities must key off that attribute. With
+ * the old `.dark *` selector none of them ever applied. */
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
 
 @theme inline {
   --color-background: var(--background);

@@ -289,7 +289,7 @@ export function ConversationList({
           />
         </div>
 
-        <div className="-mx-1 flex items-center gap-0.5 overflow-x-auto [scrollbar-width:none]">
+        <div className="-mx-1 flex flex-wrap items-center gap-0.5">
           <SavedViewsMenu current={currentView} onApply={applyView} />
           {/* The module panel lists these queues on desktop. */}
           <DropdownMenu>

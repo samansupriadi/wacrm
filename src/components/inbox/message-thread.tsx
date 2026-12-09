@@ -1049,7 +1049,10 @@ export function MessageThread({
       {/* Header — solid card surface sits on top of the doodle so the
           name/avatar/dropdowns stay legible. */}
       {/* Phones: name on the first row, controls wrap to a second row. */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-border bg-card px-3 py-2 sm:h-16 sm:flex-nowrap sm:px-4 sm:py-0">
+      {/* @container: with the nav, list and contact panel open the thread
+          can be under 500px wide on a laptop, so the controls condense
+          based on the pane's width rather than the window's. */}
+      <div className="@container flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-border bg-card px-3 py-2 sm:h-16 sm:flex-nowrap sm:px-4 sm:py-0">
         <div className="flex min-w-0 flex-1 basis-full items-center gap-2 sm:basis-auto sm:gap-3">
           {/* Back-to-list button — mobile only. Hidden on lg+ where the
               conversation list is always visible next to the thread. */}
@@ -1084,7 +1087,7 @@ export function MessageThread({
                 variant="outline"
                 title={tTimer("badgeTitle")}
                 className={cn(
-                  "hidden h-5 shrink-0 gap-1 border-border px-1.5 font-mono text-[10px] tabular-nums sm:inline-flex",
+                  "hidden h-5 shrink-0 gap-1 border-border px-1.5 font-mono text-[10px] tabular-nums sm:inline-flex @max-lg:hidden",
                   sessionInfo.state === "expired"
                     ? "border-red-500/30 text-red-600 dark:text-red-400"
                     : sessionInfo.state === "expiring"
@@ -1188,7 +1191,7 @@ export function MessageThread({
               className={cn(HEADER_CONTROL, !assignedAgentId && "text-muted-foreground")}
             >
               <UserPlus className="size-3.5 text-muted-foreground" />
-              <span className="hidden max-w-32 truncate sm:inline">{assignLabel}</span>
+              <span className="hidden max-w-32 truncate sm:inline @max-xl:hidden">{assignLabel}</span>
               <ChevronDown className="size-3 text-muted-foreground" />
             </DropdownMenuTrigger>
             <DropdownMenuContent

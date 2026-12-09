@@ -99,6 +99,10 @@ function InboxPageInner() {
     try {
       const stored = localStorage.getItem(CONTACT_PANEL_STORAGE_KEY);
       if (stored !== null) setContactPanelOpen(stored === "true");
+      // No saved choice: below 1440px the panel squeezes the thread
+      // (nav + list + panel leave it ~460px on a 1280px laptop), so start
+      // closed there. The header toggle opens it and remembers that.
+      else if (!window.matchMedia("(min-width: 1440px)").matches) setContactPanelOpen(false);
     } catch {
       // localStorage can throw in private-browsing / sandboxed contexts.
     }
@@ -639,9 +643,9 @@ function InboxPageInner() {
       {/* WhatsApp connection banner — in the flex column, not absolute,
           so it pushes the panels down instead of overlapping them. */}
       {whatsappConnected === false && (
-        <div className="flex shrink-0 items-center justify-center gap-2 border-b border-amber-500/20 bg-amber-500/10 px-4 py-2">
-          <WifiOff className="h-4 w-4 text-amber-400" />
-          <p className="text-xs text-amber-400">
+        <div className="flex shrink-0 items-center justify-center gap-2 border-b border-status-warning/25 bg-status-warning/10 px-4 py-2">
+          <WifiOff className="h-4 w-4 shrink-0 text-status-warning" />
+          <p className="text-xs text-foreground">
             {t("whatsappNotConnected")}
           </p>
         </div>
