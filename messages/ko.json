@@ -2411,7 +2411,9 @@
       "providerOpenAiCompatible": "OpenAI 호환 API",
       "baseUrl": "기본 URL",
       "baseUrlHint": "OpenAI 호환 API의 기본 URL입니다. 예: https://api.groq.com/openai/v1. /chat/completions 경로는 직접 입력하지 않는 경우 자동으로 추가됩니다.",
-      "missingBaseUrl": "OpenAI 호환 API의 기본 URL을 입력하세요."
+      "missingBaseUrl": "OpenAI 호환 API의 기본 URL을 입력하세요.",
+      "handoffOnLimit": "Hand off to a human at the limit",
+      "handoffOnLimitDesc": "Once the AI has sent the number of replies above and the customer writes again, the conversation goes to an agent (with a short note) instead of the AI going quiet."
     },
     "aiKnowledge": {
       "loadFailed": "지식베이스를 불러오지 못했습니다",
@@ -2626,6 +2628,53 @@
       "byModel": "모델별",
       "modelCalls": "{tokens} 토큰 · 호출 {count}회",
       "partialWindow": "일부 기간만 표시 중 — 사용량이 많아 최근 기록만 요약되었습니다."
+    },
+    "tabQuality": "Quality",
+    "quality": {
+      "unanswered": {
+        "title": "Unanswered questions",
+        "description": "The customer's last question each time the AI handed a conversation to a human.",
+        "showResolved": "Show handled",
+        "loadFailed": "Couldn't load the questions.",
+        "updateFailed": "Couldn't update the question.",
+        "empty": "Nothing waiting. The AI answered everything or there were no handoffs yet.",
+        "emptyResolved": "No questions marked as handled yet.",
+        "reason": {
+          "no_answer": "AI couldn't answer",
+          "limit": "Reply limit reached"
+        },
+        "openConversation": "Open conversation",
+        "resolve": "Mark handled",
+        "reopen": "Reopen",
+        "hint": "Add the answer to the Knowledge Base in the Setup tab, then mark it handled."
+      },
+      "tests": {
+        "title": "Test cases",
+        "description": "Test the agent with saved questions without sending any WhatsApp message.",
+        "loadFailed": "Couldn't load the test cases.",
+        "saveFailed": "Couldn't save the test case.",
+        "runFailed": "Couldn't run the test.",
+        "runAll": "Run all",
+        "run": "Run",
+        "delete": "Delete",
+        "deleteConfirm": "Delete this test case?",
+        "summary": "{passed} of {total} tests passed on their last run.",
+        "question": "Customer question",
+        "questionPlaceholder": "e.g. What time does the store open on Saturday?",
+        "keywords": "Keywords the answer must contain",
+        "keywordsPlaceholder": "Comma-separated, e.g. 8am, Saturday",
+        "expectHandoff": "Should hand off to a human",
+        "add": "Add",
+        "empty": "No test cases yet.",
+        "notRun": "Not run yet",
+        "passed": "Passed",
+        "failed": "Failed",
+        "expectsHandoff": "Expected: hand off to a human",
+        "expectsKeywords": "Expected to contain: {keywords}",
+        "expectsAnswer": "Expected: the AI answers",
+        "handedOff": "The AI handed off to a human.",
+        "hint": "Up to {max} test cases. Each run calls your AI provider with your API key."
+      }
     }
   },
   "Interactive": {
@@ -3229,6 +3278,14 @@
       "nameTooLong": "Division name can be at most 80 characters.",
       "nameTaken": "A division with this name already exists.",
       "invalidMembers": "Invalid member list, or it includes users outside this account."
+    },
+    "aiTestCases": {
+      "invalid_body": "Invalid request body.",
+      "question_required": "A question is required.",
+      "question_too_long": "The question can be at most 2000 characters.",
+      "too_many_keywords": "At most 10 keywords.",
+      "keyword_too_long": "Each keyword can be at most 100 characters.",
+      "limit": "At most {max} test cases per account."
     }
   },
   "Billing": {

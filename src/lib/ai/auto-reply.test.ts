@@ -18,6 +18,8 @@ const h = vi.hoisted(() => ({
     updates: [] as { payload: Record<string, unknown>; isNull: string[] }[],
     rpcCalls: [] as { name: string; args: unknown }[],
     latestInbound: [] as { message_id: string }[],
+    unanswered: [] as Record<string, unknown>[],
+    alreadyPaused: false,
   },
 }))
 
@@ -56,6 +58,14 @@ vi.mock('./admin-client', () => ({
         }
         return chain
       }
+      if (table === 'ai_unanswered_questions') {
+        return {
+          insert: (row: Record<string, unknown>) => {
+            h.state.unanswered.push(row)
+            return Promise.resolve({ error: null })
+          },
+        }
+      }
       if (table === 'messages') {
         const chain = {
           select: () => chain,
@@ -79,11 +89,24 @@ vi.mock('./admin-client', () => ({
           const record = { payload, isNull: [] as string[] }
           h.state.updates.push(record)
           const result = Promise.resolve({ error: null })
-          const filter = Object.assign(result, {
+          type Filter = Promise<{ error: null }> & {
+            is: (column: string) => Promise<{ error: null }>
+            eq: () => Filter
+            select: () => Promise<{ data: { id: string }[]; error: null }>
+          }
+          const filter: Filter = Object.assign(result, {
             is: (column: string) => {
               record.isNull.push(column)
               return result
             },
+            eq: () => filter,
+            // Conditional pause: matches nothing when another inbound
+            // already handed the thread off.
+            select: () =>
+              Promise.resolve({
+                data: h.state.alreadyPaused ? [] : [{ id: 'conv-1' }],
+                error: null,
+              }),
           })
           return { eq: () => filter }
         },
@@ -134,6 +157,8 @@ beforeEach(() => {
   h.state.updates = []
   h.state.rpcCalls = []
   h.state.latestInbound = [{ message_id: 'wamid.inbound-1' }]
+  h.state.unanswered = []
+  h.state.alreadyPaused = false
   h.loadAiConfig.mockResolvedValue(aiConfig())
   h.buildConversationContext.mockResolvedValue([{ role: 'user', content: 'hi' }])
   h.retrieveKnowledge.mockResolvedValue([])
@@ -239,7 +264,8 @@ describe('dispatchInboundToAiReply — eligibility gates', () => {
     expect(h.engineSendText).not.toHaveBeenCalled()
   })
 
-  it('skips when the per-conversation cap is reached', async () => {
+  it('hands off to a human once the per-conversation cap is reached', async () => {
+    h.loadAiConfig.mockResolvedValue(aiConfig({ handoffAgentId: 'agent-7' }))
     h.state.conv = {
       assigned_agent_id: null,
       ai_autoreply_disabled: false,
@@ -247,6 +273,27 @@ describe('dispatchInboundToAiReply — eligibility gates', () => {
     }
     await dispatchInboundToAiReply(ARGS)
     expect(h.engineSendText).not.toHaveBeenCalled()
+    expect(h.generateReply).not.toHaveBeenCalled()
+    expect(h.state.updatePayload).toMatchObject({
+      ai_autoreply_disabled: true,
+      assigned_agent_id: 'agent-7',
+    })
+    expect(h.state.unanswered).toEqual([
+      { account_id: 'acct-1', conversation_id: 'conv-1', question: 'hi', reason: 'limit' },
+    ])
+  })
+
+  it('stays silent at the cap when handoff on limit is off', async () => {
+    h.loadAiConfig.mockResolvedValue(aiConfig({ handoffOnLimit: false }))
+    h.state.conv = {
+      assigned_agent_id: null,
+      ai_autoreply_disabled: false,
+      ai_reply_count: 3,
+    }
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.engineSendText).not.toHaveBeenCalled()
+    expect(h.state.updates).toEqual([])
+    expect(h.state.unanswered).toEqual([])
   })
 
   it('skips when there is nothing to reply to', async () => {
@@ -334,6 +381,18 @@ describe('dispatchInboundToAiReply — handoff', () => {
     )
     // No handoff target configured → conversation left unassigned.
     expect(h.state.updatePayload).not.toHaveProperty('assigned_agent_id')
+    expect(h.state.unanswered).toEqual([
+      { account_id: 'acct-1', conversation_id: 'conv-1', question: 'hi', reason: 'no_answer' },
+    ])
+  })
+
+  it('logs and assigns once when a racing inbound already handed off', async () => {
+    h.loadAiConfig.mockResolvedValue(aiConfig({ handoffAgentId: 'agent-7' }))
+    h.generateReply.mockResolvedValue({ text: '', handoff: true })
+    h.state.alreadyPaused = true
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.state.updates.some((u) => 'assigned_agent_id' in u.payload)).toBe(false)
+    expect(h.state.unanswered).toEqual([])
   })
 
   it('routes to the configured handoff agent on handoff', async () => {

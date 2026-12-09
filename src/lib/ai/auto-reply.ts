@@ -8,6 +8,7 @@ import { buildSystemPrompt } from './defaults'
 import { buildHandoffSummary } from './handoff'
 import { logAiUsage } from './usage'
 import { latestUserMessage } from './query'
+import type { ChatMessage } from './types'
 import {
   engineSendText,
   loadAccountMetaCredentials,
@@ -93,11 +94,26 @@ export async function dispatchInboundToAiReply(
     if (conv.assigned_agent_id) return // a human owns this thread
     if (conv.ai_autoreply_disabled) return // handed off / turned off here
     // Cheap early-out; the authoritative cap check is the atomic claim
-    // below (this read can race a concurrent inbound).
-    if (conv.ai_reply_count >= config.autoReplyMaxPerConversation) return
+    // below (this read can race a concurrent inbound). At the cap the
+    // customer is still talking, so by default (migration 076) the next
+    // message hands the thread to a human instead of the bot going quiet.
+    const atLimit = conv.ai_reply_count >= config.autoReplyMaxPerConversation
+    if (atLimit && config.handoffOnLimit === false) return
 
     const messages = await buildConversationContext(db, conversationId)
     if (messages.length === 0) return
+
+    if (atLimit) {
+      await handOffToHuman(db, {
+        accountId,
+        conversationId,
+        handoffAgentId: config.handoffAgentId,
+        messages,
+        replyCount: conv.ai_reply_count ?? 0,
+        reason: 'limit',
+      })
+      return
+    }
 
     // Account-wide throttle on the shared BYO key. The per-conversation
     // cap bounds one thread; this bounds a burst across many threads (a
@@ -160,30 +176,15 @@ export async function dispatchInboundToAiReply(
     })
 
     if (handoff || !text) {
-      // The model can't (or shouldn't) answer — stop auto-replying on
-      // this thread and hand it to a human. We (a) pause the bot here
-      // (sticky until re-enabled), (b) route the conversation to the
-      // configured handoff agent — null leaves it in the shared queue —
-      // and (c) leave a short internal note so whoever picks it up has
-      // context. Assigning fires the `on_conversation_assigned` trigger,
-      // which notifies the agent.
-      const summary = buildHandoffSummary({
+      // The model can't (or shouldn't) answer — hand the thread to a human.
+      await handOffToHuman(db, {
+        accountId,
+        conversationId,
+        handoffAgentId: config.handoffAgentId,
         messages,
         replyCount: conv.ai_reply_count ?? 0,
+        reason: 'no_answer',
       })
-      await db
-        .from('conversations')
-        .update({ ai_autoreply_disabled: true, ai_handoff_summary: summary })
-        .eq('id', conversationId)
-      // Only set the assignee when a target is configured AND the thread
-      // isn't already owned — never stomp an existing human assignment.
-      if (config.handoffAgentId) {
-        await db
-          .from('conversations')
-          .update({ assigned_agent_id: config.handoffAgentId })
-          .eq('id', conversationId)
-          .is('assigned_agent_id', null)
-      }
       return
     }
 
@@ -226,6 +227,64 @@ export async function dispatchInboundToAiReply(
     })
   } catch (err) {
     console.error('[ai auto-reply] dispatch failed:', err)
+  }
+}
+
+/** Longest question stored in ai_unanswered_questions (DB CHECK, 076). */
+const MAX_QUESTION_LEN = 2000
+
+/**
+ * Stop auto-replying on this thread and hand it to a human:
+ * (a) pause the bot here (sticky until re-enabled) with a short internal
+ * note for context, (b) route it to the configured handoff agent — null
+ * leaves it in the shared queue — and (c) log the customer's last
+ * question as unanswered (migration 076) so the knowledge base can be
+ * improved. The pause is conditional on the bot still being on, so two
+ * racing inbounds hand off (and log) once. Assigning fires the
+ * `on_conversation_assigned` trigger, which notifies the agent.
+ */
+async function handOffToHuman(
+  db: ReturnType<typeof supabaseAdmin>,
+  args: {
+    accountId: string
+    conversationId: string
+    handoffAgentId: string | null
+    messages: ChatMessage[]
+    replyCount: number
+    reason: 'no_answer' | 'limit'
+  },
+): Promise<void> {
+  const summary = buildHandoffSummary({
+    messages: args.messages,
+    replyCount: args.replyCount,
+  })
+  const { data: paused } = await db
+    .from('conversations')
+    .update({ ai_autoreply_disabled: true, ai_handoff_summary: summary })
+    .eq('id', args.conversationId)
+    .eq('ai_autoreply_disabled', false)
+    .select('id')
+  if (!paused || paused.length === 0) return
+
+  // Only set the assignee when a target is configured AND the thread
+  // isn't already owned — never stomp an existing human assignment.
+  if (args.handoffAgentId) {
+    await db
+      .from('conversations')
+      .update({ assigned_agent_id: args.handoffAgentId })
+      .eq('id', args.conversationId)
+      .is('assigned_agent_id', null)
+  }
+
+  const question = latestUserMessage(args.messages).trim()
+  if (question) {
+    const { error } = await db.from('ai_unanswered_questions').insert({
+      account_id: args.accountId,
+      conversation_id: args.conversationId,
+      question: question.slice(0, MAX_QUESTION_LEN),
+      reason: args.reason,
+    })
+    if (error) console.error('[ai auto-reply] unanswered log failed:', error.message)
   }
 }
 

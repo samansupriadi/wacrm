@@ -38,8 +38,33 @@ Balas otomatis, Analitik, Link bio.
 
 **Daftar penerima** (Broadcast → Daftar penerima, `/broadcasts/lists`):
 kelompok kontak tersimpan (isi lewat tag, CSV, atau cari manual) yang bisa
-dipilih sebagai audiens di wizard broadcast. Migrasi terakhir:
-`070_recipient_lists.sql`.
+dipilih sebagai audiens di wizard broadcast.
+
+**Laporan** (sidebar → Laporan, `/reports`), tab:
+- **Campaign & biaya**: funnel terkirim/dibaca/dibalas/gagal dan perkiraan
+  biaya (pesan terkirim × tarif kategori template). Tarif per akun ada di
+  `accounts.wa_rate_*` (migrasi 071), diubah admin lewat tombol "Tarif pesan".
+- **SLA & agen**: RPC `sla_report(p_days, p_tz)` (migrasi 072). Sesi dimulai
+  saat pelanggan menulis setelah jeda lebih dari 24 jam; target = Pengaturan →
+  Inbox (`reply_target_minutes`).
+- **CSAT**: dari `csat_surveys` (migrasi 073).
+- **Ekspor**: CSV dibuat di browser; riwayat di `export_jobs` (migrasi 074).
+
+**Selesaikan otomatis & CSAT** (Pengaturan → Inbox, migrasi 073): cron
+`/api/inbox/cron` (dipanggil `scripts/cron.sh` tiap menit) menutup percakapan
+idle dan mengirim survei 1–5 (list message) selama jendela 24 jam masih
+terbuka. Ketukan pelanggan dicatat webhook tanpa membuka ulang percakapan.
+
+**Divisi** (Pengaturan → Divisi, migrasi 075): tim agen, `conversations.division_id`
+(filter + pemilih di inbox), dan penyamaran nomor untuk agen/viewer di divisi
+yang disamarkan. Penyamaran hanya di tampilan (inbox, kontak, laporan, ekspor),
+bukan batas akses data.
+
+**Kualitas AI** (AI Agent → Kualitas, migrasi 076): handover ke manusia saat
+batas balasan AI tercapai (`ai_configs.handoff_on_limit`), daftar pertanyaan
+tak terjawab (`ai_unanswered_questions`), dan test case (`ai_test_cases`).
+
+Migrasi terakhir: `076_ai_quality.sql`.
 
 ## Server produksi
 

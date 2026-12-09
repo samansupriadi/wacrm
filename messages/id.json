@@ -2411,7 +2411,9 @@
       "providerOpenAiCompatible": "API kompatibel OpenAI",
       "baseUrl": "Base URL",
       "baseUrlHint": "Base URL untuk API yang kompatibel dengan OpenAI, misalnya https://api.groq.com/openai/v1. /chat/completions ditambahkan secara otomatis kecuali Anda menyertakan path tersebut sendiri.",
-      "missingBaseUrl": "Masukkan Base URL untuk API yang kompatibel dengan OpenAI."
+      "missingBaseUrl": "Masukkan Base URL untuk API yang kompatibel dengan OpenAI.",
+      "handoffOnLimit": "Serahkan ke manusia saat batas tercapai",
+      "handoffOnLimitDesc": "Saat AI sudah membalas sebanyak batas di atas dan pelanggan menulis lagi, percakapan diserahkan ke agen (dengan catatan ringkas) alih-alih AI diam."
     },
     "aiKnowledge": {
       "loadFailed": "Gagal memuat basis pengetahuan",
@@ -2626,6 +2628,53 @@
       "byModel": "Per model",
       "modelCalls": "{tokens} token · {count, plural, =1 {# panggilan} other {# panggilan}}",
       "partialWindow": "Menampilkan sebagian periode — penggunaan cukup tinggi sehingga hanya catatan terbaru yang dirangkum di sini."
+    },
+    "tabQuality": "Kualitas",
+    "quality": {
+      "unanswered": {
+        "title": "Pertanyaan tak terjawab",
+        "description": "Pertanyaan terakhir pelanggan setiap kali AI menyerahkan percakapan ke manusia.",
+        "showResolved": "Tampilkan yang sudah ditangani",
+        "loadFailed": "Gagal memuat pertanyaan.",
+        "updateFailed": "Gagal memperbarui pertanyaan.",
+        "empty": "Tidak ada pertanyaan yang menunggu. AI menjawab semuanya atau belum ada handover.",
+        "emptyResolved": "Belum ada pertanyaan yang ditandai selesai.",
+        "reason": {
+          "no_answer": "AI tidak bisa menjawab",
+          "limit": "Batas balasan tercapai"
+        },
+        "openConversation": "Buka percakapan",
+        "resolve": "Tandai selesai",
+        "reopen": "Buka lagi",
+        "hint": "Tambahkan jawabannya ke Knowledge Base di tab Pengaturan, lalu tandai selesai."
+      },
+      "tests": {
+        "title": "Test case",
+        "description": "Uji agen dengan pertanyaan tersimpan tanpa mengirim pesan WhatsApp.",
+        "loadFailed": "Gagal memuat test case.",
+        "saveFailed": "Gagal menyimpan test case.",
+        "runFailed": "Gagal menjalankan test.",
+        "runAll": "Jalankan semua",
+        "run": "Jalankan",
+        "delete": "Hapus",
+        "deleteConfirm": "Hapus test case ini?",
+        "summary": "{passed} dari {total} test lulus pada percobaan terakhir.",
+        "question": "Pertanyaan pelanggan",
+        "questionPlaceholder": "Mis. Jam berapa toko buka hari Sabtu?",
+        "keywords": "Kata kunci yang wajib ada di jawaban",
+        "keywordsPlaceholder": "Pisahkan dengan koma, mis. 08.00, Sabtu",
+        "expectHandoff": "Harus diserahkan ke manusia",
+        "add": "Tambah",
+        "empty": "Belum ada test case.",
+        "notRun": "Belum dijalankan",
+        "passed": "Lulus",
+        "failed": "Gagal",
+        "expectsHandoff": "Diharapkan: diserahkan ke manusia",
+        "expectsKeywords": "Diharapkan memuat: {keywords}",
+        "expectsAnswer": "Diharapkan: AI menjawab",
+        "handedOff": "AI menyerahkan ke manusia.",
+        "hint": "Maksimal {max} test case. Setiap test memanggil penyedia AI memakai API key Anda."
+      }
     }
   },
   "Interactive": {
@@ -3229,6 +3278,14 @@
       "nameTooLong": "Nama divisi maksimal 80 karakter.",
       "nameTaken": "Sudah ada divisi dengan nama ini.",
       "invalidMembers": "Daftar anggota tidak valid atau berisi pengguna di luar akun ini."
+    },
+    "aiTestCases": {
+      "invalid_body": "Isi permintaan tidak valid.",
+      "question_required": "Pertanyaan wajib diisi.",
+      "question_too_long": "Pertanyaan maksimal 2000 karakter.",
+      "too_many_keywords": "Maksimal 10 kata kunci.",
+      "keyword_too_long": "Setiap kata kunci maksimal 100 karakter.",
+      "limit": "Maksimal {max} test case per akun."
     }
   },
   "Billing": {
