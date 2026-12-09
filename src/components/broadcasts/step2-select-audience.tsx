@@ -2,7 +2,12 @@
 
 import { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { createClient } from '@/lib/supabase/client';
-import { countAudience } from '@/lib/broadcast-audience';
+import {
+  countAudience,
+  type AudienceConfig,
+  type CustomFieldFilter,
+} from '@/lib/broadcast-audience';
+import Link from 'next/link';
 import { parseBroadcastCsv } from '@/lib/broadcast-csv';
 import { CustomField, Tag } from '@/types';
 import { Button } from '@/components/ui/button';
@@ -17,24 +22,17 @@ import {
   ArrowRight,
   ArrowLeft,
   X,
+  ListChecks,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-type AudienceType = 'all' | 'tags' | 'custom_field' | 'csv';
-type CustomFieldOperator = 'is' | 'is_not' | 'contains';
+type AudienceType = AudienceConfig['type'];
+type CustomFieldOperator = CustomFieldFilter['operator'];
 
-interface CustomFieldFilter {
-  fieldId: string;
-  operator: CustomFieldOperator;
-  value: string;
-}
-
-interface AudienceConfig {
-  type: AudienceType;
-  tagIds?: string[];
-  customField?: CustomFieldFilter;
-  csvContacts?: { phone: string; name?: string }[];
-  excludeTagIds?: string[];
+interface RecipientListOption {
+  id: string;
+  name: string;
+  member_count: number;
 }
 
 interface Step2Props {
@@ -88,11 +86,19 @@ export function Step2SelectAudience({
       description: t('selectAudience.csvDesc'),
       icon: Upload,
     },
+    {
+      type: 'list',
+      label: t('selectAudience.method.list'),
+      description: t('selectAudience.listDesc'),
+      icon: ListChecks,
+    },
   ], [t]);
   const [tags, setTags] = useState<Tag[]>([]);
   const [customFields, setCustomFields] = useState<CustomField[]>([]);
   const [loadingTags, setLoadingTags] = useState(false);
   const [loadingFields, setLoadingFields] = useState(false);
+  const [recipientLists, setRecipientLists] = useState<RecipientListOption[]>([]);
+  const [loadingLists, setLoadingLists] = useState(false);
   const [estimatedCount, setEstimatedCount] = useState<number | null>(null);
   const [loadingCount, setLoadingCount] = useState(false);
   // The picked file's name, shown back to the user. The parsed rows
@@ -141,6 +147,34 @@ export function Step2SelectAudience({
     fetchFields();
   }, [audience.type]);
 
+  // Saved recipient lists (migration 070), loaded when that type is picked.
+  useEffect(() => {
+    if (audience.type !== 'list') return;
+    let cancelled = false;
+    async function fetchLists() {
+      setLoadingLists(true);
+      try {
+        const { data } = await createClient()
+          .from('recipient_lists')
+          .select('id, name, recipient_list_members(count)')
+          .order('name');
+        if (cancelled) return;
+        setRecipientLists(
+          (data ?? []).map((row) => {
+            const r = row as { id: string; name: string; recipient_list_members?: { count: number }[] };
+            return { id: r.id, name: r.name, member_count: r.recipient_list_members?.[0]?.count ?? 0 };
+          }),
+        );
+      } finally {
+        if (!cancelled) setLoadingLists(false);
+      }
+    }
+    fetchLists();
+    return () => {
+      cancelled = true;
+    };
+  }, [audience.type]);
+
   const estimateSeq = useRef(0);
   const fetchEstimatedCount = useCallback(async () => {
     const seq = ++estimateSeq.current;
@@ -152,6 +186,7 @@ export function Step2SelectAudience({
         tagIds: audience.tagIds,
         customField: audience.customField,
         csvContacts: audience.csvContacts,
+        listIds: audience.listIds,
         excludeTagIds: audience.excludeTagIds,
       });
     } catch {
@@ -165,6 +200,7 @@ export function Step2SelectAudience({
     audience.tagIds,
     audience.customField,
     audience.csvContacts,
+    audience.listIds,
     audience.excludeTagIds,
   ]);
 
@@ -213,6 +249,14 @@ export function Step2SelectAudience({
     onUpdate({ ...audience, tagIds: updated });
   }
 
+  function toggleList(listId: string) {
+    const current = audience.listIds ?? [];
+    const updated = current.includes(listId)
+      ? current.filter((id) => id !== listId)
+      : [...current, listId];
+    onUpdate({ ...audience, listIds: updated });
+  }
+
   function toggleExcludeTag(tagId: string) {
     const current = audience.excludeTagIds ?? [];
     const updated = current.includes(tagId)
@@ -238,7 +282,8 @@ export function Step2SelectAudience({
       audience.customField.value.length > 0) ||
     (audience.type === 'csv' &&
       audience.csvContacts &&
-      audience.csvContacts.length > 0);
+      audience.csvContacts.length > 0) ||
+    (audience.type === 'list' && audience.listIds && audience.listIds.length > 0);
 
   return (
     <div className="space-y-6">
@@ -269,6 +314,7 @@ export function Step2SelectAudience({
                       : undefined,
                   csvContacts:
                     option.type === 'csv' ? audience.csvContacts : undefined,
+                  listIds: option.type === 'list' ? audience.listIds : undefined,
                 })
               }
               className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all ${
@@ -423,6 +469,42 @@ export function Step2SelectAudience({
             onChange={handleCsvChange}
             className="hidden"
           />
+        </div>
+      )}
+
+      {audience.type === 'list' && (
+        <div className="rounded-xl border border-border bg-card/50 p-4">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <p className="text-sm font-medium text-foreground">{t('selectAudience.selectLists')}</p>
+            <Link href="/broadcasts/lists" className="text-xs text-primary hover:underline">
+              {t('selectAudience.manageLists')}
+            </Link>
+          </div>
+          {loadingLists ? (
+            <Loader2 className="h-5 w-5 animate-spin text-primary" />
+          ) : recipientLists.length === 0 ? (
+            <p className="text-xs text-muted-foreground">{t('selectAudience.noLists')}</p>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              {recipientLists.map((list) => {
+                const isSelected = audience.listIds?.includes(list.id);
+                return (
+                  <button
+                    key={list.id}
+                    onClick={() => toggleList(list.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all ${
+                      isSelected
+                        ? 'border-primary/30 bg-primary/10 text-primary'
+                        : 'border-border bg-muted text-muted-foreground hover:border-border'
+                    }`}
+                  >
+                    {list.name}
+                    <span className="tabular-nums opacity-70">{list.member_count.toLocaleString()}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
 

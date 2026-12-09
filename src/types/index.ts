@@ -423,6 +423,17 @@ export interface Deal {
 export type BroadcastStatus = 'draft' | 'scheduled' | 'sending' | 'sent' | 'failed';
 export type RecipientStatus = 'pending' | 'sent' | 'delivered' | 'read' | 'replied' | 'failed';
 
+/** Saved broadcast audience (migration 070). */
+export interface RecipientList {
+  id: string;
+  account_id: string;
+  name: string;
+  description: string;
+  created_by?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface Broadcast {
   id: string;
   user_id: string;

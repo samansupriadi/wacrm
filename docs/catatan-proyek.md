@@ -34,7 +34,12 @@ Terakhir diperbarui: 5 Desember 2026.
 | #8          | `scripts/deploy.sh`: update server satu perintah                                                                                                                      |
 
 Menu **Sosial** (sidebar → Pemasaran) berisi tab: Posting, Feed, Komentar,
-Balas otomatis, Analitik, Link bio. Migrasi terakhir: `069_social_feed_automation.sql`.
+Balas otomatis, Analitik, Link bio.
+
+**Daftar penerima** (Broadcast → Daftar penerima, `/broadcasts/lists`):
+kelompok kontak tersimpan (isi lewat tag, CSV, atau cari manual) yang bisa
+dipilih sebagai audiens di wizard broadcast. Migrasi terakhir:
+`070_recipient_lists.sql`.
 
 ## Server produksi
 

@@ -380,3 +380,50 @@ describe('countAudience', () => {
     expect(await countAudience(db, { type: 'csv' })).toBeNull();
   });
 });
+
+describe('recipient list audiences', () => {
+  function memberRows(contactRows: Row[], listId: string): Row[] {
+    return contactRows.map((c) => ({ list_id: listId, contact_id: c.id }));
+  }
+
+  it('resolves the union of several lists beyond the 1000-row cap, once per contact', async () => {
+    const all = contacts(2500);
+    const { db } = cappedPostgrest({
+      contacts: all,
+      recipient_list_members: [
+        ...memberRows(all.slice(0, 1800), 'list-a'),
+        ...memberRows(all.slice(1200, 2500), 'list-b'),
+      ],
+    });
+    const result = await resolveAudienceContacts(
+      db,
+      { type: 'list', listIds: ['list-a', 'list-b'] },
+      noCsv,
+    );
+    expect(result).toHaveLength(2500);
+    expect(new Set(result.map((c) => c.id)).size).toBe(2500);
+  });
+
+  it('applies the exclude-tags filter and counts the same audience', async () => {
+    const all = contacts(10);
+    const tables = {
+      contacts: all,
+      recipient_list_members: memberRows(all, 'list-a'),
+      contact_tags: tagRows(all.slice(0, 3), 'vip', 't'),
+    };
+    const audience: AudienceConfig = {
+      type: 'list',
+      listIds: ['list-a'],
+      excludeTagIds: ['vip'],
+    };
+    const { db } = cappedPostgrest(tables);
+    expect(await resolveAudienceContacts(db, audience, noCsv)).toHaveLength(7);
+    expect(await countAudience(cappedPostgrest(tables).db, audience)).toBe(7);
+  });
+
+  it('returns nothing or null when no list is picked', async () => {
+    const { db } = cappedPostgrest({ contacts: contacts(3) });
+    expect(await resolveAudienceContacts(db, { type: 'list', listIds: [] }, noCsv)).toEqual([]);
+    expect(await countAudience(db, { type: 'list' })).toBeNull();
+  });
+});

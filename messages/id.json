@@ -963,7 +963,8 @@
       },
       "errorLoad": "Gagal memuat broadcast",
       "broadcastInProgress": "Broadcast sedang berjalan",
-      "retry": "Coba lagi"
+      "retry": "Coba lagi",
+      "recipientLists": "Daftar penerima"
     },
     "status": {
       "draft": "Draf",
@@ -1063,7 +1064,8 @@
           "all": "Semua Kontak",
           "tags": "Filter berdasarkan Tag",
           "customField": "Kolom Kustom",
-          "csv": "Unggah CSV"
+          "csv": "Unggah CSV",
+          "list": "Daftar Penerima"
         },
         "allDesc": "Kirim ke semua {count} kontak di database Anda.",
         "allDescLoading": "Kirim ke semua kontak di database Anda.",
@@ -1094,7 +1096,11 @@
         "audienceSummary": "Ringkasan Audiens",
         "calculating": "Menghitung…",
         "estimatedRecipients": "perkiraan penerima",
-        "selectTypeForEstimate": "Pilih jenis audiens untuk melihat perkiraan."
+        "selectTypeForEstimate": "Pilih jenis audiens untuk melihat perkiraan.",
+        "listDesc": "Kirim ke satu atau beberapa daftar penerima tersimpan.",
+        "selectLists": "Pilih daftar penerima",
+        "manageLists": "Kelola daftar",
+        "noLists": "Belum ada daftar penerima. Buat di Broadcast → Daftar penerima."
       },
       "personalize": {
         "title": "Personalisasi Variabel",
@@ -1155,7 +1161,8 @@
         "estimatedReach": "Perkiraan Jangkauan",
         "language": "Bahasa",
         "confirmTitle": "Konfirmasi Broadcast",
-        "confirmDesc": "Anda akan mengirim broadcast ini ke <b>{count, number}</b> {count, plural, =1 {kontak} other {kontak}} menggunakan template <b>{template}</b>. Tindakan ini tidak dapat dibatalkan."
+        "confirmDesc": "Anda akan mengirim broadcast ini ke <b>{count, number}</b> {count, plural, =1 {kontak} other {kontak}} menggunakan template <b>{template}</b>. Tindakan ini tidak dapat dibatalkan.",
+        "audienceList": "{count, plural, =1 {# daftar penerima} other {# daftar penerima}}"
       }
     },
     "sending": {
@@ -1171,6 +1178,88 @@
       "apiRequestFailed": "Permintaan API broadcast gagal",
       "noPhoneOnContact": "Kontak tidak memiliki nomor telepon",
       "unknownError": "Error tidak diketahui"
+    }
+  },
+  "RecipientLists": {
+    "title": "Daftar penerima",
+    "subtitle": "Kelompok kontak tersimpan yang bisa dipakai ulang sebagai audiens broadcast.",
+    "backToBroadcasts": "Broadcast",
+    "newList": "Daftar baru",
+    "retry": "Coba lagi",
+    "emptyTitle": "Belum ada daftar penerima",
+    "emptyBody": "Buat daftar, isi kontak lewat tag, CSV, atau pencarian, lalu pilih sebagai audiens saat mengirim broadcast.",
+    "columnName": "Nama",
+    "columnMembers": "Kontak",
+    "columnUpdated": "Terakhir diubah",
+    "deleteList": "Hapus daftar",
+    "confirmDelete": "Hapus daftar “{name}”? Kontaknya sendiri tetap ada.",
+    "toastCreated": "Daftar penerima dibuat.",
+    "toastSaved": "Daftar penerima disimpan.",
+    "toastSaveFailed": "Gagal menyimpan daftar penerima.",
+    "toastDeleted": "Daftar penerima dihapus.",
+    "toastDeleteFailed": "Gagal menghapus daftar penerima.",
+    "form": {
+      "createTitle": "Daftar penerima baru",
+      "editTitle": "Edit daftar penerima",
+      "name": "Nama",
+      "namePlaceholder": "mis. Donatur Tetap Jakarta",
+      "description": "Deskripsi (opsional)",
+      "descriptionPlaceholder": "Siapa saja isinya dan untuk apa",
+      "cancel": "Batal",
+      "save": "Simpan",
+      "create": "Buat daftar"
+    },
+    "detail": {
+      "backToLists": "Daftar penerima",
+      "notFound": "Daftar penerima ini tidak ada atau sudah dihapus.",
+      "memberCount": "{count, plural, =1 {# kontak} other {# kontak}}",
+      "filtered": "hasil pencarian",
+      "edit": "Edit",
+      "sendBroadcast": "Kirim broadcast",
+      "addContacts": "Tambah kontak",
+      "searchPlaceholder": "Cari nama atau nomor",
+      "removeSelected": "Keluarkan {count} dari daftar",
+      "noMatches": "Tidak ada kontak di daftar ini yang cocok.",
+      "emptyTitle": "Daftar ini masih kosong",
+      "emptyBody": "Pakai Tambah kontak untuk mengisi lewat tag, CSV, atau pencarian.",
+      "selectPage": "Pilih semua di halaman ini",
+      "columnContact": "Kontak",
+      "columnPhone": "Nomor",
+      "columnAdded": "Ditambahkan",
+      "selectContact": "Pilih {name}",
+      "removeOne": "Keluarkan dari daftar",
+      "confirmRemove": "{count, plural, =1 {Keluarkan kontak ini dari daftar?} other {Keluarkan # kontak dari daftar?}} Kontaknya sendiri tetap ada.",
+      "toastRemoved": "{count, plural, =1 {# kontak dikeluarkan.} other {# kontak dikeluarkan.}}",
+      "toastRemoveFailed": "Gagal mengeluarkan kontak.",
+      "page": "Halaman {page} dari {total}",
+      "previous": "Halaman sebelumnya",
+      "next": "Halaman berikutnya"
+    },
+    "add": {
+      "title": "Tambah kontak",
+      "subtitle": "Kontak yang sudah ada di daftar tidak akan ditambahkan dua kali.",
+      "tabTags": "Dari tag",
+      "tabCsv": "CSV",
+      "tabSearch": "Cari",
+      "tagsHint": "Menambahkan semua kontak yang saat ini punya salah satu tag terpilih. Kontak yang diberi tag belakangan tidak otomatis masuk.",
+      "noTags": "Belum ada tag.",
+      "addFromTags": "Tambah kontak bertag",
+      "csvHint": "CSV dengan kolom phone (format internasional dengan +) dan kolom name opsional. Nomor yang belum ada di kontak akan dibuat.",
+      "pickCsv": "Pilih file CSV",
+      "csvRows": "{count, plural, =1 {# nomor ditemukan} other {# nomor ditemukan}}",
+      "addFromCsv": "Tambah dari CSV",
+      "searchPlaceholder": "Cari nama atau nomor",
+      "noResults": "Kontak tidak ditemukan.",
+      "addOne": "Tambah",
+      "addedOne": "Ditambahkan",
+      "nothingToAdd": "Tidak ada kontak untuk ditambahkan.",
+      "added": "{count, plural, =1 {# kontak ditambahkan.} other {# kontak ditambahkan.}}",
+      "addedWithSkipped": "{added} ditambahkan, {skipped} dilewati (bukan kontak akun ini).",
+      "failed": "Gagal menambahkan kontak.",
+      "notSignedIn": "Anda belum masuk.",
+      "csvMissingPhone": "CSV perlu kolom phone.",
+      "csvParseError": "File CSV tidak bisa dibaca.",
+      "csvInvalidPhones": "{count, plural, =1 {# baris dilewati: nomor harus diawali + dan kode negara.} other {# baris dilewati: nomor harus diawali + dan kode negara.}}"
     }
   },
   "Automations": {
@@ -3076,6 +3165,14 @@
       "missingCode": "Login Facebook belum selesai. Silakan coba lagi.",
       "missingIds": "Facebook tidak mengirimkan nomor WhatsApp. Selesaikan semua langkah di popup lalu coba lagi.",
       "exchangeFailed": "Facebook menolak proses login. Silakan coba lagi."
+    },
+    "recipientLists": {
+      "nameRequired": "Beri nama daftar.",
+      "nameTooLong": "Nama daftar maksimal 100 karakter.",
+      "descriptionTooLong": "Deskripsi maksimal 500 karakter.",
+      "contactIdsRequired": "Pilih minimal satu kontak.",
+      "tooManyContacts": "Terlalu banyak kontak dalam satu permintaan; kirim maksimal 1000 sekaligus.",
+      "nameTaken": "Daftar penerima dengan nama ini sudah ada."
     }
   },
   "Billing": {
