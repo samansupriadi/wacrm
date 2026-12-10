@@ -4,6 +4,10 @@ import {
   applyInboxFilter,
   isAwaitingReply,
   isWindowClosing,
+  latestTimestamp,
+  needsTemplateFollowUp,
+  sessionWindow,
+  splitDuration,
   parseInboxFilter,
 } from "./inbox-filters";
 
@@ -27,6 +31,7 @@ describe("parseInboxFilter", () => {
   it("accepts every known filter and falls back to all", () => {
     expect(parseInboxFilter("waiting")).toBe("waiting");
     expect(parseInboxFilter("expiring")).toBe("expiring");
+    expect(parseInboxFilter("expired")).toBe("expired");
     expect(parseInboxFilter("bogus")).toBe("all");
     expect(parseInboxFilter(null)).toBe("all");
   });
@@ -91,5 +96,79 @@ describe("applyInboxFilter", () => {
     const before = list.map((c) => c.id);
     applyInboxFilter(list, "waiting", NOW);
     expect(list.map((c) => c.id)).toEqual(before);
+  });
+});
+
+describe("sessionWindow", () => {
+  it("is open with more than 2 h left", () => {
+    const w = sessionWindow(ago(10 * 60), NOW);
+    expect(w.state).toBe("open");
+    expect(w.msLeft).toBe(14 * 60 * 60_000);
+    expect(w.closesAt).toBe(NOW + 14 * 60 * 60_000);
+  });
+
+  it("is expiring in the last 2 h, inclusive", () => {
+    expect(sessionWindow(ago(22 * 60), NOW).state).toBe("expiring");
+    expect(sessionWindow(ago(23 * 60 + 59), NOW).state).toBe("expiring");
+    expect(sessionWindow(ago(22 * 60 - 1), NOW).state).toBe("open");
+  });
+
+  it("is expired at exactly 24 h and beyond", () => {
+    expect(sessionWindow(ago(24 * 60), NOW)).toMatchObject({ state: "expired", msLeft: 0 });
+    expect(sessionWindow(ago(30 * 60), NOW).state).toBe("expired");
+  });
+
+  it("treats a missing or invalid timestamp as expired with no close time", () => {
+    expect(sessionWindow(null, NOW)).toEqual({ state: "expired", closesAt: null, msLeft: 0 });
+    expect(sessionWindow(undefined, NOW).closesAt).toBeNull();
+    expect(sessionWindow("not-a-date", NOW).state).toBe("expired");
+  });
+});
+
+describe("latestTimestamp", () => {
+  it("picks the latest valid value", () => {
+    expect(latestTimestamp(ago(30), ago(10), null)).toBe(ago(10));
+    expect(latestTimestamp(undefined, ago(5))).toBe(ago(5));
+  });
+
+  it("compares instants, not strings, and returns null when empty", () => {
+    expect(latestTimestamp("2026-10-16T12:00:00+07:00", "2026-10-16T06:00:00Z")).toBe(
+      "2026-10-16T06:00:00Z",
+    );
+    expect(latestTimestamp(null, undefined, "bad")).toBeNull();
+  });
+});
+
+describe("splitDuration", () => {
+  it("splits into whole hours and leftover minutes", () => {
+    expect(splitDuration(80 * 60_000 + 59_000)).toEqual({ hours: 1, minutes: 20 });
+    expect(splitDuration(0)).toEqual({ hours: 0, minutes: 0 });
+    expect(splitDuration(-5)).toEqual({ hours: 0, minutes: 0 });
+  });
+});
+
+describe("needsTemplateFollowUp", () => {
+  it("flags open chats whose customer window has closed", () => {
+    expect(needsTemplateFollowUp(conv("a", { last_inbound_at: ago(25 * 60) }), NOW)).toBe(true);
+    expect(
+      needsTemplateFollowUp(conv("b", { last_inbound_at: ago(25 * 60), last_reply_at: ago(60) }), NOW),
+    ).toBe(true);
+  });
+
+  it("skips live windows, closed chats, and chats the customer never wrote in", () => {
+    expect(needsTemplateFollowUp(conv("a", { last_inbound_at: ago(60) }), NOW)).toBe(false);
+    expect(
+      needsTemplateFollowUp(conv("b", { status: "closed", last_inbound_at: ago(30 * 60) }), NOW),
+    ).toBe(false);
+    expect(needsTemplateFollowUp(conv("c"), NOW)).toBe(false);
+  });
+
+  it("backs the expired filter, newest inbound first", () => {
+    const list = [
+      conv("older", { last_inbound_at: ago(48 * 60) }),
+      conv("live", { last_inbound_at: ago(60) }),
+      conv("newer", { last_inbound_at: ago(26 * 60) }),
+    ];
+    expect(applyInboxFilter(list, "expired", NOW).map((c) => c.id)).toEqual(["newer", "older"]);
   });
 });

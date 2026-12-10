@@ -11,7 +11,7 @@ export interface CustomFieldFilter {
   value: string;
 }
 
-export type AudienceType = 'all' | 'tags' | 'custom_field' | 'csv';
+export type AudienceType = 'all' | 'tags' | 'custom_field' | 'csv' | 'list';
 
 export interface CsvAudienceRow {
   phone: string;
@@ -23,6 +23,8 @@ export interface AudienceConfig {
   tagIds?: string[];
   customField?: CustomFieldFilter;
   csvContacts?: CsvAudienceRow[];
+  /** Saved recipient lists (migration 070); a contact in several counts once. */
+  listIds?: string[];
   excludeTagIds?: string[];
 }
 
@@ -48,6 +50,26 @@ export function fetchTaggedContactIds(
           .select('contact_id')
           .in('tag_id', slice)
           .order('id')
+          .range(from, to),
+    );
+    return new Set(rows.map((row) => row.contact_id));
+  });
+}
+
+export function fetchListContactIds(
+  db: SupabaseClient,
+  listIds: readonly string[],
+): Promise<Set<string>> {
+  return withContext('recipient list members', async () => {
+    const rows = await fetchAllInChunks<{ contact_id: string }, string>(
+      listIds,
+      (slice, from, to) =>
+        db
+          .from('recipient_list_members')
+          .select('contact_id')
+          .in('list_id', slice)
+          .order('list_id')
+          .order('contact_id')
           .range(from, to),
     );
     return new Set(rows.map((row) => row.contact_id));
@@ -118,6 +140,9 @@ async function fetchAudienceContactIds(
   }
   if (audience.type === 'custom_field' && hasCustomFieldFilter(audience)) {
     return fetchCustomFieldContactIds(db, audience.customField);
+  }
+  if (audience.type === 'list' && audience.listIds && audience.listIds.length > 0) {
+    return fetchListContactIds(db, audience.listIds);
   }
   return null;
 }

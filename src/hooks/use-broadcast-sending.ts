@@ -11,7 +11,7 @@ import {
   resolveAudienceContacts,
   type AudienceConfig,
 } from '@/lib/broadcast-audience';
-import { normalizeKey } from '@/lib/contacts/dedupe';
+import { upsertCsvContacts } from '@/lib/contacts/upsert-csv-contacts';
 import {
   acquireWizardDeliveryLease,
   renewWizardDeliveryLease,
@@ -188,25 +188,16 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
   async function resolveAudience(audience: AudienceConfig): Promise<Contact[]> {
     const supabase = createClient();
     return resolveAudienceContacts(supabase, audience, (rows) =>
-      upsertCsvContacts(supabase, rows),
+      resolveCsvContacts(supabase, rows),
     );
   }
 
   /**
    * CSV uploads arrive as raw phone/name pairs, not DB rows. Before we
    * can insert broadcast_recipients (whose contact_id FKs contacts.id),
-   * we need real contacts.id UUIDs. So: look up each CSV phone in the
-   * caller's contacts table; insert any that don't exist; return the
-   * resolved set.
-   *
-   * Pre-existing implementation synthesized `csv-N` strings as
-   * contact_id, which failed the UUID cast on insert — every CSV
-   * broadcast silently created zero recipients.
-   *
-   * Matching is on the normalized number throughout, so it agrees with
-   * the account-wide unique index rather than colliding with it.
+   * we need real contacts.id UUIDs — see `upsertCsvContacts`.
    */
-  async function upsertCsvContacts(
+  async function resolveCsvContacts(
     supabase: ReturnType<typeof createClient>,
     csvRows: { phone: string; name?: string }[],
   ): Promise<Contact[]> {
@@ -223,78 +214,12 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
       throw new Error(t('notLinkedToAccount'));
     }
 
-    // De-duplicate within the CSV on the NORMALIZED number — the same
-    // key the DB's UNIQUE (account_id, phone_normalized) index uses
-    // (migration 022). Keyed on the raw string instead, "+1 555-0100"
-    // and "15550100" survived as two rows and the insert below died on
-    // a 23505, failing the whole broadcast.
-    const uniqueByKey = new Map<string, { phone: string; name?: string }>();
-    for (const row of csvRows) {
-      const key = normalizeKey(row.phone);
-      if (key && !uniqueByKey.has(key)) uniqueByKey.set(key, row);
-    }
-    const keys = [...uniqueByKey.keys()];
-
-    // Single round-trip lookup of the contacts already in this ACCOUNT.
-    // Scoping to `user_id` missed rows a teammate created on a shared
-    // account, so those numbers looked new and their inserts collided
-    // with the account-wide unique index.
-    let existing: Contact[];
-    try {
-      existing = await fetchAllInChunks<Contact, string>(
-        keys,
-        (slice, from, to) =>
-          supabase
-            .from('contacts')
-            .select('*')
-            .eq('account_id', accountId)
-            .in('phone_normalized', slice)
-            .order('id')
-            .range(from, to),
-      );
-    } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      throw new Error(t('lookupCsvContactsFailed', { error: message }));
-    }
-
-    const byKey = new Map<string, Contact>();
-    for (const c of existing) {
-      const key = normalizeKey(c.phone ?? '');
-      if (key) byKey.set(key, c);
-    }
-
-    // Insert only missing contacts, in one batch per 200 rows (PostgREST
-    // has a default payload cap — 200 keeps individual requests small).
-    const missing = keys
-      .filter((k) => !byKey.has(k))
-      .map((k) => uniqueByKey.get(k)!)
-      .map((row) => ({
-        user_id: user.id,
-        account_id: accountId,
-        phone: row.phone,
-        name: row.name ?? null,
-      }));
-
-    const INSERT_CHUNK = 200;
-    for (let i = 0; i < missing.length; i += INSERT_CHUNK) {
-      const chunk = missing.slice(i, i + INSERT_CHUNK);
-      const { data: inserted, error: insertErr } = await supabase
-        .from('contacts')
-        .insert(chunk)
-        .select();
-      if (insertErr) {
-        throw new Error(t('createCsvContactsFailed', { error: insertErr.message }));
-      }
-      for (const c of (inserted ?? []) as Contact[]) {
-        const key = normalizeKey(c.phone ?? '');
-        if (key) byKey.set(key, c);
-      }
-    }
-
-    // Preserve input order so analytics roughly matches the CSV order.
-    return keys
-      .map((k) => byKey.get(k))
-      .filter((c): c is Contact => Boolean(c));
+    return upsertCsvContacts(supabase, csvRows, {
+      userId: user.id,
+      accountId,
+      lookupFailed: (error) => t('lookupCsvContactsFailed', { error }),
+      createFailed: (error) => t('createCsvContactsFailed', { error }),
+    });
   }
 
   async function createAndSendBroadcast(payload: BroadcastPayload): Promise<BroadcastSendOutcome> {
@@ -343,6 +268,7 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
             type: payload.audience.type,
             tagIds: payload.audience.tagIds,
             customField: payload.audience.customField,
+            listIds: payload.audience.listIds,
             excludeTagIds: payload.audience.excludeTagIds,
           },
           status: 'sending',

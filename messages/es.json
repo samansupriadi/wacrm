@@ -395,7 +395,13 @@
         "whatsapp": "WhatsApp user",
         "instagram": "Instagram user",
         "messenger": "Messenger user"
-      }
+      },
+      "filterExpired": "Sesión expirada (solo plantilla)",
+      "sessionLeftHm": "{hours}h {minutes}m",
+      "sessionLeftM": "{minutes}m",
+      "sessionExpired": "Expirada",
+      "sessionExpiringTitle": "La ventana de respuesta de 24 horas cierra pronto",
+      "sessionExpiredTitle": "La ventana de 24 horas está cerrada. Haz seguimiento con una plantilla."
     },
     "messageThread": {
       "backToConversations": "Volver a las conversaciones",
@@ -444,7 +450,8 @@
       "expired": "Expirada",
       "xhRemaining": "{hours}h restantes",
       "xmRemaining": "{minutes}min restantes",
-      "noCustomerMessages": "Sin mensajes del cliente"
+      "noCustomerMessages": "Sin mensajes del cliente",
+      "badgeTitle": "Ventana de respuesta de 24 horas, desde el último mensaje del cliente"
     },
     "composer": {
       "draftHint": "Toca ✨ para redactar una respuesta con IA; puedes editarla antes de enviarla",
@@ -492,7 +499,11 @@
       "uploadFailed": "Falló la carga.",
       "fromLibrary": "From media library",
       "sessionExpiredHintSocial": "More than 24 hours since the customer's last message — Instagram and Messenger only allow replies within 24 hours.",
-      "sessionExpiredPlaceholderSocial": "Window closed — wait for the customer to message again"
+      "sessionExpiredPlaceholderSocial": "Window closed — wait for the customer to message again",
+      "sessionExpiredTitle": "La sesión de 24 horas terminó",
+      "followUpWithTemplate": "Seguimiento con plantilla",
+      "sessionExpiringHint": "La sesión termina pronto ({remaining}). Después solo podrás hacer seguimiento con una plantilla.",
+      "sessionExpiringHintSocial": "La ventana de respuesta cierra pronto ({remaining})."
     },
     "bubble": {
       "photo": "Foto",
@@ -952,7 +963,8 @@
       },
       "errorLoad": "Error al cargar las difusiones",
       "broadcastInProgress": "Difusión en curso",
-      "retry": "Reintentar"
+      "retry": "Reintentar",
+      "recipientLists": "Recipient lists"
     },
     "status": {
       "draft": "Borrador",
@@ -1052,7 +1064,8 @@
           "all": "Todos los contactos",
           "tags": "Filtrar por etiquetas",
           "customField": "Campo personalizado",
-          "csv": "Subir CSV"
+          "csv": "Subir CSV",
+          "list": "Recipient List"
         },
         "allDesc": "Enviar a los {count} contactos de tu base de datos.",
         "allDescLoading": "Enviar a todos los contactos de tu base de datos.",
@@ -1083,7 +1096,11 @@
         "audienceSummary": "Resumen de la audiencia",
         "calculating": "Calculando…",
         "estimatedRecipients": "destinatarios estimados",
-        "selectTypeForEstimate": "Selecciona un tipo de audiencia para ver la estimación."
+        "selectTypeForEstimate": "Selecciona un tipo de audiencia para ver la estimación.",
+        "listDesc": "Send to one or more saved recipient lists.",
+        "selectLists": "Select recipient lists",
+        "manageLists": "Manage lists",
+        "noLists": "No recipient lists yet. Create one under Broadcasts → Recipient lists."
       },
       "personalize": {
         "title": "Personalizar variables",
@@ -1144,7 +1161,8 @@
         "estimatedReach": "Alcance estimado",
         "language": "Idioma",
         "confirmTitle": "Confirmar difusión",
-        "confirmDesc": "Estás a punto de enviar esta difusión a <b>{count, number}</b> {count, plural, =1 {contacto} other {contactos}} con la plantilla <b>{template}</b>. Esta acción no se puede deshacer."
+        "confirmDesc": "Estás a punto de enviar esta difusión a <b>{count, number}</b> {count, plural, =1 {contacto} other {contactos}} con la plantilla <b>{template}</b>. Esta acción no se puede deshacer.",
+        "audienceList": "{count, plural, =1 {# recipient list} other {# recipient lists}}"
       }
     },
     "sending": {
@@ -1160,6 +1178,88 @@
       "apiRequestFailed": "Falló la solicitud a la API de difusión",
       "noPhoneOnContact": "El contacto no tiene número de teléfono",
       "unknownError": "Error desconocido"
+    }
+  },
+  "RecipientLists": {
+    "title": "Recipient lists",
+    "subtitle": "Saved groups of contacts you can reuse as a broadcast audience.",
+    "backToBroadcasts": "Broadcasts",
+    "newList": "New list",
+    "retry": "Try again",
+    "emptyTitle": "No recipient lists yet",
+    "emptyBody": "Create a list, add contacts by tag, CSV or search, then pick it as the audience when you send a broadcast.",
+    "columnName": "Name",
+    "columnMembers": "Contacts",
+    "columnUpdated": "Last updated",
+    "deleteList": "Delete list",
+    "confirmDelete": "Delete the list “{name}”? The contacts themselves are kept.",
+    "toastCreated": "Recipient list created.",
+    "toastSaved": "Recipient list saved.",
+    "toastSaveFailed": "Couldn't save the recipient list.",
+    "toastDeleted": "Recipient list deleted.",
+    "toastDeleteFailed": "Couldn't delete the recipient list.",
+    "form": {
+      "createTitle": "New recipient list",
+      "editTitle": "Edit recipient list",
+      "name": "Name",
+      "namePlaceholder": "e.g. Regular donors Jakarta",
+      "description": "Description (optional)",
+      "descriptionPlaceholder": "Who is in this list and what it is for",
+      "cancel": "Cancel",
+      "save": "Save",
+      "create": "Create list"
+    },
+    "detail": {
+      "backToLists": "Recipient lists",
+      "notFound": "This recipient list doesn't exist or was deleted.",
+      "memberCount": "{count, plural, =1 {# contact} other {# contacts}}",
+      "filtered": "filtered",
+      "edit": "Edit",
+      "sendBroadcast": "Send broadcast",
+      "addContacts": "Add contacts",
+      "searchPlaceholder": "Search name or phone",
+      "removeSelected": "Remove {count} from list",
+      "noMatches": "No contacts in this list match your search.",
+      "emptyTitle": "This list is empty",
+      "emptyBody": "Use Add contacts to fill it by tag, CSV or search.",
+      "selectPage": "Select all on this page",
+      "columnContact": "Contact",
+      "columnPhone": "Phone",
+      "columnAdded": "Added",
+      "selectContact": "Select {name}",
+      "removeOne": "Remove from list",
+      "confirmRemove": "{count, plural, =1 {Remove this contact from the list?} other {Remove # contacts from the list?}} The contacts themselves are kept.",
+      "toastRemoved": "{count, plural, =1 {# contact removed.} other {# contacts removed.}}",
+      "toastRemoveFailed": "Couldn't remove the contacts.",
+      "page": "Page {page} of {total}",
+      "previous": "Previous page",
+      "next": "Next page"
+    },
+    "add": {
+      "title": "Add contacts",
+      "subtitle": "Contacts already in the list are not added twice.",
+      "tabTags": "By tag",
+      "tabCsv": "CSV",
+      "tabSearch": "Search",
+      "tagsHint": "Adds every contact that has any of the selected tags right now. Contacts tagged later are not added automatically.",
+      "noTags": "No tags yet.",
+      "addFromTags": "Add tagged contacts",
+      "csvHint": "CSV with a phone column (international format with +) and an optional name column. Numbers not in your contacts yet are created.",
+      "pickCsv": "Choose a CSV file",
+      "csvRows": "{count, plural, =1 {# number found} other {# numbers found}}",
+      "addFromCsv": "Add from CSV",
+      "searchPlaceholder": "Search name or phone",
+      "noResults": "No contacts found.",
+      "addOne": "Add",
+      "addedOne": "Added",
+      "nothingToAdd": "No contacts to add.",
+      "added": "{count, plural, =1 {# contact added.} other {# contacts added.}}",
+      "addedWithSkipped": "{added} added, {skipped} skipped (not in your contacts).",
+      "failed": "Couldn't add the contacts.",
+      "notSignedIn": "You are not signed in.",
+      "csvMissingPhone": "The CSV needs a phone column.",
+      "csvParseError": "Couldn't read the CSV file.",
+      "csvInvalidPhones": "{count, plural, =1 {# row skipped: phone must start with + and a country code.} other {# rows skipped: phone must start with + and a country code.}}"
     }
   },
   "Automations": {
@@ -3065,6 +3165,14 @@
       "missingCode": "The Facebook sign-in did not complete. Please try again.",
       "missingIds": "Facebook did not return a WhatsApp number. Finish every step in the popup and try again.",
       "exchangeFailed": "Facebook rejected the sign-in. Please try again."
+    },
+    "recipientLists": {
+      "nameRequired": "Give the list a name.",
+      "nameTooLong": "The list name can be at most 100 characters.",
+      "descriptionTooLong": "The description can be at most 500 characters.",
+      "contactIdsRequired": "Pick at least one contact.",
+      "tooManyContacts": "Too many contacts in one request; send at most 1000 at a time.",
+      "nameTaken": "A recipient list with this name already exists."
     }
   },
   "Billing": {
