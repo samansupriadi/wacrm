@@ -32,6 +32,7 @@ import {
   Workflow,
   X,
   Zap,
+  BarChart3,
 } from "lucide-react";
 import type { AccountRole } from "@/lib/auth/roles";
 
@@ -106,6 +107,7 @@ const navGroups: { labelKey: string; items: NavItem[] }[] = [
       { href: "/dashboard", labelKey: "dashboard", icon: LayoutDashboard },
       { href: "/inbox", labelKey: "inbox", icon: MessageSquare },
       { href: "/notifications", labelKey: "notifications", icon: Bell },
+      { href: "/reports", labelKey: "reports", icon: BarChart3 },
     ],
   },
   {

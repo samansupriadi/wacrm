@@ -180,6 +180,8 @@ export interface Conversation {
   status: ConversationStatus;
   /** Messaging channel (migration 066). Absent on rows fetched before it. */
   channel?: "whatsapp" | "instagram" | "messenger";
+  /** Division the conversation is routed to (migration 075). */
+  division_id?: string | null;
   assigned_agent_id?: string;
   last_message_text?: string;
   last_message_at?: string;
@@ -729,4 +731,12 @@ export interface QuickReply {
   interactive_payload?: InteractiveMessagePayload | null;
   created_at: string;
   updated_at: string;
+}
+
+/** Team inside an account (migration 075). */
+export interface Division {
+  id: string;
+  name: string;
+  /** Agents and viewers in this division see contact numbers masked. */
+  mask_contacts: boolean;
 }

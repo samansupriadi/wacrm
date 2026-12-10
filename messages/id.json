@@ -51,7 +51,8 @@
     },
     "affiliate": "Afiliasi",
     "media": "Media",
-    "social": "Posting Sosmed"
+    "social": "Posting Sosmed",
+    "reports": "Laporan"
   },
   "Header": {
     "dashboard": "Dasbor",
@@ -73,7 +74,8 @@
     "help": "Bantuan",
     "affiliate": "Program afiliasi",
     "media": "Pustaka media",
-    "social": "Posting Sosmed"
+    "social": "Posting Sosmed",
+    "reports": "Laporan"
   },
   "ModeToggle": {
     "switchMode": "Beralih ke mode {mode}"
@@ -401,7 +403,10 @@
       "sessionLeftM": "{minutes}m",
       "sessionExpired": "Kedaluwarsa",
       "sessionExpiringTitle": "Jendela balasan 24 jam segera ditutup",
-      "sessionExpiredTitle": "Jendela balasan 24 jam sudah ditutup. Follow up hanya bisa dengan template."
+      "sessionExpiredTitle": "Jendela balasan 24 jam sudah ditutup. Follow up hanya bisa dengan template.",
+      "division": "Divisi",
+      "allDivisions": "Semua divisi",
+      "noDivision": "Tanpa divisi"
     },
     "messageThread": {
       "backToConversations": "Kembali ke percakapan",
@@ -600,6 +605,12 @@
       "resumed": "AI dilanjutkan.",
       "updateError": "Tidak dapat memperbarui asisten AI.",
       "networkError": "Tidak dapat menghubungi server."
+    },
+    "divisions": {
+      "label": "Divisi",
+      "none": "Tanpa divisi",
+      "clear": "Hapus dari divisi",
+      "updateFailed": "Gagal memindahkan percakapan ke divisi."
     }
   },
   "Contacts": {
@@ -2144,7 +2155,8 @@
       "members": "Anggota tim",
       "api": "API key",
       "billing": "Paket & tagihan",
-      "channels": "Instagram & Messenger"
+      "channels": "Instagram & Messenger",
+      "divisions": "Divisi"
     },
     "groups": {
       "account": "Akun",
@@ -2337,7 +2349,25 @@
       "saving": "Menyimpan...",
       "saveFailed": "Tidak dapat menyimpan target waktu balasan",
       "saveSuccess": "Target waktu balasan diperbarui",
-      "loadFailed": "Tidak dapat memuat target waktu balasan"
+      "loadFailed": "Tidak dapat memuat target waktu balasan",
+      "autoResolve": {
+        "title": "Selesaikan otomatis & survei CSAT",
+        "description": "Tutup percakapan yang tidak dibalas pelanggan, lalu minta penilaian 1–5.",
+        "loadFailed": "Gagal memuat pengaturan.",
+        "autoResolve": "Selesaikan percakapan idle",
+        "autoResolveHint": "Percakapan ditutup bila balasan terakhir dari tim dan pelanggan diam selama durasi di bawah.",
+        "idleMinutes": "Durasi idle (menit)",
+        "idleHint": "15 menit sampai 10080 menit (7 hari). Default 1440 (24 jam).",
+        "idleInvalid": "Masukkan angka bulat 15–10080.",
+        "csat": "Kirim survei CSAT",
+        "csatHint": "Dikirim setelah percakapan diselesaikan, selama jendela 24 jam WhatsApp masih terbuka. Jawaban pelanggan tidak membuka ulang percakapan.",
+        "question": "Pertanyaan survei",
+        "questionPlaceholder": "Terima kasih sudah menghubungi kami. Seberapa puas Anda dengan layanan kami?",
+        "save": "Simpan",
+        "saveSuccess": "Pengaturan disimpan.",
+        "saveFailed": "Gagal menyimpan pengaturan.",
+        "adminOnly": "Hanya admin yang dapat mengubah pengaturan ini."
+      }
     },
     "aiConfig": {
       "title": "Pengaturan agen",
@@ -2381,7 +2411,9 @@
       "providerOpenAiCompatible": "API kompatibel OpenAI",
       "baseUrl": "Base URL",
       "baseUrlHint": "Base URL untuk API yang kompatibel dengan OpenAI, misalnya https://api.groq.com/openai/v1. /chat/completions ditambahkan secara otomatis kecuali Anda menyertakan path tersebut sendiri.",
-      "missingBaseUrl": "Masukkan Base URL untuk API yang kompatibel dengan OpenAI."
+      "missingBaseUrl": "Masukkan Base URL untuk API yang kompatibel dengan OpenAI.",
+      "handoffOnLimit": "Serahkan ke manusia saat batas tercapai",
+      "handoffOnLimitDesc": "Saat AI sudah membalas sebanyak batas di atas dan pelanggan menulis lagi, percakapan diserahkan ke agen (dengan catatan ringkas) alih-alih AI diam."
     },
     "aiKnowledge": {
       "loadFailed": "Gagal memuat basis pengetahuan",
@@ -2433,6 +2465,26 @@
       "textPlaceholder": "Teks pesan yang akan disisipkan",
       "cancel": "Batal",
       "save": "Simpan"
+    },
+    "divisions": {
+      "title": "Divisi",
+      "description": "Kelompokkan agen per tim, arahkan percakapan ke divisi, dan samarkan nomor kontak untuk divisi tertentu.",
+      "maskingNote": "Penyamaran nomor berlaku di tampilan aplikasi (inbox, kontak, laporan, dan ekspor) untuk agen dan viewer di divisi yang disamarkan. Ini bukan batas akses data: anggota yang memakai API atau alat developer browser masih dapat membaca nomor asli. Admin dan owner selalu melihat nomor lengkap.",
+      "namePlaceholder": "Nama divisi, mis. Sales",
+      "mask": "Samarkan nomor kontak",
+      "create": "Tambah divisi",
+      "created": "Divisi ditambahkan.",
+      "saved": "Divisi disimpan.",
+      "deleted": "Divisi dihapus.",
+      "membersSaved": "Anggota divisi disimpan.",
+      "saveFailed": "Gagal menyimpan divisi.",
+      "loadFailed": "Gagal memuat divisi.",
+      "empty": "Belum ada divisi.",
+      "maskedBadge": "Nomor disamarkan",
+      "memberCount": "{count, plural, =0 {belum ada anggota} other {# anggota}}",
+      "delete": "Hapus divisi {name}",
+      "deleteConfirm": "Hapus divisi {name}? Percakapan di divisi ini tetap ada, hanya divisinya dikosongkan.",
+      "unnamed": "Tanpa nama"
     }
   },
   "SignupPage": {
@@ -2576,6 +2628,53 @@
       "byModel": "Per model",
       "modelCalls": "{tokens} token · {count, plural, =1 {# panggilan} other {# panggilan}}",
       "partialWindow": "Menampilkan sebagian periode — penggunaan cukup tinggi sehingga hanya catatan terbaru yang dirangkum di sini."
+    },
+    "tabQuality": "Kualitas",
+    "quality": {
+      "unanswered": {
+        "title": "Pertanyaan tak terjawab",
+        "description": "Pertanyaan terakhir pelanggan setiap kali AI menyerahkan percakapan ke manusia.",
+        "showResolved": "Tampilkan yang sudah ditangani",
+        "loadFailed": "Gagal memuat pertanyaan.",
+        "updateFailed": "Gagal memperbarui pertanyaan.",
+        "empty": "Tidak ada pertanyaan yang menunggu. AI menjawab semuanya atau belum ada handover.",
+        "emptyResolved": "Belum ada pertanyaan yang ditandai selesai.",
+        "reason": {
+          "no_answer": "AI tidak bisa menjawab",
+          "limit": "Batas balasan tercapai"
+        },
+        "openConversation": "Buka percakapan",
+        "resolve": "Tandai selesai",
+        "reopen": "Buka lagi",
+        "hint": "Tambahkan jawabannya ke Knowledge Base di tab Pengaturan, lalu tandai selesai."
+      },
+      "tests": {
+        "title": "Test case",
+        "description": "Uji agen dengan pertanyaan tersimpan tanpa mengirim pesan WhatsApp.",
+        "loadFailed": "Gagal memuat test case.",
+        "saveFailed": "Gagal menyimpan test case.",
+        "runFailed": "Gagal menjalankan test.",
+        "runAll": "Jalankan semua",
+        "run": "Jalankan",
+        "delete": "Hapus",
+        "deleteConfirm": "Hapus test case ini?",
+        "summary": "{passed} dari {total} test lulus pada percobaan terakhir.",
+        "question": "Pertanyaan pelanggan",
+        "questionPlaceholder": "Mis. Jam berapa toko buka hari Sabtu?",
+        "keywords": "Kata kunci yang wajib ada di jawaban",
+        "keywordsPlaceholder": "Pisahkan dengan koma, mis. 08.00, Sabtu",
+        "expectHandoff": "Harus diserahkan ke manusia",
+        "add": "Tambah",
+        "empty": "Belum ada test case.",
+        "notRun": "Belum dijalankan",
+        "passed": "Lulus",
+        "failed": "Gagal",
+        "expectsHandoff": "Diharapkan: diserahkan ke manusia",
+        "expectsKeywords": "Diharapkan memuat: {keywords}",
+        "expectsAnswer": "Diharapkan: AI menjawab",
+        "handedOff": "AI menyerahkan ke manusia.",
+        "hint": "Maksimal {max} test case. Setiap test memanggil penyedia AI memakai API key Anda."
+      }
     }
   },
   "Interactive": {
@@ -3173,6 +3272,20 @@
       "contactIdsRequired": "Pilih minimal satu kontak.",
       "tooManyContacts": "Terlalu banyak kontak dalam satu permintaan; kirim maksimal 1000 sekaligus.",
       "nameTaken": "Daftar penerima dengan nama ini sudah ada."
+    },
+    "divisions": {
+      "nameRequired": "Nama divisi wajib diisi.",
+      "nameTooLong": "Nama divisi maksimal 80 karakter.",
+      "nameTaken": "Sudah ada divisi dengan nama ini.",
+      "invalidMembers": "Daftar anggota tidak valid atau berisi pengguna di luar akun ini."
+    },
+    "aiTestCases": {
+      "invalid_body": "Isi permintaan tidak valid.",
+      "question_required": "Pertanyaan wajib diisi.",
+      "question_too_long": "Pertanyaan maksimal 2000 karakter.",
+      "too_many_keywords": "Maksimal 10 kata kunci.",
+      "keyword_too_long": "Setiap kata kunci maksimal 100 karakter.",
+      "limit": "Maksimal {max} test case per akun."
     }
   },
   "Billing": {
@@ -4146,5 +4259,259 @@
         "notFound": "Aturan tidak ditemukan."
       }
     }
+  },
+  "Reports": {
+    "title": "Laporan",
+    "subtitle": "Kinerja campaign, layanan, dan kepuasan pelanggan.",
+    "period": "Periode",
+    "lastDays": "{days} hari",
+    "tabs": {
+      "campaigns": "Campaign & biaya",
+      "sla": "SLA & agen",
+      "csat": "CSAT",
+      "exports": "Ekspor"
+    },
+    "campaigns": {
+      "loadFailed": "Gagal memuat laporan campaign.",
+      "editRates": "Tarif pesan",
+      "exportCsv": "Ekspor CSV",
+      "kpi": {
+        "messages": "Pesan campaign",
+        "campaigns": "{count, plural, =1 {# campaign} other {# campaign}}",
+        "delivered": "Terkirim",
+        "read": "Dibaca",
+        "replied": "Dibalas",
+        "failed": "Gagal",
+        "cost": "Biaya",
+        "estimate": "Perkiraan"
+      },
+      "perMessage": "{rate} / pesan",
+      "deliveredCount": "{count, plural, =1 {# pesan terkirim} other {# pesan terkirim}}",
+      "unknownNote": "{count, plural, =1 {# pesan} other {# pesan}} memakai template yang sudah tidak ada di daftar; dihitung dengan tarif Marketing.",
+      "unknownCategory": "Tidak diketahui",
+      "empty": "Belum ada campaign pada periode ini.",
+      "disclaimer": "Biaya adalah perkiraan: jumlah pesan terkirim × tarif kategori template. Tagihan sebenarnya mengikuti invoice Meta atau BSP Anda.",
+      "csv": {
+        "date": "Tanggal",
+        "campaign": "Campaign",
+        "template": "Template",
+        "category": "Kategori",
+        "recipients": "Penerima",
+        "sent": "Dikirim",
+        "delivered": "Terkirim",
+        "read": "Dibaca",
+        "replied": "Dibalas",
+        "failed": "Gagal",
+        "ratePerMessage": "Tarif per pesan ({currency})",
+        "cost": "Biaya ({currency})"
+      },
+      "rates": {
+        "title": "Tarif pesan WhatsApp",
+        "description": "Dipakai untuk menghitung perkiraan biaya campaign per pesan terkirim.",
+        "currency": "Mata uang",
+        "category": {
+          "Marketing": "Marketing",
+          "Utility": "Utility",
+          "Authentication": "Authentication"
+        },
+        "hint": "Default: tarif Meta untuk Indonesia. Sesuaikan dengan tarif BSP Anda.",
+        "cancel": "Batal",
+        "save": "Simpan",
+        "saved": "Tarif disimpan.",
+        "saveFailed": "Gagal menyimpan tarif."
+      }
+    },
+    "duration": {
+      "dh": "{days}h {hours}j",
+      "hm": "{hours}j {minutes}m",
+      "ms": "{minutes}m {seconds}d"
+    },
+    "sla": {
+      "loadFailed": "Gagal memuat laporan SLA.",
+      "exportCsv": "Ekspor CSV",
+      "unnamed": "Tanpa nama",
+      "formerMember": "Bekas anggota",
+      "unknownContact": "Kontak tanpa nama",
+      "kpi": {
+        "firstResponse": "Respons pertama",
+        "response": "Waktu respons",
+        "resolution": "Waktu penyelesaian",
+        "slaMet": "Sesuai SLA",
+        "sessions": "Sesi",
+        "unassigned": "Belum ditugaskan",
+        "assigned": "Ditugaskan",
+        "resolved": "Diselesaikan",
+        "target": "Target {minutes} menit",
+        "resolvedCount": "{count, plural, =1 {# percakapan} other {# percakapan}}",
+        "slaCounts": "{met} sesuai · {breached} lewat · {pending} menunggu"
+      },
+      "agentsTitle": "Performa agen",
+      "agent": "Agen",
+      "open": "Aktif",
+      "replies": "Balasan",
+      "presence": {
+        "online": "Online",
+        "away": "Tidak di tempat",
+        "offline": "Offline"
+      },
+      "sessionsTitle": "Sesi percakapan",
+      "filterAll": "Semua",
+      "status": {
+        "met": "Sesuai",
+        "breached": "Lewat",
+        "pending": "Menunggu"
+      },
+      "emptySessions": "Tidak ada sesi pada filter ini.",
+      "truncated": "Menampilkan {shown} dari {total} sesi. Ekspor CSV untuk semua.",
+      "definitions": "Sesi dimulai saat pelanggan menulis setelah jeda lebih dari 24 jam. Respons pertama = awal sesi → balasan agen pertama. Penyelesaian = awal sesi → percakapan ditutup. Hanya balasan agen manusia yang dihitung; target diatur di Pengaturan → Inbox.",
+      "csv": {
+        "startedAt": "Mulai sesi",
+        "contact": "Kontak",
+        "phone": "Nomor",
+        "channel": "Kanal",
+        "assigned": "Ditugaskan ke",
+        "respondedBy": "Dibalas oleh",
+        "firstResponseMinutes": "Respons pertama (menit)",
+        "sla": "SLA",
+        "resolvedAt": "Diselesaikan"
+      }
+    },
+    "csat": {
+      "loadFailed": "Gagal memuat laporan CSAT.",
+      "exportCsv": "Ekspor CSV",
+      "unnamed": "Tanpa nama",
+      "formerMember": "Bekas anggota",
+      "unassigned": "Tidak ditugaskan",
+      "unknownContact": "Kontak tanpa nama",
+      "empty": "Belum ada survei CSAT pada periode ini.",
+      "enableLink": "Aktifkan survei CSAT di Pengaturan → Inbox",
+      "kpi": {
+        "average": "Rata-rata skor",
+        "outOf": "dari 5",
+        "satisfied": "Puas (4–5)",
+        "sent": "Survei terkirim",
+        "failed": "{count, plural, =0 {tanpa kegagalan} other {# gagal dikirim}}",
+        "responseRate": "Tingkat respons",
+        "responses": "{count, plural, =1 {# jawaban} other {# jawaban}}"
+      },
+      "distribution": "Sebaran skor",
+      "byAgent": "Per agen",
+      "recent": "Survei terbaru",
+      "autoResolvedBadge": "Diselesaikan otomatis",
+      "yes": "Ya",
+      "no": "Tidak",
+      "status": {
+        "failed": "Gagal kirim",
+        "waiting": "Menunggu jawaban",
+        "queued": "Antre"
+      },
+      "csv": {
+        "closedAt": "Diselesaikan",
+        "contact": "Kontak",
+        "phone": "Nomor",
+        "agent": "Agen",
+        "autoResolved": "Otomatis",
+        "sentAt": "Survei dikirim",
+        "score": "Skor",
+        "respondedAt": "Dijawab",
+        "error": "Error"
+      }
+    },
+    "exports": {
+      "newExport": "Ekspor baru",
+      "kindLabel": "Jenis data",
+      "download": "Unduh CSV",
+      "note": "File dibuat di browser Anda dari data yang boleh Anda lihat dan tidak disimpan di server. Riwayat di bawah mencatat siapa mengekspor apa; tombol Ekspor ulang membuat file baru dengan data terkini.",
+      "history": "Riwayat ekspor",
+      "emptyHistory": "Belum ada ekspor.",
+      "when": "Waktu",
+      "period": "Periode",
+      "by": "Oleh",
+      "rows": "Baris",
+      "rerun": "Ekspor ulang",
+      "rerunHint": "Buat ulang file dengan jenis dan periode yang sama",
+      "statusFailed": "Gagal",
+      "lastDays": "{days} hari terakhir",
+      "done": "{count, plural, =0 {Tidak ada data pada periode ini; file kosong diunduh.} other {# baris diekspor.}}",
+      "failed": "Ekspor gagal.",
+      "unnamed": "Tanpa nama",
+      "formerMember": "Bekas anggota",
+      "yes": "Ya",
+      "no": "Tidak",
+      "sender": {
+        "customer": "Pelanggan",
+        "ai": "AI",
+        "bot": "Bot"
+      },
+      "sla": {
+        "met": "Sesuai",
+        "breached": "Lewat",
+        "pending": "Menunggu"
+      },
+      "kinds": {
+        "conversations": {
+          "title": "Percakapan",
+          "description": "Daftar percakapan yang aktif pada periode, dengan status dan agen."
+        },
+        "messages": {
+          "title": "Riwayat chat",
+          "description": "Semua pesan masuk dan keluar pada periode."
+        },
+        "broadcast_recipients": {
+          "title": "Log broadcast",
+          "description": "Status pengiriman per penerima campaign."
+        },
+        "sla_sessions": {
+          "title": "Sesi SLA",
+          "description": "500 sesi terbaru dengan respons pertama dan status SLA."
+        },
+        "csat": {
+          "title": "Survei CSAT",
+          "description": "Survei kepuasan yang dikirim beserta skornya."
+        }
+      },
+      "columns": {
+        "id": "ID",
+        "contact": "Kontak",
+        "phone": "Nomor",
+        "channel": "Kanal",
+        "status": "Status",
+        "agent": "Agen",
+        "unread": "Belum dibaca",
+        "createdAt": "Dibuat",
+        "lastMessageAt": "Pesan terakhir",
+        "closedAt": "Diselesaikan",
+        "lastMessage": "Isi pesan terakhir",
+        "time": "Waktu",
+        "conversationId": "ID percakapan",
+        "sender": "Pengirim",
+        "type": "Tipe",
+        "content": "Isi",
+        "campaign": "Campaign",
+        "template": "Template",
+        "sentAt": "Dikirim",
+        "deliveredAt": "Terkirim",
+        "readAt": "Dibaca",
+        "repliedAt": "Dibalas",
+        "error": "Error",
+        "sessionStart": "Mulai sesi",
+        "respondedBy": "Dibalas oleh",
+        "firstResponseMinutes": "Respons pertama (menit)",
+        "sla": "SLA",
+        "autoResolved": "Otomatis",
+        "score": "Skor",
+        "respondedAt": "Dijawab"
+      }
+    }
+  },
+  "Csat": {
+    "question": "Terima kasih sudah menghubungi kami. Seberapa puas Anda dengan layanan kami?",
+    "button": "Beri nilai",
+    "section": "Penilaian",
+    "score5": "5 - Sangat puas",
+    "score4": "4 - Puas",
+    "score3": "3 - Cukup",
+    "score2": "2 - Kurang puas",
+    "score1": "1 - Tidak puas"
   }
 }

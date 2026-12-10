@@ -43,6 +43,7 @@ import {
 import { useLocale, useTranslations } from 'next-intl';
 import { planCustomValueWrites } from '@/lib/contacts/custom-value-writes';
 import { contactHandle } from '@/lib/whatsapp/wa-identity';
+import { useContactMask } from '@/hooks/use-contact-mask';
 import { parseInternationalPhone } from '@/lib/whatsapp/phone-utils';
 
 interface ContactDetailViewProps {
@@ -60,6 +61,7 @@ export function ContactDetailView({
 }: ContactDetailViewProps) {
   const t = useTranslations('Contacts.detailView');
   const locale = useLocale();
+  const { masked, handle: maskedHandle, phone: maskedPhone } = useContactMask();
   const supabase = createClient();
   const { accountId, defaultCurrency } = useAuth();
 
@@ -195,7 +197,8 @@ export function ContactDetailView({
   }, [open, contactId, fetchContact, fetchTags, fetchNotes, fetchCustomFields, fetchDeals]);
 
   async function copyPhone() {
-    if (!contact) return;
+    // Masked members (migration 075) cannot copy the number.
+    if (!contact || masked) return;
     await navigator.clipboard.writeText(contactHandle(contact));
     setCopiedPhone(true);
     setTimeout(() => setCopiedPhone(false), 2000);
@@ -424,8 +427,8 @@ export function ContactDetailView({
                       className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer"
                     >
                       <Phone className="size-3" />
-                      {contactHandle(contact)}
-                      {copiedPhone ? (
+                      {maskedHandle(contact)}
+                      {masked ? null : copiedPhone ? (
                         <Check className="size-3 text-primary" />
                       ) : (
                         <Copy className="size-3" />
@@ -514,7 +517,8 @@ export function ContactDetailView({
                       {t('phone')} <span className="text-red-400">*</span>
                     </Label>
                     <Input
-                      value={editPhone}
+                      value={masked ? maskedPhone(editPhone) : editPhone}
+                      readOnly={masked}
                       onChange={(e) => setEditPhone(e.target.value)}
                       className="bg-muted border-border text-foreground h-8 text-sm"
                     />

@@ -75,6 +75,7 @@ export function AiConfig() {
   const [isActive, setIsActive] = useState(false);
   const [autoReplyEnabled, setAutoReplyEnabled] = useState(false);
   const [maxPerConversation, setMaxPerConversation] = useState(3);
+  const [handoffOnLimit, setHandoffOnLimit] = useState(true);
   // Empty string = leave unassigned (shared queue).
   const [handoffAgentId, setHandoffAgentId] = useState('');
   const [members, setMembers] = useState<AccountMember[]>([]);
@@ -103,6 +104,7 @@ export function AiConfig() {
         setIsActive(data.is_active);
         setAutoReplyEnabled(data.auto_reply_enabled);
         setMaxPerConversation(data.auto_reply_max_per_conversation ?? 3);
+        setHandoffOnLimit(data.handoff_on_limit ?? true);
         setHandoffAgentId(data.handoff_agent_id ?? '');
         setHasStoredKey(Boolean(data.has_key));
         setApiKey(data.has_key ? MASKED_KEY : '');
@@ -156,6 +158,7 @@ export function AiConfig() {
     is_active: isActive,
     auto_reply_enabled: autoReplyEnabled,
     auto_reply_max_per_conversation: maxPerConversation,
+    handoff_on_limit: handoffOnLimit,
     handoff_agent_id: handoffAgentId || null,
   });
 
@@ -488,6 +491,21 @@ export function AiConfig() {
                 }
                 disabled={disabled || !autoReplyEnabled}
                 className="w-20"
+              />
+            </div>
+
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <Label htmlFor="ai-handoff-limit">{t('handoffOnLimit')}</Label>
+                <p className="text-xs text-muted-foreground">
+                  {t('handoffOnLimitDesc')}
+                </p>
+              </div>
+              <Switch
+                id="ai-handoff-limit"
+                checked={handoffOnLimit}
+                onCheckedChange={setHandoffOnLimit}
+                disabled={disabled || !autoReplyEnabled}
               />
             </div>
 

@@ -29,7 +29,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { ChannelIcon } from "@/components/channels/channel-icon";
-import { contactHandle } from "@/lib/whatsapp/wa-identity";
+import { useContactMask } from "@/hooks/use-contact-mask";
+import { useDivisions } from "@/hooks/use-divisions";
 
 interface ConversationListProps {
   activeConversationId: string | null;
@@ -90,6 +91,9 @@ export function ConversationList({
   const [tags, setTags] = useState<Tag[]>([]);
   const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
   const [selectedCompany, setSelectedCompany] = useState<string | null>(null);
+  // Division filter (migration 075): null = all, "none" = no division.
+  const [selectedDivision, setSelectedDivision] = useState<string | null>(null);
+  const { divisions, nameOf: divisionName } = useDivisions();
 
   // Keep the latest callback in a ref so the fetch effect below can
   // have a stable, empty-dep identity. Previously the fetch useCallback
@@ -176,6 +180,9 @@ export function ConversationList({
     return m;
   }, [tags]);
 
+  // Masked members (migration 075) can't search by number either, or
+  // the search box would confirm a number they cannot see.
+  const { masked } = useContactMask();
   const filtered = useMemo(() => {
     let result = applyInboxFilter(conversations, filter, now);
 
@@ -189,18 +196,24 @@ export function ConversationList({
       );
     }
 
+    if (selectedDivision) {
+      result = result.filter((c) =>
+        selectedDivision === "none" ? !c.division_id : c.division_id === selectedDivision
+      );
+    }
+
     if (search.trim()) {
       const q = search.toLowerCase();
       result = result.filter((c) => {
         const name = c.contact?.name?.toLowerCase() ?? "";
-        const phone = c.contact?.phone?.toLowerCase() ?? "";
+        const phone = masked ? "" : (c.contact?.phone?.toLowerCase() ?? "");
         const lastMsg = c.last_message_text?.toLowerCase() ?? "";
         return name.includes(q) || phone.includes(q) || lastMsg.includes(q);
       });
     }
 
     return result;
-  }, [conversations, filter, now, search, selectedTagIds, selectedCompany]);
+  }, [conversations, filter, now, search, selectedTagIds, selectedCompany, selectedDivision, masked]);
 
   const toggleTag = useCallback((id: string) => {
     setSelectedTagIds((prev) =>
@@ -211,9 +224,11 @@ export function ConversationList({
   const clearContactFilters = useCallback(() => {
     setSelectedTagIds([]);
     setSelectedCompany(null);
+    setSelectedDivision(null);
   }, []);
 
-  const hasContactFilters = selectedTagIds.length > 0 || selectedCompany !== null;
+  const hasContactFilters =
+    selectedTagIds.length > 0 || selectedCompany !== null || selectedDivision !== null;
 
   const handleSearchChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -362,6 +377,47 @@ export function ConversationList({
               </DropdownMenuContent>
             </DropdownMenu>
           )}
+
+          {divisions.length > 0 && (
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                className={cn(
+                  "inline-flex max-w-40 items-center justify-center h-7 gap-1 px-2 text-xs rounded-md hover:bg-muted",
+                  selectedDivision
+                    ? "text-primary"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <span className="truncate">
+                  {selectedDivision === "none"
+                    ? t("noDivision")
+                    : (divisionName(selectedDivision) ?? t("division"))}
+                </span>
+                <ChevronDown className="h-3 w-3 shrink-0" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="start"
+                className="max-h-64 w-56 border-border bg-popover"
+              >
+                {[
+                  { id: null, label: t("allDivisions") },
+                  { id: "none", label: t("noDivision") },
+                  ...divisions.map((d) => ({ id: d.id, label: d.name })),
+                ].map((opt) => (
+                  <DropdownMenuItem
+                    key={opt.id ?? "all"}
+                    onClick={() => setSelectedDivision(opt.id)}
+                    className={cn(
+                      "text-sm",
+                      selectedDivision === opt.id ? "text-primary" : "text-popover-foreground"
+                    )}
+                  >
+                    <span className="truncate">{opt.label}</span>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
 
         {hasContactFilters && (
@@ -383,6 +439,17 @@ export function ConversationList({
                 </button>
               );
             })}
+            {selectedDivision && (
+              <button
+                onClick={() => setSelectedDivision(null)}
+                className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] text-foreground hover:bg-muted/70"
+              >
+                <span className="max-w-24 truncate">
+                  {selectedDivision === "none" ? t("noDivision") : divisionName(selectedDivision)}
+                </span>
+                <X className="h-3 w-3" />
+              </button>
+            )}
             {selectedCompany && (
               <button
                 onClick={() => setSelectedCompany(null)}
@@ -492,10 +559,11 @@ function ConversationItem({
   t,
 }: ConversationItemProps) {
   const dateLocale = getDateLocale(useLocale());
+  const { handle } = useContactMask();
   const contact = conversation.contact;
   const displayName =
     contact?.name ||
-    (contact ? contactHandle(contact) : "") ||
+    (contact ? handle(contact) : "") ||
     (conversation.channel && conversation.channel !== "whatsapp"
       ? t(`channelUser.${conversation.channel}`)
       : t("unknown"));

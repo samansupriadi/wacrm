@@ -66,7 +66,8 @@ import {
   matchMessageTemplate,
   templateNamesInMessages,
 } from "@/lib/whatsapp/template-message-view";
-import { contactHandle } from "@/lib/whatsapp/wa-identity";
+import { useContactMask } from "@/hooks/use-contact-mask";
+import { DivisionPicker } from "./division-picker";
 import { resolveAssignmentResult } from "@/lib/inbox/assignment";
 import {
   businessReactionOn,
@@ -102,6 +103,8 @@ interface MessageThreadProps {
     conversationId: string,
     assignedAgentId: string | null,
   ) => void;
+  /** Conversation routed to another division (migration 075). */
+  onDivisionChange?: (conversationId: string, divisionId: string | null) => void;
   /**
    * On mobile, the thread is shown full-screen with the conversation list
    * hidden. This callback lets the page deselect the active conversation
@@ -188,6 +191,7 @@ export function MessageThread({
   onUpdateMessage,
   onStatusChange,
   onAssignChange,
+  onDivisionChange,
   onBack,
   resyncToken = 0,
   onRefresh,
@@ -889,6 +893,7 @@ export function MessageThread({
     return map;
   }, [reactions]);
 
+  const { handle: contactHandle } = useContactMask();
   const contactDisplayName =
     contact?.name || (contact ? contactHandle(contact) : "") || t("customer");
 
@@ -1164,6 +1169,14 @@ export function MessageThread({
             </DropdownMenuContent>
           </DropdownMenu>
 
+          {onDivisionChange && (
+            <DivisionPicker
+              conversationId={conversation.id}
+              divisionId={conversation.division_id ?? null}
+              onChange={onDivisionChange}
+            />
+          )}
+
           {/* Assign dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -1277,7 +1290,7 @@ export function MessageThread({
                           authorLabel:
                             parent.sender_type === "agent" || parent.sender_type === "bot"
                               ? t("me") 
-                              : contact?.name || contact?.phone || t("unknown"),
+                              : contact?.name || (contact ? contactHandle(contact) : "") || t("unknown"),
                           preview: buildReplyPreview(parent, tQuote),
                         }
                       : null;

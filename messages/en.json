@@ -51,7 +51,8 @@
     },
     "affiliate": "Affiliate",
     "media": "Media",
-    "social": "Social posts"
+    "social": "Social posts",
+    "reports": "Reports"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -73,7 +74,8 @@
     "help": "Help",
     "affiliate": "Affiliate program",
     "media": "Media library",
-    "social": "Social posts"
+    "social": "Social posts",
+    "reports": "Reports"
   },
   "ModeToggle": {
     "switchMode": "Switch to {mode} mode"
@@ -401,7 +403,10 @@
       "sessionLeftM": "{minutes}m",
       "sessionExpired": "Expired",
       "sessionExpiringTitle": "24-hour reply window closing soon",
-      "sessionExpiredTitle": "24-hour reply window closed. Follow up with a template."
+      "sessionExpiredTitle": "24-hour reply window closed. Follow up with a template.",
+      "division": "Division",
+      "allDivisions": "All divisions",
+      "noDivision": "No division"
     },
     "messageThread": {
       "backToConversations": "Back to conversations",
@@ -600,6 +605,12 @@
       "resumed": "AI resumed.",
       "updateError": "Couldn’t update the AI assistant.",
       "networkError": "Couldn’t reach the server."
+    },
+    "divisions": {
+      "label": "Division",
+      "none": "No division",
+      "clear": "Remove from division",
+      "updateFailed": "Couldn't move the conversation to the division."
     }
   },
   "Contacts": {
@@ -2144,7 +2155,8 @@
       "members": "Team members",
       "api": "API keys",
       "billing": "Plan & billing",
-      "channels": "Instagram & Messenger"
+      "channels": "Instagram & Messenger",
+      "divisions": "Divisions"
     },
     "groups": {
       "account": "Account",
@@ -2337,7 +2349,25 @@
       "saving": "Saving...",
       "saveFailed": "Couldn't save the reply time target",
       "saveSuccess": "Reply time target updated",
-      "loadFailed": "Couldn't load the reply time target"
+      "loadFailed": "Couldn't load the reply time target",
+      "autoResolve": {
+        "title": "Auto-resolve & CSAT survey",
+        "description": "Close conversations the customer stopped answering, then ask for a 1–5 rating.",
+        "loadFailed": "Couldn't load the settings.",
+        "autoResolve": "Resolve idle conversations",
+        "autoResolveHint": "A conversation is closed when your team replied last and the customer stays silent for the duration below.",
+        "idleMinutes": "Idle time (minutes)",
+        "idleHint": "15 to 10080 minutes (7 days). Default 1440 (24 hours).",
+        "idleInvalid": "Enter a whole number from 15 to 10080.",
+        "csat": "Send CSAT survey",
+        "csatHint": "Sent after a conversation is resolved, while the WhatsApp 24-hour window is still open. The customer's answer does not reopen the conversation.",
+        "question": "Survey question",
+        "questionPlaceholder": "Thanks for contacting us. How satisfied are you with our service?",
+        "save": "Save",
+        "saveSuccess": "Settings saved.",
+        "saveFailed": "Couldn't save the settings.",
+        "adminOnly": "Only admins can change these settings."
+      }
     },
     "aiConfig": {
       "title": "Agent setup",
@@ -2381,7 +2411,9 @@
       "providerOpenAiCompatible": "OpenAI-compatible API",
       "baseUrl": "Base URL",
       "baseUrlHint": "Base URL for the OpenAI-compatible API, for example https://api.groq.com/openai/v1. /chat/completions is added automatically unless you include that path yourself.",
-      "missingBaseUrl": "Enter the Base URL for the OpenAI-compatible API."
+      "missingBaseUrl": "Enter the Base URL for the OpenAI-compatible API.",
+      "handoffOnLimit": "Hand off to a human at the limit",
+      "handoffOnLimitDesc": "Once the AI has sent the number of replies above and the customer writes again, the conversation goes to an agent (with a short note) instead of the AI going quiet."
     },
     "aiKnowledge": {
       "loadFailed": "Failed to load knowledge base",
@@ -2433,6 +2465,26 @@
       "textPlaceholder": "The message text to insert",
       "cancel": "Cancel",
       "save": "Save"
+    },
+    "divisions": {
+      "title": "Divisions",
+      "description": "Group agents into teams, route conversations to a division, and mask contact numbers for selected divisions.",
+      "maskingNote": "Number masking applies to the app's screens (inbox, contacts, reports and exports) for agents and viewers in a masked division. It is not a data-access boundary: members using the API or browser developer tools can still read the real numbers. Admins and owners always see full numbers.",
+      "namePlaceholder": "Division name, e.g. Sales",
+      "mask": "Mask contact numbers",
+      "create": "Add division",
+      "created": "Division added.",
+      "saved": "Division saved.",
+      "deleted": "Division deleted.",
+      "membersSaved": "Division members saved.",
+      "saveFailed": "Couldn't save the division.",
+      "loadFailed": "Couldn't load divisions.",
+      "empty": "No divisions yet.",
+      "maskedBadge": "Numbers masked",
+      "memberCount": "{count, plural, =0 {no members yet} =1 {# member} other {# members}}",
+      "delete": "Delete division {name}",
+      "deleteConfirm": "Delete division {name}? Its conversations stay; only their division is cleared.",
+      "unnamed": "Unnamed"
     }
   },
   "SignupPage": {
@@ -2576,6 +2628,53 @@
       "byModel": "By model",
       "modelCalls": "{tokens} tok · {count, plural, =1 {# call} other {# calls}}",
       "partialWindow": "Showing a partial window — usage is high enough that only the most recent records are summarized here."
+    },
+    "tabQuality": "Quality",
+    "quality": {
+      "unanswered": {
+        "title": "Unanswered questions",
+        "description": "The customer's last question each time the AI handed a conversation to a human.",
+        "showResolved": "Show handled",
+        "loadFailed": "Couldn't load the questions.",
+        "updateFailed": "Couldn't update the question.",
+        "empty": "Nothing waiting. The AI answered everything or there were no handoffs yet.",
+        "emptyResolved": "No questions marked as handled yet.",
+        "reason": {
+          "no_answer": "AI couldn't answer",
+          "limit": "Reply limit reached"
+        },
+        "openConversation": "Open conversation",
+        "resolve": "Mark handled",
+        "reopen": "Reopen",
+        "hint": "Add the answer to the Knowledge Base in the Setup tab, then mark it handled."
+      },
+      "tests": {
+        "title": "Test cases",
+        "description": "Test the agent with saved questions without sending any WhatsApp message.",
+        "loadFailed": "Couldn't load the test cases.",
+        "saveFailed": "Couldn't save the test case.",
+        "runFailed": "Couldn't run the test.",
+        "runAll": "Run all",
+        "run": "Run",
+        "delete": "Delete",
+        "deleteConfirm": "Delete this test case?",
+        "summary": "{passed} of {total} tests passed on their last run.",
+        "question": "Customer question",
+        "questionPlaceholder": "e.g. What time does the store open on Saturday?",
+        "keywords": "Keywords the answer must contain",
+        "keywordsPlaceholder": "Comma-separated, e.g. 8am, Saturday",
+        "expectHandoff": "Should hand off to a human",
+        "add": "Add",
+        "empty": "No test cases yet.",
+        "notRun": "Not run yet",
+        "passed": "Passed",
+        "failed": "Failed",
+        "expectsHandoff": "Expected: hand off to a human",
+        "expectsKeywords": "Expected to contain: {keywords}",
+        "expectsAnswer": "Expected: the AI answers",
+        "handedOff": "The AI handed off to a human.",
+        "hint": "Up to {max} test cases. Each run calls your AI provider with your API key."
+      }
     }
   },
   "Interactive": {
@@ -3173,6 +3272,20 @@
       "contactIdsRequired": "Pick at least one contact.",
       "tooManyContacts": "Too many contacts in one request; send at most 1000 at a time.",
       "nameTaken": "A recipient list with this name already exists."
+    },
+    "divisions": {
+      "nameRequired": "Division name is required.",
+      "nameTooLong": "Division name can be at most 80 characters.",
+      "nameTaken": "A division with this name already exists.",
+      "invalidMembers": "Invalid member list, or it includes users outside this account."
+    },
+    "aiTestCases": {
+      "invalid_body": "Invalid request body.",
+      "question_required": "A question is required.",
+      "question_too_long": "The question can be at most 2000 characters.",
+      "too_many_keywords": "At most 10 keywords.",
+      "keyword_too_long": "Each keyword can be at most 100 characters.",
+      "limit": "At most {max} test cases per account."
     }
   },
   "Billing": {
@@ -4146,5 +4259,259 @@
         "notFound": "Rule not found."
       }
     }
+  },
+  "Reports": {
+    "title": "Reports",
+    "subtitle": "Campaign, service and customer satisfaction performance.",
+    "period": "Period",
+    "lastDays": "{days} days",
+    "tabs": {
+      "campaigns": "Campaigns & cost",
+      "sla": "SLA & agents",
+      "csat": "CSAT",
+      "exports": "Exports"
+    },
+    "campaigns": {
+      "loadFailed": "Couldn't load the campaign report.",
+      "editRates": "Message rates",
+      "exportCsv": "Export CSV",
+      "kpi": {
+        "messages": "Campaign messages",
+        "campaigns": "{count, plural, =1 {# campaign} other {# campaigns}}",
+        "delivered": "Delivered",
+        "read": "Read",
+        "replied": "Replied",
+        "failed": "Failed",
+        "cost": "Cost",
+        "estimate": "Estimate"
+      },
+      "perMessage": "{rate} / message",
+      "deliveredCount": "{count, plural, =1 {# message delivered} other {# messages delivered}}",
+      "unknownNote": "{count, plural, =1 {# message} other {# messages}} used a template no longer in your list; priced at the Marketing rate.",
+      "unknownCategory": "Unknown",
+      "empty": "No campaigns in this period.",
+      "disclaimer": "Cost is an estimate: delivered messages × template category rate. Your actual bill follows the Meta or BSP invoice.",
+      "csv": {
+        "date": "Date",
+        "campaign": "Campaign",
+        "template": "Template",
+        "category": "Category",
+        "recipients": "Recipients",
+        "sent": "Sent",
+        "delivered": "Delivered",
+        "read": "Read",
+        "replied": "Replied",
+        "failed": "Failed",
+        "ratePerMessage": "Rate per message ({currency})",
+        "cost": "Cost ({currency})"
+      },
+      "rates": {
+        "title": "WhatsApp message rates",
+        "description": "Used to estimate campaign cost per delivered message.",
+        "currency": "Currency",
+        "category": {
+          "Marketing": "Marketing",
+          "Utility": "Utility",
+          "Authentication": "Authentication"
+        },
+        "hint": "Defaults: Meta's rates for Indonesia. Adjust to your BSP's rates.",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saved": "Rates saved.",
+        "saveFailed": "Couldn't save the rates."
+      }
+    },
+    "duration": {
+      "dh": "{days}d {hours}h",
+      "hm": "{hours}h {minutes}m",
+      "ms": "{minutes}m {seconds}s"
+    },
+    "sla": {
+      "loadFailed": "Couldn't load the SLA report.",
+      "exportCsv": "Export CSV",
+      "unnamed": "Unnamed",
+      "formerMember": "Former member",
+      "unknownContact": "Unnamed contact",
+      "kpi": {
+        "firstResponse": "First response",
+        "response": "Response time",
+        "resolution": "Resolution time",
+        "slaMet": "SLA met",
+        "sessions": "Sessions",
+        "unassigned": "Unassigned",
+        "assigned": "Assigned",
+        "resolved": "Resolved",
+        "target": "Target {minutes} min",
+        "resolvedCount": "{count, plural, =1 {# conversation} other {# conversations}}",
+        "slaCounts": "{met} met · {breached} breached · {pending} pending"
+      },
+      "agentsTitle": "Agent performance",
+      "agent": "Agent",
+      "open": "Open",
+      "replies": "Replies",
+      "presence": {
+        "online": "Online",
+        "away": "Away",
+        "offline": "Offline"
+      },
+      "sessionsTitle": "Conversation sessions",
+      "filterAll": "All",
+      "status": {
+        "met": "Met",
+        "breached": "Breached",
+        "pending": "Pending"
+      },
+      "emptySessions": "No sessions match this filter.",
+      "truncated": "Showing {shown} of {total} sessions. Export CSV for all of them.",
+      "definitions": "A session starts when the customer writes after more than 24 hours of silence. First response = session start → first agent reply. Resolution = session start → conversation closed. Only human agent replies count; set the target in Settings → Inbox.",
+      "csv": {
+        "startedAt": "Session start",
+        "contact": "Contact",
+        "phone": "Phone",
+        "channel": "Channel",
+        "assigned": "Assigned to",
+        "respondedBy": "Responded by",
+        "firstResponseMinutes": "First response (minutes)",
+        "sla": "SLA",
+        "resolvedAt": "Resolved"
+      }
+    },
+    "csat": {
+      "loadFailed": "Couldn't load the CSAT report.",
+      "exportCsv": "Export CSV",
+      "unnamed": "Unnamed",
+      "formerMember": "Former member",
+      "unassigned": "Unassigned",
+      "unknownContact": "Unnamed contact",
+      "empty": "No CSAT surveys in this period.",
+      "enableLink": "Turn on CSAT surveys in Settings → Inbox",
+      "kpi": {
+        "average": "Average score",
+        "outOf": "out of 5",
+        "satisfied": "Satisfied (4–5)",
+        "sent": "Surveys sent",
+        "failed": "{count, plural, =0 {no failures} other {# failed to send}}",
+        "responseRate": "Response rate",
+        "responses": "{count, plural, =1 {# response} other {# responses}}"
+      },
+      "distribution": "Score distribution",
+      "byAgent": "By agent",
+      "recent": "Recent surveys",
+      "autoResolvedBadge": "Auto-resolved",
+      "yes": "Yes",
+      "no": "No",
+      "status": {
+        "failed": "Send failed",
+        "waiting": "Awaiting answer",
+        "queued": "Queued"
+      },
+      "csv": {
+        "closedAt": "Resolved",
+        "contact": "Contact",
+        "phone": "Phone",
+        "agent": "Agent",
+        "autoResolved": "Auto",
+        "sentAt": "Survey sent",
+        "score": "Score",
+        "respondedAt": "Answered",
+        "error": "Error"
+      }
+    },
+    "exports": {
+      "newExport": "New export",
+      "kindLabel": "Data",
+      "download": "Download CSV",
+      "note": "Files are built in your browser from data you can see and are not stored on the server. The history below records who exported what; Export again builds a fresh file with current data.",
+      "history": "Export history",
+      "emptyHistory": "No exports yet.",
+      "when": "When",
+      "period": "Period",
+      "by": "By",
+      "rows": "Rows",
+      "rerun": "Export again",
+      "rerunHint": "Build the file again with the same data and period",
+      "statusFailed": "Failed",
+      "lastDays": "Last {days} days",
+      "done": "{count, plural, =0 {No data in this period; an empty file was downloaded.} =1 {# row exported.} other {# rows exported.}}",
+      "failed": "Export failed.",
+      "unnamed": "Unnamed",
+      "formerMember": "Former member",
+      "yes": "Yes",
+      "no": "No",
+      "sender": {
+        "customer": "Customer",
+        "ai": "AI",
+        "bot": "Bot"
+      },
+      "sla": {
+        "met": "Met",
+        "breached": "Breached",
+        "pending": "Pending"
+      },
+      "kinds": {
+        "conversations": {
+          "title": "Conversations",
+          "description": "Conversations active in the period, with status and agent."
+        },
+        "messages": {
+          "title": "Chat history",
+          "description": "Every inbound and outbound message in the period."
+        },
+        "broadcast_recipients": {
+          "title": "Broadcast logs",
+          "description": "Delivery status per campaign recipient."
+        },
+        "sla_sessions": {
+          "title": "SLA sessions",
+          "description": "Latest 500 sessions with first response and SLA status."
+        },
+        "csat": {
+          "title": "CSAT surveys",
+          "description": "Satisfaction surveys sent and their scores."
+        }
+      },
+      "columns": {
+        "id": "ID",
+        "contact": "Contact",
+        "phone": "Phone",
+        "channel": "Channel",
+        "status": "Status",
+        "agent": "Agent",
+        "unread": "Unread",
+        "createdAt": "Created",
+        "lastMessageAt": "Last message",
+        "closedAt": "Resolved",
+        "lastMessage": "Last message text",
+        "time": "Time",
+        "conversationId": "Conversation ID",
+        "sender": "Sender",
+        "type": "Type",
+        "content": "Content",
+        "campaign": "Campaign",
+        "template": "Template",
+        "sentAt": "Sent",
+        "deliveredAt": "Delivered",
+        "readAt": "Read",
+        "repliedAt": "Replied",
+        "error": "Error",
+        "sessionStart": "Session start",
+        "respondedBy": "Responded by",
+        "firstResponseMinutes": "First response (minutes)",
+        "sla": "SLA",
+        "autoResolved": "Auto",
+        "score": "Score",
+        "respondedAt": "Answered"
+      }
+    }
+  },
+  "Csat": {
+    "question": "Thanks for contacting us. How satisfied are you with our service?",
+    "button": "Rate us",
+    "section": "Rating",
+    "score5": "5 - Very satisfied",
+    "score4": "4 - Satisfied",
+    "score3": "3 - Neutral",
+    "score2": "2 - Dissatisfied",
+    "score1": "1 - Very dissatisfied"
   }
 }
