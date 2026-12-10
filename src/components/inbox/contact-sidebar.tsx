@@ -37,6 +37,7 @@ import { contactHandle } from "@/lib/whatsapp/wa-identity";
 import { useContactMask } from "@/hooks/use-contact-mask";
 import { CampaignHistory } from "@/components/contacts/campaign-history";
 import { addContactTag, deleteContactTag } from "@/lib/contacts/tag-api";
+import { formatNumber } from '@/lib/app-locale';
 
 interface ContactSidebarProps {
   contact: Contact | null;
@@ -167,7 +168,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
 
   if (!contact) {
     return (
-      <div className="flex h-full w-70 items-center justify-center border-l border-border bg-card">
+      <div className="flex h-full w-68 items-center justify-center border-l border-border bg-card">
         <p className="text-sm text-muted-foreground">{tThread("selectConversation")}</p>
       </div>
     );
@@ -177,7 +178,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
   const initials = displayName.charAt(0).toUpperCase();
 
   return (
-    <div className="flex h-full w-70 flex-col border-l border-border bg-card">
+    <div className="flex h-full w-68 flex-col border-l border-border bg-card">
       <ScrollArea className="flex-1">
         <div className="p-4">
           {/* Contact Info */}
@@ -233,8 +234,8 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
           {/* Tags */}
           <div>
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                <TagIcon className="h-3 w-3" />
+              <div className="flex items-center gap-2 px-1 text-[13px] font-medium text-foreground">
+                <TagIcon className="size-3.5 text-muted-foreground" />
                 {tSidebar("tags")}
               </div>
               {canManageContactTags && (
@@ -286,12 +287,9 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                 tags.map((tag) => (
                   <span
                     key={tag.contact_tag_id}
-                    className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
-                    style={{
-                      backgroundColor: `${tag.color}20`,
-                      color: tag.color,
-                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2 py-0.5 text-xs text-foreground"
                   >
+                    <span aria-hidden className="size-1.5 shrink-0 rounded-full" style={{ backgroundColor: tag.color }} />
                     <span>{tag.name}</span>
                     {canManageContactTags && (
                       <button
@@ -323,8 +321,8 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
 
           {/* Active Deals */}
           <div>
-            <div className="flex items-center gap-2 px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              <DollarSign className="h-3 w-3" />
+            <div className="flex items-center gap-2 px-1 text-[13px] font-medium text-foreground">
+              <DollarSign className="size-3.5 text-muted-foreground" />
               {tSidebar("deals")}
             </div>
             <div className="mt-2 space-y-2">
@@ -342,7 +340,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                     <div className="mt-1 flex items-center justify-between text-xs text-muted-foreground">
                       <span>
                         {deal.currency ?? "$"}
-                        {deal.value.toLocaleString()}
+                        {formatNumber(deal.value)}
                       </span>
                       {deal.stage && (
                         <span
@@ -367,8 +365,8 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
 
           {/* Notes */}
           <div>
-            <div className="flex items-center gap-2 px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              <StickyNote className="h-3 w-3" />
+            <div className="flex items-center gap-2 px-1 text-[13px] font-medium text-foreground">
+              <StickyNote className="size-3.5 text-muted-foreground" />
               {tSidebar("notes")}
             </div>
             <div className="mt-2">

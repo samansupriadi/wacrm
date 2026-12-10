@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Copy, Gift, Loader2, Wallet } from 'lucide-react';
+import { Copy, Loader2, Wallet } from 'lucide-react';
 
 import { useAuth } from '@/hooks/use-auth';
 import { formatIdr } from '@/lib/billing/plans';
@@ -119,8 +119,8 @@ export default function AffiliatePage() {
   return (
     <div className="max-w-5xl space-y-6">
       <div>
-        <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold tracking-tight">
-          <Gift className="text-primary size-6" /> {t('title')}
+        <h1 className="text-foreground text-xl font-medium">
+          {t('title')}
         </h1>
         <p className="text-muted-foreground mt-1 text-sm">
           {s

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { AlertTriangle, Ban, Sparkles } from 'lucide-react';
+import { AlertTriangle, Ban, Clock } from 'lucide-react';
 
 import { useBilling } from '@/hooks/use-billing';
 import { daysUntil, FREE_PLAN_ID } from '@/lib/billing/plans';
@@ -44,21 +44,21 @@ export function SubscriptionBanner() {
   }
 
   if (!text) return null;
-  const Icon = tone === 'warn' ? AlertTriangle : Sparkles;
+  const Icon = tone === 'warn' ? AlertTriangle : Clock;
 
   return (
     <div
       className={cn(
-        'mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border px-3 py-2 text-sm',
+        'flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b px-4 py-1.5 text-sm text-foreground',
         tone === 'warn'
-          ? 'text-foreground border-amber-500/40 bg-amber-500/10'
-          : 'border-primary/30 bg-primary/5 text-foreground'
+          ? 'border-amber-500/30 bg-amber-500/10'
+          : 'border-border bg-card'
       )}
     >
       <Icon
         className={cn(
           'size-4 shrink-0',
-          tone === 'warn' ? 'text-amber-500' : 'text-primary'
+          tone === 'warn' ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground'
         )}
       />
       <span className="min-w-0 flex-1">{text}</span>

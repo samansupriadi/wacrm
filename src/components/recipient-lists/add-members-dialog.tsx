@@ -22,6 +22,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import type { Contact, Tag } from '@/types';
+import { formatNumber } from '@/lib/app-locale';
 
 type Mode = 'tags' | 'csv' | 'search';
 
@@ -334,7 +335,7 @@ function SubmitRow({
     <div className="flex items-center justify-end gap-3">
       {busy && progress && (
         <span className="text-xs tabular-nums text-muted-foreground">
-          {progress.done.toLocaleString()} / {progress.total.toLocaleString()}
+          {formatNumber(progress.done)} / {formatNumber(progress.total)}
         </span>
       )}
       <Button onClick={onClick} disabled={disabled || busy}>

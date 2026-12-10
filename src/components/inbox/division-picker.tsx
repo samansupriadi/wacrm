@@ -52,18 +52,18 @@ export function DivisionPicker({
     <DropdownMenu>
       <DropdownMenuTrigger
         className={cn(
-          "inline-flex h-7 items-center justify-center gap-1 rounded-md px-2 text-xs hover:bg-muted",
-          divisionId ? "text-primary" : "text-muted-foreground",
+          "inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-border bg-card px-2.5 text-xs transition-colors hover:bg-muted data-popup-open:bg-muted",
+          divisionId ? "text-foreground" : "text-muted-foreground",
         )}
         aria-label={t("label")}
         title={label}
         disabled={saving}
       >
-        <Users className="h-3 w-3" />
+        <Users className="size-3.5 text-muted-foreground" />
         {/* The thread header is narrow next to the list and contact panel:
             show the name only on very wide screens (tooltip otherwise). */}
         <span className="hidden max-w-28 truncate 2xl:inline">{label}</span>
-        <ChevronDown className="h-3 w-3" />
+        <ChevronDown className="size-3 text-muted-foreground" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="border-border bg-popover">
         {divisions.map((d) => (

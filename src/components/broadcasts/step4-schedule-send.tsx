@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/dialog';
 import { ArrowLeft, Send, Loader2, Users, Save, Wallet } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
+import { formatNumber } from '@/lib/app-locale';
 
 interface Step4Props {
   name: string;
@@ -145,7 +146,7 @@ export function Step4ScheduleSend({
               ) : (
                 <>
                   <Users className="h-3.5 w-3.5 text-primary" />
-                  <p className="font-medium text-foreground">{estimatedReach.toLocaleString()}</p>
+                  <p className="font-medium text-foreground">{formatNumber(estimatedReach)}</p>
                 </>
               )}
             </div>

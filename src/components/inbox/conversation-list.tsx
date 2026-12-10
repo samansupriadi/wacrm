@@ -15,7 +15,7 @@ import {
   type InboxFilter,
 } from "@/lib/inbox/inbox-filters";
 import { cn } from "@/lib/utils";
-import type { Conversation, ConversationStatus, Tag } from "@/types";
+import type { Conversation, Tag } from "@/types";
 import { Search, ChevronDown, X, Clock } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";
@@ -47,15 +47,10 @@ interface ConversationListProps {
    * or the tab was throttled. Optional so existing callers keep working.
    */
   resyncToken?: number;
-  initialFilter?: InboxFilter;
+  /** Active list filter; owned by the page (it lives in the URL). */
+  filter?: InboxFilter;
+  onFilterChange?: (filter: InboxFilter) => void;
 }
-
-const STATUS_COLORS: Record<ConversationStatus, string> = {
-  open: "bg-primary",
-  pending: "bg-amber-500",
-  closed: "bg-muted-foreground",
-};
-
 
 export function ConversationList({
   activeConversationId,
@@ -63,7 +58,8 @@ export function ConversationList({
   conversations,
   onConversationsLoaded,
   resyncToken = 0,
-  initialFilter = "all",
+  filter = "all",
+  onFilterChange,
 }: ConversationListProps) {
   const t = useTranslations("Inbox.conversationList");
   
@@ -80,7 +76,10 @@ export function ConversationList({
   ], [t]);
 
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<InboxFilter>(initialFilter);
+  const setFilter = useCallback(
+    (next: InboxFilter) => onFilterChange?.(next),
+    [onFilterChange],
+  );
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -240,7 +239,7 @@ export function ConversationList({
     setSelectedTagIds(v.tagIds);
     setSelectedCompany(v.company);
     setSelectedDivision(v.division);
-  }, []);
+  }, [setFilter]);
 
   // Queue counters for the footer (across all loaded conversations,
   // independent of the active filters).
@@ -277,23 +276,24 @@ export function ConversationList({
     // w-full on mobile so the list occupies the whole viewport when it's
     // the single pane showing; fixed 320px on desktop where it shares the
     // row with the thread + contact sidebar.
-    <div className="flex h-full w-full flex-col border-r border-border bg-card lg:w-80">
+    <div className="flex h-full w-full flex-col border-r border-border bg-card lg:w-76">
       {/* Search + Filter */}
-      <div className="space-y-2 border-b border-border p-3">
+      <div className="space-y-2 border-b border-border px-3 pb-2 pt-3">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={search}
             onChange={handleSearchChange}
             placeholder={t("searchPlaceholder")}
-            className="border-border bg-muted pl-9 text-sm text-foreground placeholder-muted-foreground focus:border-primary/50"
+            className="h-9 border-border bg-background pl-9 text-sm text-foreground placeholder-muted-foreground"
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="-mx-1 flex flex-wrap items-center gap-0.5">
           <SavedViewsMenu current={currentView} onApply={applyView} />
+          {/* The module panel lists these queues on desktop. */}
           <DropdownMenu>
-            <DropdownMenuTrigger className="inline-flex items-center justify-center h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground rounded-md hover:bg-muted">
+            <DropdownMenuTrigger className="inline-flex h-7 shrink-0 items-center gap-1 rounded-md px-2 text-xs text-muted-foreground hover:bg-muted hover:text-foreground lg:hidden">
                 {activeFilter?.label ?? t("filterAll")}
                 <ChevronDown className="h-3 w-3" />
             </DropdownMenuTrigger>
@@ -308,7 +308,7 @@ export function ConversationList({
                   className={cn(
                     "text-sm",
                     filter === opt.value
-                      ? "text-primary"
+                      ? "font-medium text-foreground"
                       : "text-popover-foreground"
                   )}
                 >
@@ -322,15 +322,15 @@ export function ConversationList({
             <DropdownMenu>
               <DropdownMenuTrigger
                 className={cn(
-                  "inline-flex items-center justify-center h-7 gap-1 px-2 text-xs rounded-md hover:bg-muted",
+                  "inline-flex h-7 shrink-0 items-center gap-1 rounded-md px-2 text-xs hover:bg-muted",
                   selectedTagIds.length > 0
-                    ? "text-primary"
+                    ? "font-medium text-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {t("tags")}
                 {selectedTagIds.length > 0 && (
-                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+                  <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
                     {selectedTagIds.length}
                   </span>
                 )}
@@ -364,9 +364,9 @@ export function ConversationList({
             <DropdownMenu>
               <DropdownMenuTrigger
                 className={cn(
-                  "inline-flex max-w-40 items-center justify-center h-7 gap-1 px-2 text-xs rounded-md hover:bg-muted",
+                  "inline-flex h-7 max-w-40 shrink-0 items-center gap-1 rounded-md px-2 text-xs hover:bg-muted",
                   selectedCompany
-                    ? "text-primary"
+                    ? "font-medium text-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -410,9 +410,9 @@ export function ConversationList({
             <DropdownMenu>
               <DropdownMenuTrigger
                 className={cn(
-                  "inline-flex max-w-40 items-center justify-center h-7 gap-1 px-2 text-xs rounded-md hover:bg-muted",
+                  "inline-flex h-7 max-w-40 shrink-0 items-center gap-1 rounded-md px-2 text-xs hover:bg-muted",
                   selectedDivision
-                    ? "text-primary"
+                    ? "font-medium text-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -581,7 +581,7 @@ function SessionPill({
     const left = hours > 0 ? t("sessionLeftHm", { hours, minutes }) : t("sessionLeftM", { minutes });
     return (
       <span
-        className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400"
+        className="inline-flex shrink-0 items-center gap-1 rounded bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-amber-700 dark:text-amber-400"
         title={t("sessionExpiringTitle")}
       >
         <Clock className="h-2.5 w-2.5" />
@@ -591,12 +591,32 @@ function SessionPill({
   }
   return (
     <span
-      className="inline-flex shrink-0 items-center rounded-full bg-red-500/10 px-1.5 py-0.5 text-[10px] font-medium text-red-600 dark:text-red-400"
+      className="inline-flex shrink-0 items-center rounded bg-red-500/10 px-1.5 py-0.5 text-[10px] text-red-700 dark:text-red-400"
       title={t("sessionExpiredTitle")}
     >
       {t("sessionExpired")}
     </span>
   );
+}
+
+/** Third row: who has it, Qontak-style ("Belum ditugaskan" / "Selesai"). */
+function QueueLabel({
+  conversation,
+  t,
+}: {
+  conversation: Conversation;
+  t: ReturnType<typeof useTranslations>;
+}) {
+  if (conversation.status === "closed") {
+    return <p className="mt-1 text-[11px] text-muted-foreground">{t("rowClosed")}</p>;
+  }
+  if (conversation.status === "pending") {
+    return <p className="mt-1 text-[11px] text-amber-700 dark:text-amber-400">{t("rowPending")}</p>;
+  }
+  if (!conversation.assigned_agent_id) {
+    return <p className="mt-1 text-[11px] font-medium text-amber-700 dark:text-amber-400">{t("rowUnassigned")}</p>;
+  }
+  return null;
 }
 
 function ConversationItem({
@@ -632,8 +652,8 @@ function ConversationItem({
     <button
       onClick={handleClick}
       className={cn(
-        "flex w-full items-start gap-3 px-3 py-3 text-left transition-colors hover:bg-muted/50",
-        isActive && "border-l-2 border-primary bg-muted/70"
+        "relative flex w-full items-start gap-3 border-b border-border/60 px-3 py-3 text-left transition-colors hover:bg-muted/50",
+        isActive && "bg-muted before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-primary"
       )}
     >
       {/* Avatar */}
@@ -660,7 +680,7 @@ function ConversationItem({
               {displayName}
             </span>
           </span>
-          <span className="shrink-0 text-[10px] text-muted-foreground">{timeAgo}</span>
+          <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{timeAgo}</span>
         </div>
         <div className="mt-0.5 flex items-center justify-between gap-2">
           <p className="truncate text-xs text-muted-foreground">
@@ -669,19 +689,13 @@ function ConversationItem({
           <div className="flex shrink-0 items-center gap-1.5">
             <SessionPill conversation={conversation} now={now} t={t} />
             {conversation.unread_count > 0 && (
-              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+              <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-medium tabular-nums text-primary-foreground">
                 {conversation.unread_count}
               </span>
             )}
-            <span
-              className={cn(
-                "h-2 w-2 rounded-full",
-                STATUS_COLORS[conversation.status]
-              )}
-              title={conversation.status}
-            />
           </div>
         </div>
+        <QueueLabel conversation={conversation} t={t} />
       </div>
     </button>
   );

@@ -16,13 +16,16 @@ export default function ReportsLayout({ children }: { children: React.ReactNode 
   const t = useTranslations('Reports');
   const pathname = usePathname();
 
+  const current = TABS.find((tab) => pathname.startsWith(tab.href));
+
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-foreground">{t('title')}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{t('subtitle')}</p>
-      </div>
-      <nav className="-mb-px flex gap-1 overflow-x-auto border-b border-border" aria-label={t('title')}>
+    <div className="mx-auto max-w-[1440px] space-y-6">
+      {/* The module panel lists the report pages on desktop; the page
+          title names the one that's open. */}
+      <h1 className="text-xl font-medium text-foreground">
+        {current ? t(`tabs.${current.key}`) : t('title')}
+      </h1>
+      <nav className="-mb-px flex gap-1 overflow-x-auto border-b border-border lg:hidden" aria-label={t('title')}>
         {TABS.map((tab) => {
           const active = pathname.startsWith(tab.href);
           return (

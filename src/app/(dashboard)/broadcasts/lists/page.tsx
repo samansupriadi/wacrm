@@ -23,6 +23,7 @@ import {
 import { ListFormDialog } from '@/components/recipient-lists/list-form-dialog';
 import { createRecipientList, deleteRecipientList } from '@/lib/recipient-lists/client';
 import type { RecipientList } from '@/types';
+import { formatNumber } from '@/lib/app-locale';
 
 type ListRow = RecipientList & { member_count: number };
 
@@ -97,7 +98,7 @@ export default function RecipientListsPage() {
             <ArrowLeft className="h-3 w-3" />
             {t('backToBroadcasts')}
           </Link>
-          <h1 className="text-2xl font-bold text-foreground">{t('title')}</h1>
+          <h1 className="text-xl font-medium text-foreground">{t('title')}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{t('subtitle')}</p>
         </div>
         <GatedButton
@@ -159,7 +160,7 @@ export default function RecipientListsPage() {
                   <TableCell>
                     <span className="inline-flex items-center gap-1.5 text-sm tabular-nums text-foreground">
                       <Users className="h-3.5 w-3.5 text-muted-foreground" />
-                      {list.member_count.toLocaleString()}
+                      {formatNumber(list.member_count)}
                     </span>
                   </TableCell>
                   <TableCell className="hidden text-xs text-muted-foreground md:table-cell">

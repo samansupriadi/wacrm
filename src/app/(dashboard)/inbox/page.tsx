@@ -11,7 +11,7 @@ import {
 import type { Conversation, Message, Contact, ConversationStatus } from "@/types";
 import { useRealtime } from "@/hooks/use-realtime";
 import { ConversationList } from "@/components/inbox/conversation-list";
-import { latestTimestamp, parseInboxFilter } from "@/lib/inbox/inbox-filters";
+import { latestTimestamp, parseInboxFilter, type InboxFilter } from "@/lib/inbox/inbox-filters";
 import { MessageThread } from "@/components/inbox/message-thread";
 import { ContactSidebar } from "@/components/inbox/contact-sidebar";
 import { toast } from "sonner";
@@ -36,6 +36,20 @@ const CONTACT_PANEL_MEDIA_QUERY = "(min-width: 64rem)";
 // `useSearchParams` (the `?c=<id>` deep link below) requires a Suspense
 // boundary or the production build bails to CSR and errors out. Thin
 // wrapper supplies it; the inner component holds all the inbox state.
+/**
+ * The inbox URL with some params changed (`null` removes one). Reads the
+ * live location so callbacks don't need the search params as a dependency.
+ */
+function inboxUrl(changes: Record<string, string | null>): string {
+  const params = new URLSearchParams(window.location.search);
+  for (const [k, v] of Object.entries(changes)) {
+    if (v === null) params.delete(k);
+    else params.set(k, v);
+  }
+  const qs = params.toString();
+  return qs ? `/inbox?${qs}` : "/inbox";
+}
+
 export default function InboxPage() {
   return (
     <Suspense fallback={null}>
@@ -85,6 +99,10 @@ function InboxPageInner() {
     try {
       const stored = localStorage.getItem(CONTACT_PANEL_STORAGE_KEY);
       if (stored !== null) setContactPanelOpen(stored === "true");
+      // No saved choice: below 1440px the panel squeezes the thread
+      // (nav + list + panel leave it ~460px on a 1280px laptop), so start
+      // closed there. The header toggle opens it and remembers that.
+      else if (!window.matchMedia("(min-width: 1440px)").matches) setContactPanelOpen(false);
     } catch {
       // localStorage can throw in private-browsing / sandboxed contexts.
     }
@@ -512,7 +530,7 @@ function InboxPageInner() {
       // Reflect the selection in the URL so a refresh lands the user
       // back in the same thread, and so copy-paste links work. Use
       // replace() to avoid polluting browser history with every click.
-      router.replace(`/inbox?c=${conv.id}`, { scroll: false });
+      router.replace(inboxUrl({ c: conv.id }), { scroll: false });
     },
     [activeConversation?.id, router]
   );
@@ -527,8 +545,18 @@ function InboxPageInner() {
     // Clearing the ref lets the deep-link auto-selector fire again if
     // the user later visits /inbox?c=<same-id> — desirable UX.
     autoSelectedForDeepLinkRef.current = null;
-    router.replace("/inbox", { scroll: false });
+    router.replace(inboxUrl({ c: null }), { scroll: false });
   }, [router]);
+
+  // The list filter lives in the URL (?filter=) so the module panel's
+  // links and the list's own filter menu stay in step.
+  const inboxFilter = parseInboxFilter(searchParams.get("filter"));
+  const handleFilterChange = useCallback(
+    (next: InboxFilter) => {
+      router.replace(inboxUrl({ filter: next === "all" ? null : next }), { scroll: false });
+    },
+    [router],
+  );
 
 
   const handleMessagesLoaded = useCallback(
@@ -611,13 +639,13 @@ function InboxPageInner() {
     // Fills the space left in <main> under any account/subscription
     // banners (see dashboard-shell); a fixed 100vh calc ignored them and
     // pushed the bottom of the panes off-screen.
-    <div data-fill-main className="-m-4 flex min-h-0 flex-1 flex-col overflow-hidden sm:-m-6">
+    <div data-fill-main className="-m-4 flex min-h-0 flex-1 flex-col overflow-hidden sm:-mx-8 sm:-my-6">
       {/* WhatsApp connection banner — in the flex column, not absolute,
           so it pushes the panels down instead of overlapping them. */}
       {whatsappConnected === false && (
-        <div className="flex shrink-0 items-center justify-center gap-2 border-b border-amber-500/20 bg-amber-500/10 px-4 py-2">
-          <WifiOff className="h-4 w-4 text-amber-400" />
-          <p className="text-xs text-amber-400">
+        <div className="flex shrink-0 items-center justify-center gap-2 border-b border-status-warning/25 bg-status-warning/10 px-4 py-2">
+          <WifiOff className="h-4 w-4 shrink-0 text-status-warning" />
+          <p className="text-xs text-foreground">
             {t("whatsappNotConnected")}
           </p>
         </div>
@@ -639,7 +667,8 @@ function InboxPageInner() {
             conversations={conversations}
             onConversationsLoaded={handleConversationsLoaded}
             resyncToken={resyncToken}
-            initialFilter={parseInboxFilter(searchParams.get("filter"))}
+            filter={inboxFilter}
+            onFilterChange={handleFilterChange}
           />
         </div>
 

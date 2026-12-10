@@ -54,25 +54,24 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
+    <div className="flex h-screen flex-col overflow-hidden bg-background">
       {/* Reports this tab's online/away presence once we know a user is
           signed in. Headless — renders nothing. */}
       <PresenceHeartbeat />
       {/* Desktop alerts for new customer messages (opt-in via Settings →
           Your profile). Headless — renders nothing. */}
       <BrowserNotificationsListener />
-      <Sidebar open={sidebarOpen} onClose={closeSidebar} />
-      <div className="flex flex-1 flex-col overflow-hidden">
-        <Header onOpenSidebar={() => setSidebarOpen(true)} />
-        {/* Thinner horizontal padding on mobile so cards have room to breathe. */}
+      <Header onOpenSidebar={() => setSidebarOpen(true)} />
+      {/* Account-wide notices sit in one strip under the top bar instead
+          of stacking inside each page. */}
+      <AccountAccessAlert />
+      <AnnouncementBar />
+      <SubscriptionBanner />
+      <div className="flex min-h-0 flex-1 overflow-hidden">
+        <Sidebar open={sidebarOpen} onClose={closeSidebar} />
         {/* A page that marks its root `data-fill-main` (the inbox) fills
-            the height left under the banners instead of scrolling. */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 has-[>[data-fill-main]]:flex has-[>[data-fill-main]]:flex-col has-[>[data-fill-main]]:overflow-hidden">
-          {/* Above every page: writes are being rejected and here's why.
-              Renders nothing unless the account/role failed to resolve. */}
-          <AccountAccessAlert />
-          <AnnouncementBar />
-          <SubscriptionBanner />
+            the height instead of scrolling. */}
+        <main className="min-w-0 flex-1 overflow-y-auto p-4 sm:px-8 sm:py-6 has-[>[data-fill-main]]:flex has-[>[data-fill-main]]:flex-col has-[>[data-fill-main]]:overflow-hidden">
           {children}
         </main>
       </div>

@@ -85,7 +85,7 @@ export function AnnouncementBar() {
   if (visible.length === 0) return null;
 
   return (
-    <div className="mb-4 space-y-2">
+    <div className="shrink-0">
       {visible.map((a) => {
         const s = STYLE[a.level] ?? STYLE.info;
         const Icon = s.icon;
@@ -95,7 +95,7 @@ export function AnnouncementBar() {
             key={a.id}
             role="status"
             className={cn(
-              'text-foreground flex items-start gap-3 rounded-lg border px-3 py-2 text-sm',
+              'text-foreground flex items-start gap-3 border-b px-4 py-2 text-sm',
               s.box
             )}
           >

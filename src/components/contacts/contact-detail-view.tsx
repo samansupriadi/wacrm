@@ -399,7 +399,7 @@ export function ContactDetailView({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
-        className="bg-popover border-border text-popover-foreground sm:max-w-lg w-full p-0"
+        className="bg-popover border-border text-popover-foreground w-full p-0 data-[side=right]:sm:max-w-lg"
       >
         {loading || !contact ? (
           <div className="flex items-center justify-center h-full">
@@ -469,40 +469,40 @@ export function ContactDetailView({
 
             {/* Tabs */}
             <Tabs defaultValue="details" className="flex-1 flex flex-col min-h-0">
-              <TabsList className="bg-muted/50 border-b border-border mx-4 mt-3 max-w-[calc(100%-2rem)] justify-start overflow-x-auto">
+              <TabsList variant="line" className="mx-4 mt-2 w-auto max-w-[calc(100%-2rem)] justify-start gap-1 overflow-x-auto border-b border-border pb-1">
                 <TabsTrigger
                   value="details"
-                  className="data-active:bg-muted data-active:text-primary text-muted-foreground"
+                  className="flex-none px-2"
                 >
                   {t('tabs.details')}
                 </TabsTrigger>
                 <TabsTrigger
                   value="tags"
-                  className="data-active:bg-muted data-active:text-primary text-muted-foreground"
+                  className="flex-none px-2"
                 >
                   {t('tabs.tags')}
                 </TabsTrigger>
                 <TabsTrigger
                   value="notes"
-                  className="data-active:bg-muted data-active:text-primary text-muted-foreground"
+                  className="flex-none px-2"
                 >
                   {t('tabs.notes')}
                 </TabsTrigger>
                 <TabsTrigger
                   value="custom"
-                  className="data-active:bg-muted data-active:text-primary text-muted-foreground"
+                  className="flex-none px-2"
                 >
                   {t('tabs.custom')}
                 </TabsTrigger>
                 <TabsTrigger
                   value="deals"
-                  className="data-active:bg-muted data-active:text-primary text-muted-foreground"
+                  className="flex-none px-2"
                 >
                   {t('tabs.deals')}
                 </TabsTrigger>
                 <TabsTrigger
                   value="campaigns"
-                  className="data-active:bg-muted data-active:text-primary text-muted-foreground"
+                  className="flex-none px-2"
                 >
                   {t('tabs.campaigns')}
                 </TabsTrigger>
@@ -585,17 +585,13 @@ export function ContactDetailView({
                             key={tag.id}
                             onClick={() => toggleTag(tag.id)}
                             disabled={savingTags}
-                            className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-all cursor-pointer ${
+                            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                               selected
-                                ? 'ring-2 ring-primary ring-offset-1 ring-offset-border'
-                                : 'opacity-50 hover:opacity-80'
+                                ? 'border-primary bg-primary-soft text-foreground'
+                                : 'border-border bg-card text-muted-foreground hover:text-foreground'
                             }`}
-                            style={{
-                              backgroundColor: tag.color + '20',
-                              color: tag.color,
-                            }}
                           >
-                            {selected && <Check className="size-3 mr-1" />}
+                            {selected ? <Check className="size-3 text-primary" /> : <span aria-hidden className="size-1.5 shrink-0 rounded-full" style={{ backgroundColor: tag.color }} />}
                             {tag.name}
                           </button>
                         );

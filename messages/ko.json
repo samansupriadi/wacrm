@@ -379,7 +379,7 @@
       "whatsappNotConnected": "WhatsApp®이 연결되어 있지 않습니다. 설정으로 이동해 계정을 연결하세요."
     },
     "conversationList": {
-      "searchPlaceholder": "대화 검색...",
+      "searchPlaceholder": "Search name or message",
       "filterAll": "전체",
       "filterUnread": "읽지 않음",
       "filterWaiting": "답장 대기",
@@ -410,7 +410,10 @@
       "allDivisions": "All divisions",
       "noDivision": "No division",
       "queueUnassigned": "Unassigned: {count}",
-      "queueWaiting": "Awaiting reply: {count}"
+      "queueWaiting": "Awaiting reply: {count}",
+      "rowClosed": "Resolved",
+      "rowPending": "Pending",
+      "rowUnassigned": "Unassigned"
     },
     "messageThread": {
       "backToConversations": "대화 목록으로 돌아가기",
@@ -468,7 +471,7 @@
       "templates": "템플릿",
       "readOnlyPlaceholder": "읽기 전용 — 뷰어는 열람만 가능하고 답장할 수 없습니다",
       "sessionExpiredPlaceholder": "세션 만료 - 템플릿을 사용하세요",
-      "typeMessagePlaceholder": "메시지를 입력하세요... (줄바꿈은 Shift+Enter)",
+      "typeMessagePlaceholder": "Type a message",
       "readOnlyTitle": "읽기 전용 — 현재 역할로는 메시지를 보낼 수 없습니다",
       "recording": "녹음 중… {current} / {max}",
       "cancel": "취소",
@@ -2288,6 +2291,10 @@
         "rose": {
           "name": "로즈",
           "tagline": "소비자 브랜드, 크리에이터, 라이프스타일에 어울리는 대담하고 현대적인 색상입니다."
+        },
+        "sinergi": {
+          "name": "Sinergi",
+          "tagline": "The default — Sinergi Foundation green."
         }
       }
     },
@@ -4580,5 +4587,51 @@
     "score3": "3 - Neutral",
     "score2": "2 - Dissatisfied",
     "score1": "1 - Very dissatisfied"
+  },
+  "Nav": {
+    "primary": "Main navigation",
+    "moduleNav": "{module} navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "collapsePanel": "Hide menu panel",
+    "expandPanel": "Show menu panel",
+    "notifications": "Notifications",
+    "unreadNotifications": "{count} unread notifications",
+    "unreadConversations": "{count} unread conversations",
+    "help": "Help",
+    "affiliate": "Affiliate",
+    "platformAdmin": "Platform admin",
+    "beta": "Beta",
+    "modules": {
+      "dashboard": "Dashboard",
+      "inbox": "Inbox",
+      "contacts": "Contacts",
+      "marketing": "Marketing",
+      "reports": "Reports",
+      "automation": "Automation",
+      "settings": "Settings"
+    },
+    "items": {
+      "inboxAll": "All conversations",
+      "inboxUnread": "Unread",
+      "inboxWaiting": "Awaiting reply",
+      "inboxUnassigned": "Unassigned",
+      "inboxExpiring": "Session ending soon",
+      "inboxExpired": "Session ended",
+      "inboxClosed": "Resolved",
+      "contacts": "Contacts",
+      "pipelines": "Pipelines",
+      "broadcasts": "Broadcasts",
+      "recipientLists": "Recipient lists",
+      "social": "Social posts",
+      "media": "Media",
+      "reportCampaigns": "Campaigns & cost",
+      "reportSla": "SLA & agents",
+      "reportCsat": "CSAT",
+      "reportExports": "Exports",
+      "automations": "Automations",
+      "flows": "Flows",
+      "agents": "AI agents"
+    }
   }
 }

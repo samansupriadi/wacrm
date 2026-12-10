@@ -379,7 +379,7 @@
       "whatsappNotConnected": "O WhatsApp® não está conectado. Vá em Configurações para conectar sua conta."
     },
     "conversationList": {
-      "searchPlaceholder": "Buscar conversas...",
+      "searchPlaceholder": "Search name or message",
       "filterAll": "Todas",
       "filterUnread": "Não lidas",
       "filterWaiting": "Aguardando resposta",
@@ -410,7 +410,10 @@
       "allDivisions": "All divisions",
       "noDivision": "No division",
       "queueUnassigned": "Unassigned: {count}",
-      "queueWaiting": "Awaiting reply: {count}"
+      "queueWaiting": "Awaiting reply: {count}",
+      "rowClosed": "Resolved",
+      "rowPending": "Pending",
+      "rowUnassigned": "Unassigned"
     },
     "messageThread": {
       "backToConversations": "Voltar às conversas",
@@ -468,7 +471,7 @@
       "templates": "Modelos",
       "readOnlyPlaceholder": "Somente leitura — visualizadores podem navegar, mas não responder",
       "sessionExpiredPlaceholder": "Sessão expirada - use um modelo",
-      "typeMessagePlaceholder": "Digite uma mensagem... (Shift+Enter para nova linha)",
+      "typeMessagePlaceholder": "Type a message",
       "readOnlyTitle": "Somente leitura — sua função não pode enviar mensagens",
       "recording": "Gravando… {current} / {max}",
       "cancel": "Cancelar",
@@ -2271,7 +2274,7 @@
       "themes": {
         "violet": {
           "name": "Violeta",
-          "tagline": "O padrão — transmite confiança com um toque descontraído."
+          "tagline": "Transmite confiança com um toque descontraído."
         },
         "emerald": {
           "name": "Esmeralda",
@@ -2288,6 +2291,10 @@
         "rose": {
           "name": "Rosa",
           "tagline": "Marcante e moderno — para marcas de consumo, criadores de conteúdo e estilo de vida."
+        },
+        "sinergi": {
+          "name": "Sinergi",
+          "tagline": "The default — Sinergi Foundation green."
         }
       }
     },
@@ -4580,5 +4587,51 @@
     "score3": "3 - Neutral",
     "score2": "2 - Dissatisfied",
     "score1": "1 - Very dissatisfied"
+  },
+  "Nav": {
+    "primary": "Main navigation",
+    "moduleNav": "{module} navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "collapsePanel": "Hide menu panel",
+    "expandPanel": "Show menu panel",
+    "notifications": "Notifications",
+    "unreadNotifications": "{count} unread notifications",
+    "unreadConversations": "{count} unread conversations",
+    "help": "Help",
+    "affiliate": "Affiliate",
+    "platformAdmin": "Platform admin",
+    "beta": "Beta",
+    "modules": {
+      "dashboard": "Dashboard",
+      "inbox": "Inbox",
+      "contacts": "Contacts",
+      "marketing": "Marketing",
+      "reports": "Reports",
+      "automation": "Automation",
+      "settings": "Settings"
+    },
+    "items": {
+      "inboxAll": "All conversations",
+      "inboxUnread": "Unread",
+      "inboxWaiting": "Awaiting reply",
+      "inboxUnassigned": "Unassigned",
+      "inboxExpiring": "Session ending soon",
+      "inboxExpired": "Session ended",
+      "inboxClosed": "Resolved",
+      "contacts": "Contacts",
+      "pipelines": "Pipelines",
+      "broadcasts": "Broadcasts",
+      "recipientLists": "Recipient lists",
+      "social": "Social posts",
+      "media": "Media",
+      "reportCampaigns": "Campaigns & cost",
+      "reportSla": "SLA & agents",
+      "reportCsat": "CSAT",
+      "reportExports": "Exports",
+      "automations": "Automations",
+      "flows": "Flows",
+      "agents": "AI agents"
+    }
   }
 }

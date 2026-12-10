@@ -27,6 +27,7 @@ import {
   periodStart,
   type ReportPeriod,
 } from '@/components/reports/period-select';
+import { appLocale, formatNumber, formatPercent } from '@/lib/app-locale';
 
 interface SurveyRow {
   id: string;
@@ -176,18 +177,18 @@ export default function CsatReportPage() {
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             <StatTile
               label={t('kpi.average')}
-              value={overall.average === null ? '—' : overall.average.toFixed(2)}
+              value={overall.average === null ? '—' : overall.average.toLocaleString(appLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               hint={t('kpi.outOf')}
             />
             <StatTile
               label={t('kpi.satisfied')}
-              value={overall.satisfied === null ? '—' : `${overall.satisfied}%`}
+              value={overall.satisfied === null ? '—' : formatPercent(overall.satisfied, 0)}
               tone={overall.satisfied === null ? undefined : overall.satisfied >= 80 ? 'good' : overall.satisfied >= 60 ? 'warn' : 'bad'}
             />
-            <StatTile label={t('kpi.sent')} value={sent.length.toLocaleString()} hint={t('kpi.failed', { count: rows.length - sent.length })} />
+            <StatTile label={t('kpi.sent')} value={formatNumber(sent.length)} hint={t('kpi.failed', { count: rows.length - sent.length })} />
             <StatTile
               label={t('kpi.responseRate')}
-              value={responseRate === null ? '—' : `${responseRate}%`}
+              value={responseRate === null ? '—' : formatPercent(responseRate, 0)}
               hint={t('kpi.responses', { count: overall.responses })}
             />
           </div>
@@ -232,8 +233,8 @@ export default function CsatReportPage() {
                       <TableCell className="font-medium text-foreground">{agentName(a.agentId || null)}</TableCell>
                       <TableCell className="text-right tabular-nums">{a.sent}</TableCell>
                       <TableCell className="text-right tabular-nums">{a.responses}</TableCell>
-                      <TableCell className="text-right tabular-nums">{a.average === null ? '—' : a.average.toFixed(2)}</TableCell>
-                      <TableCell className="text-right tabular-nums">{a.satisfied === null ? '—' : `${a.satisfied}%`}</TableCell>
+                      <TableCell className="text-right tabular-nums">{a.average === null ? '—' : a.average.toLocaleString(appLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</TableCell>
+                      <TableCell className="text-right tabular-nums">{a.satisfied === null ? '—' : formatPercent(a.satisfied, 0)}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

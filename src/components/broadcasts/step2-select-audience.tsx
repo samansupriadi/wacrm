@@ -25,6 +25,7 @@ import {
   ListChecks,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { formatNumber } from '@/lib/app-locale';
 
 type AudienceType = AudienceConfig['type'];
 type CustomFieldOperator = CustomFieldFilter['operator'];
@@ -499,7 +500,7 @@ export function Step2SelectAudience({
                     }`}
                   >
                     {list.name}
-                    <span className="tabular-nums opacity-70">{list.member_count.toLocaleString()}</span>
+                    <span className="tabular-nums opacity-70">{formatNumber(list.member_count)}</span>
                   </button>
                 );
               })}
@@ -556,7 +557,7 @@ export function Step2SelectAudience({
           <div className="flex items-center gap-2">
             <Users className="h-4 w-4 text-primary" />
             <span className="text-sm text-foreground">
-              {estimatedCount.toLocaleString()}
+              {formatNumber(estimatedCount)}
             </span>
             <span className="text-xs text-muted-foreground">{t('selectAudience.estimatedRecipients')}</span>
           </div>

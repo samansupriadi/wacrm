@@ -58,7 +58,7 @@ export function StatTile({
       <p className="text-xs text-muted-foreground">{label}</p>
       <p
         className={cn(
-          'mt-1 text-2xl font-semibold tabular-nums text-foreground',
+          'mt-1 text-lg font-semibold tabular-nums text-foreground sm:text-2xl',
           tone === 'good' && 'text-emerald-600 dark:text-emerald-400',
           tone === 'warn' && 'text-amber-600 dark:text-amber-400',
           tone === 'bad' && 'text-red-600 dark:text-red-400',
