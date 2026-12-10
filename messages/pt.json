@@ -75,7 +75,9 @@
     "affiliate": "Affiliate program",
     "media": "Media library",
     "social": "Social posts",
-    "reports": "Reports"
+    "reports": "Reports",
+    "agents": "AI agent",
+    "flows": "Flows"
   },
   "ModeToggle": {
     "switchMode": "Mudar para o modo {mode}"
@@ -406,7 +408,9 @@
       "sessionExpiredTitle": "A janela de 24 horas fechou. Faça o acompanhamento com um modelo.",
       "division": "Division",
       "allDivisions": "All divisions",
-      "noDivision": "No division"
+      "noDivision": "No division",
+      "queueUnassigned": "Unassigned: {count}",
+      "queueWaiting": "Awaiting reply: {count}"
     },
     "messageThread": {
       "backToConversations": "Voltar às conversas",
@@ -611,6 +615,22 @@
       "none": "No division",
       "clear": "Remove from division",
       "updateFailed": "Couldn't move the conversation to the division."
+    },
+    "views": {
+      "title": "Views",
+      "empty": "No saved views yet.",
+      "saveCurrent": "Save current filters",
+      "limit": "At most {max} views",
+      "saveTitle": "Save view",
+      "namePlaceholder": "e.g. Donors awaiting reply",
+      "saveHint": "Saves the status, tag, company and division filters now active. Only you can see it.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "View saved.",
+      "saveFailed": "Couldn't save the view.",
+      "delete": "Delete view",
+      "deleteConfirm": "Delete the view \"{name}\"?",
+      "deleteFailed": "Couldn't delete the view."
     }
   },
   "Contacts": {
@@ -707,7 +727,8 @@
         "tags": "Tags",
         "noTags": "Sem tags",
         "noDeals": "Sem negócios",
-        "addNotePlaceholder": "Adicionar uma nota..."
+        "addNotePlaceholder": "Adicionar uma nota...",
+        "campaigns": "Campaigns"
       },
       "actions": {
         "edit": "Editar",
@@ -831,6 +852,20 @@
       "toastRenameFailed": "Não foi possível renomear o campo.",
       "toastDeleteFailed": "Não foi possível excluir o campo.",
       "toastDeleted": "\"{name}\" excluído."
+    },
+    "campaignHistory": {
+      "title": "Campaign history",
+      "empty": "Hasn't received any broadcast yet.",
+      "deleted": "Deleted broadcast",
+      "latestOnly": "Showing the latest {count}.",
+      "status": {
+        "pending": "Pending",
+        "sent": "Sent",
+        "delivered": "Delivered",
+        "read": "Read",
+        "replied": "Replied",
+        "failed": "Failed"
+      }
     }
   },
   "Pipelines": {
@@ -1173,7 +1208,10 @@
         "language": "Idioma",
         "confirmTitle": "Confirmar disparo",
         "confirmDesc": "Você está prestes a enviar este disparo para <b>{count, number}</b> {count, plural, =1 {contato} other {contatos}} usando o modelo <b>{template}</b>. Esta ação não pode ser desfeita.",
-        "audienceList": "{count, plural, =1 {# recipient list} other {# recipient lists}}"
+        "audienceList": "{count, plural, =1 {# recipient list} other {# recipient lists}}",
+        "estimatedCost": "Estimated cost",
+        "estimatedCostHint": "{count, plural, =0 {No recipients yet} =1 {# recipient} other {# recipients}} × {rate} ({category}). Upper bound: Meta bills per delivered message; set rates in Reports → Campaigns & cost.",
+        "confirmCost": "Estimated cost at most: {cost}."
       }
     },
     "sending": {
@@ -2367,6 +2405,27 @@
         "saveSuccess": "Settings saved.",
         "saveFailed": "Couldn't save the settings.",
         "adminOnly": "Only admins can change these settings."
+      },
+      "assignment": {
+        "title": "Automatic assignment",
+        "description": "Hand conversations to online agents and move conversations that go unanswered.",
+        "loadFailed": "Couldn't load the assignment settings.",
+        "saveFailed": "Couldn't save the assignment settings.",
+        "saveSuccess": "Assignment settings saved.",
+        "autoAssign": "Assign automatically",
+        "autoAssignHint": "New unassigned conversations go to the online member with the Agent role who has the fewest open conversations.",
+        "cap": "Open conversations per agent (limit)",
+        "capPlaceholder": "No limit",
+        "capHint": "Agents at the limit get no new conversations from automatic assignment. Leave empty for no limit.",
+        "capInvalid": "Enter 1–1000, or leave empty.",
+        "idleReassign": "Move when the agent doesn't reply",
+        "idleReassignHint": "If the assigned agent hasn't replied after the time below (counted from the customer's message or the assignment, whichever is later), the conversation moves to another online agent, once per customer message.",
+        "idleMinutes": "Wait time (minutes)",
+        "idleHint": "5–1440 minutes.",
+        "idleInvalid": "Enter 5–1440.",
+        "rules": "Applies to customer messages from the last 24 hours. Only members with the Agent role are picked, never admins or owners. An agent counts as online when their status is Online and they were active in the last 5 minutes. If a conversation's division has agents, only its members are picked. Conversations the AI is answering are skipped. Runs every minute in the inbox cron.",
+        "save": "Save",
+        "adminOnly": "Only admins can change these settings."
       }
     },
     "aiConfig": {
@@ -3286,6 +3345,13 @@
       "too_many_keywords": "At most 10 keywords.",
       "keyword_too_long": "Each keyword can be at most 100 characters.",
       "limit": "At most {max} test cases per account."
+    },
+    "inboxViews": {
+      "name_required": "A view name is required.",
+      "name_too_long": "The view name can be at most 60 characters.",
+      "invalid_filters": "Invalid filters.",
+      "limit": "At most {max} saved views per user.",
+      "duplicate": "A view with this name already exists."
     }
   },
   "Billing": {
@@ -4415,7 +4481,8 @@
         "score": "Score",
         "respondedAt": "Answered",
         "error": "Error"
-      }
+      },
+      "columnResponses": "Responses"
     },
     "exports": {
       "newExport": "New export",

@@ -56,10 +56,13 @@ export function DivisionPicker({
           divisionId ? "text-primary" : "text-muted-foreground",
         )}
         aria-label={t("label")}
+        title={label}
         disabled={saving}
       >
         <Users className="h-3 w-3" />
-        <span className="hidden max-w-28 truncate sm:inline">{label}</span>
+        {/* The thread header is narrow next to the list and contact panel:
+            show the name only on very wide screens (tooltip otherwise). */}
+        <span className="hidden max-w-28 truncate 2xl:inline">{label}</span>
         <ChevronDown className="h-3 w-3" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="border-border bg-popover">

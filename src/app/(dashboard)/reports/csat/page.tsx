@@ -221,7 +221,7 @@ export default function CsatReportPage() {
                   <TableRow>
                     <TableHead>{t('csv.agent')}</TableHead>
                     <TableHead className="text-right">{t('kpi.sent')}</TableHead>
-                    <TableHead className="text-right">{t('kpi.responses', { count: 2 })}</TableHead>
+                    <TableHead className="text-right">{t('columnResponses')}</TableHead>
                     <TableHead className="text-right">{t('kpi.average')}</TableHead>
                     <TableHead className="text-right">{t('kpi.satisfied')}</TableHead>
                   </TableRow>

@@ -522,7 +522,15 @@ export function AiConfig() {
                 disabled={disabled || !autoReplyEnabled}
               >
                 <SelectTrigger id="ai-handoff">
-                  <SelectValue />
+                  {/* base-ui shows the raw value without children. */}
+                  <SelectValue>
+                    {handoffAgentId
+                      ? (() => {
+                          const m = members.find((x) => x.user_id === handoffAgentId);
+                          return m ? memberLabel(m) : t('handoffQueue');
+                        })()
+                      : t('handoffQueue')}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value={HANDOFF_QUEUE}>

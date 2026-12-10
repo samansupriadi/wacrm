@@ -35,6 +35,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { getDateLocale } from "@/i18n/date-locale";
 import { contactHandle } from "@/lib/whatsapp/wa-identity";
 import { useContactMask } from "@/hooks/use-contact-mask";
+import { CampaignHistory } from "@/components/contacts/campaign-history";
 import { addContactTag, deleteContactTag } from "@/lib/contacts/tag-api";
 
 interface ContactSidebarProps {
@@ -310,6 +311,12 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
               )}
             </div>
           </div>
+
+          {/* Divider */}
+          <div className="my-4 border-t border-border" />
+
+          {/* Campaign history */}
+          <CampaignHistory contactId={contact.id} />
 
           {/* Divider */}
           <div className="my-4 border-t border-border" />

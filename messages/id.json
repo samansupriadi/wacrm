@@ -75,7 +75,9 @@
     "affiliate": "Program afiliasi",
     "media": "Pustaka media",
     "social": "Posting Sosmed",
-    "reports": "Laporan"
+    "reports": "Laporan",
+    "agents": "Agen AI",
+    "flows": "Flow"
   },
   "ModeToggle": {
     "switchMode": "Beralih ke mode {mode}"
@@ -406,7 +408,9 @@
       "sessionExpiredTitle": "Jendela balasan 24 jam sudah ditutup. Follow up hanya bisa dengan template.",
       "division": "Divisi",
       "allDivisions": "Semua divisi",
-      "noDivision": "Tanpa divisi"
+      "noDivision": "Tanpa divisi",
+      "queueUnassigned": "Belum ditugaskan: {count}",
+      "queueWaiting": "Menunggu balasan: {count}"
     },
     "messageThread": {
       "backToConversations": "Kembali ke percakapan",
@@ -611,6 +615,22 @@
       "none": "Tanpa divisi",
       "clear": "Hapus dari divisi",
       "updateFailed": "Gagal memindahkan percakapan ke divisi."
+    },
+    "views": {
+      "title": "Tampilan",
+      "empty": "Belum ada tampilan tersimpan.",
+      "saveCurrent": "Simpan filter saat ini",
+      "limit": "Maksimal {max} tampilan",
+      "saveTitle": "Simpan tampilan",
+      "namePlaceholder": "Mis. Donatur belum dibalas",
+      "saveHint": "Menyimpan filter status, tag, perusahaan, dan divisi yang sedang aktif. Hanya terlihat oleh Anda.",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "saved": "Tampilan disimpan.",
+      "saveFailed": "Gagal menyimpan tampilan.",
+      "delete": "Hapus tampilan",
+      "deleteConfirm": "Hapus tampilan \"{name}\"?",
+      "deleteFailed": "Gagal menghapus tampilan."
     }
   },
   "Contacts": {
@@ -707,7 +727,8 @@
         "tags": "Tag",
         "noTags": "Tidak ada tag",
         "noDeals": "Tidak ada deal",
-        "addNotePlaceholder": "Tambahkan catatan..."
+        "addNotePlaceholder": "Tambahkan catatan...",
+        "campaigns": "Campaign"
       },
       "actions": {
         "edit": "Edit",
@@ -831,6 +852,20 @@
       "toastRenameFailed": "Tidak dapat mengganti nama kolom.",
       "toastDeleteFailed": "Tidak dapat menghapus kolom.",
       "toastDeleted": "\"{name}\" dihapus."
+    },
+    "campaignHistory": {
+      "title": "Riwayat campaign",
+      "empty": "Belum pernah menerima broadcast.",
+      "deleted": "Broadcast dihapus",
+      "latestOnly": "Menampilkan {count} terbaru.",
+      "status": {
+        "pending": "Menunggu",
+        "sent": "Terkirim",
+        "delivered": "Sampai",
+        "read": "Dibaca",
+        "replied": "Dibalas",
+        "failed": "Gagal"
+      }
     }
   },
   "Pipelines": {
@@ -1173,7 +1208,10 @@
         "language": "Bahasa",
         "confirmTitle": "Konfirmasi Broadcast",
         "confirmDesc": "Anda akan mengirim broadcast ini ke <b>{count, number}</b> {count, plural, =1 {kontak} other {kontak}} menggunakan template <b>{template}</b>. Tindakan ini tidak dapat dibatalkan.",
-        "audienceList": "{count, plural, =1 {# daftar penerima} other {# daftar penerima}}"
+        "audienceList": "{count, plural, =1 {# daftar penerima} other {# daftar penerima}}",
+        "estimatedCost": "Estimasi biaya",
+        "estimatedCostHint": "{count, plural, =0 {Belum ada penerima} other {# penerima}} × {rate} ({category}). Batas atas: Meta menagih per pesan terkirim; tarif diatur di Laporan → Campaign & biaya.",
+        "confirmCost": "Estimasi biaya maksimal: {cost}."
       }
     },
     "sending": {
@@ -2367,6 +2405,27 @@
         "saveSuccess": "Pengaturan disimpan.",
         "saveFailed": "Gagal menyimpan pengaturan.",
         "adminOnly": "Hanya admin yang dapat mengubah pengaturan ini."
+      },
+      "assignment": {
+        "title": "Penugasan otomatis",
+        "description": "Bagikan percakapan ke agen yang sedang online dan pindahkan percakapan yang tidak dibalas.",
+        "loadFailed": "Gagal memuat pengaturan penugasan.",
+        "saveFailed": "Gagal menyimpan pengaturan penugasan.",
+        "saveSuccess": "Pengaturan penugasan disimpan.",
+        "autoAssign": "Tugaskan otomatis",
+        "autoAssignHint": "Percakapan baru yang belum ditugaskan diberikan ke agen (peran Agen) yang online dengan percakapan terbuka paling sedikit.",
+        "cap": "Batas percakapan terbuka per agen",
+        "capPlaceholder": "Tanpa batas",
+        "capHint": "Agen yang sudah mencapai batas tidak mendapat percakapan baru dari penugasan otomatis. Kosongkan untuk tanpa batas.",
+        "capInvalid": "Isi angka 1–1000, atau kosongkan.",
+        "idleReassign": "Pindahkan jika agen tidak membalas",
+        "idleReassignHint": "Jika agen yang ditugaskan belum membalas setelah waktu di bawah (dihitung dari pesan pelanggan atau saat percakapan ditugaskan, mana yang lebih akhir), percakapan dipindahkan ke agen online lain, sekali per pesan pelanggan.",
+        "idleMinutes": "Waktu tunggu (menit)",
+        "idleHint": "5–1440 menit.",
+        "idleInvalid": "Isi angka 5–1440.",
+        "rules": "Berlaku untuk pesan pelanggan dalam 24 jam terakhir. Hanya anggota berperan Agen yang dipilih; admin dan pemilik tidak. Agen dianggap online jika statusnya Online dan aktif dalam 5 menit terakhir. Jika percakapan punya divisi yang beranggotakan agen, hanya anggota divisi itu yang dipilih. Percakapan yang sedang dijawab AI dilewati. Diproses tiap menit oleh cron inbox.",
+        "save": "Simpan",
+        "adminOnly": "Hanya admin yang bisa mengubah pengaturan ini."
       }
     },
     "aiConfig": {
@@ -3286,6 +3345,13 @@
       "too_many_keywords": "Maksimal 10 kata kunci.",
       "keyword_too_long": "Setiap kata kunci maksimal 100 karakter.",
       "limit": "Maksimal {max} test case per akun."
+    },
+    "inboxViews": {
+      "name_required": "Nama tampilan wajib diisi.",
+      "name_too_long": "Nama tampilan maksimal 60 karakter.",
+      "invalid_filters": "Filter tidak valid.",
+      "limit": "Maksimal {max} tampilan tersimpan per pengguna.",
+      "duplicate": "Sudah ada tampilan dengan nama ini."
     }
   },
   "Billing": {
@@ -4415,7 +4481,8 @@
         "score": "Skor",
         "respondedAt": "Dijawab",
         "error": "Error"
-      }
+      },
+      "columnResponses": "Jawaban"
     },
     "exports": {
       "newExport": "Ekspor baru",

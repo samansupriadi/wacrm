@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/card";
 import { SettingsPanelHead } from "./settings-panel-head";
 import { AutoResolveSettings } from "./auto-resolve-settings";
+import { AssignmentSettings } from "./assignment-settings";
 
 export function InboxSettings() {
   const { accountId, canEditSettings, profileLoading } = useAuth();
@@ -125,6 +126,7 @@ export function InboxSettings() {
           )}
         </CardContent>
       </Card>
+      <AssignmentSettings />
       <AutoResolveSettings />
     </section>
   );

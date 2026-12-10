@@ -608,7 +608,10 @@ function InboxPageInner() {
   const hasActiveConv = !!activeConversation;
 
   return (
-    <div className="-m-4 flex h-[calc(100vh-3.5rem)] flex-col overflow-hidden sm:-m-6">
+    // Fills the space left in <main> under any account/subscription
+    // banners (see dashboard-shell); a fixed 100vh calc ignored them and
+    // pushed the bottom of the panes off-screen.
+    <div data-fill-main className="-m-4 flex min-h-0 flex-1 flex-col overflow-hidden sm:-m-6">
       {/* WhatsApp connection banner — in the flex column, not absolute,
           so it pushes the panels down instead of overlapping them. */}
       {whatsappConnected === false && (

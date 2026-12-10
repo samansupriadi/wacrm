@@ -64,7 +64,24 @@ bukan batas akses data.
 batas balasan AI tercapai (`ai_configs.handoff_on_limit`), daftar pertanyaan
 tak terjawab (`ai_unanswered_questions`), dan test case (`ai_test_cases`).
 
-Migrasi terakhir: `076_ai_quality.sql`.
+Riwayat campaign per kontak tampil di panel kontak inbox dan tab Campaign di detail kontak (index migrasi 077).
+
+**Tampilan inbox tersimpan** (migrasi 078, `inbox_views`): tiap pengguna
+menyimpan kombinasi filter (status, tag, perusahaan, divisi) lewat menu
+"Tampilan" di daftar percakapan; hanya terlihat pemiliknya. Footer daftar
+menampilkan antrean "Belum ditugaskan" dan "Menunggu balasan".
+
+**Penugasan otomatis** (Pengaturan → Inbox, migrasi 079): cron
+`/api/inbox/cron` menugaskan percakapan yang menunggu balasan ke agen online
+dengan beban paling sedikit (di dalam divisinya bila divisi punya anggota),
+menghormati batas percakapan terbuka per agen, dan memindahkan percakapan
+yang tidak dibalas agen setelah X menit (sekali per pesan pelanggan; waktu
+dihitung dari pesan pelanggan atau `conversations.assigned_at`, mana yang
+lebih akhir). Hanya anggota berperan Agen yang dipilih otomatis.
+Hanya pesan pelanggan 24 jam terakhir; percakapan yang dijawab AI dilewati.
+Langkah otomasi "assign → round robin" kini memakai pemilih yang sama.
+
+Migrasi terakhir: `079_auto_assign.sql`.
 
 ## Server produksi
 

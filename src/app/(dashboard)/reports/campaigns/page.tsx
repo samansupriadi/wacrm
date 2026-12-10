@@ -11,10 +11,14 @@ import { getDateLocale } from '@/i18n/date-locale';
 import { fetchAllPages } from '@/lib/supabase/paged-query';
 import {
   DEFAULT_RATE_CARD,
+  RATE_CARD_COLUMNS,
+  formatMoney,
   rate,
+  rateCardFromRow,
   summarizeCampaignCosts,
   type CampaignBroadcast,
   type RateCard,
+  type RateCardRow,
   type TemplateCategory,
   type TemplateRef,
 } from '@/lib/reports/campaign-cost';
@@ -34,22 +38,10 @@ import { RateCardDialog } from '@/components/reports/rate-card-dialog';
 const BROADCAST_COLUMNS =
   'id, name, template_name, template_language, status, total_recipients, sent_count, delivered_count, read_count, replied_count, failed_count, created_at';
 
-function money(value: number, currency: string, fractionDigits = 0) {
-  try {
-    return new Intl.NumberFormat(undefined, {
-      style: 'currency',
-      currency,
-      minimumFractionDigits: fractionDigits,
-      maximumFractionDigits: fractionDigits,
-    }).format(value);
-  } catch {
-    return `${currency} ${value.toFixed(fractionDigits)}`;
-  }
-}
-
 export default function CampaignReportPage() {
   const t = useTranslations('Reports.campaigns');
-  const dateLocale = getDateLocale(useLocale());
+  const locale = useLocale();
+  const dateLocale = getDateLocale(locale);
   const { accountId, canEditSettings } = useAuth();
 
   const [period, setPeriod] = useState<ReportPeriod>(30);
@@ -79,20 +71,13 @@ export default function CampaignReportPage() {
         supabase.from('message_templates').select('name, language, category'),
         supabase
           .from('accounts')
-          .select('wa_rate_currency, wa_rate_marketing, wa_rate_utility, wa_rate_authentication')
+          .select(RATE_CARD_COLUMNS)
           .eq('id', accountId)
           .maybeSingle(),
       ]);
       setBroadcasts(rows);
       setTemplates((tpl.data as TemplateRef[]) ?? []);
-      if (account.data) {
-        setRates({
-          currency: account.data.wa_rate_currency,
-          Marketing: Number(account.data.wa_rate_marketing),
-          Utility: Number(account.data.wa_rate_utility),
-          Authentication: Number(account.data.wa_rate_authentication),
-        });
-      }
+      if (account.data) setRates(rateCardFromRow(account.data as RateCardRow));
       setError(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : t('loadFailed'));
@@ -159,7 +144,7 @@ export default function CampaignReportPage() {
             <StatTile label={t('kpi.read')} value={`${rate(totals.read, base)}%`} hint={totals.read.toLocaleString()} />
             <StatTile label={t('kpi.replied')} value={`${rate(totals.replied, base)}%`} hint={totals.replied.toLocaleString()} />
             <StatTile label={t('kpi.failed')} value={`${rate(totals.failed, base)}%`} hint={totals.failed.toLocaleString()} tone={totals.failed > 0 ? 'bad' : undefined} />
-            <StatTile label={t('kpi.cost')} value={money(totals.cost, rates.currency)} hint={t('kpi.estimate')} />
+            <StatTile label={t('kpi.cost')} value={formatMoney(totals.cost, rates.currency, 0, locale)} hint={t('kpi.estimate')} />
           </div>
 
           <div className="grid gap-3 md:grid-cols-3">
@@ -168,11 +153,11 @@ export default function CampaignReportPage() {
                 <div className="flex items-center justify-between">
                   <p className="text-sm font-medium text-foreground">{t(`rates.category.${category}`)}</p>
                   <p className="text-xs text-muted-foreground">
-                    {t('perMessage', { rate: money(rates[category], rates.currency, 2) })}
+                    {t('perMessage', { rate: formatMoney(rates[category], rates.currency, 2, locale) })}
                   </p>
                 </div>
                 <p className="mt-2 text-lg font-semibold tabular-nums text-foreground">
-                  {money(summary.byCategory[category].cost, rates.currency)}
+                  {formatMoney(summary.byCategory[category].cost, rates.currency, 0, locale)}
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {t('deliveredCount', { count: summary.byCategory[category].delivered })}
@@ -224,7 +209,7 @@ export default function CampaignReportPage() {
                       <TableCell className="hidden text-right tabular-nums lg:table-cell">{rate(r.read, r.recipients)}%</TableCell>
                       <TableCell className="hidden text-right tabular-nums lg:table-cell">{rate(r.replied, r.recipients)}%</TableCell>
                       <TableCell className="text-right tabular-nums">{r.failed.toLocaleString()}</TableCell>
-                      <TableCell className="text-right tabular-nums">{money(r.cost, rates.currency)}</TableCell>
+                      <TableCell className="text-right tabular-nums">{formatMoney(r.cost, rates.currency, 0, locale)}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
