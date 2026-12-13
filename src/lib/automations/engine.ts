@@ -868,6 +868,9 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
         agentId = (await chooseAgentForAccount(db, args.automation.account_id)) ?? undefined
       }
       if (!agentId) return 'no agent resolved'
+      // Deliberately does not fire `conversation_assigned` (see
+      // fireConversationAssigned): an automation on that trigger with this
+      // step would otherwise re-trigger itself.
       await db
         .from('conversations')
         .update({ assigned_agent_id: agentId })

@@ -482,7 +482,7 @@
       "document": "문서",
       "voiceNote": "음성 메모",
       "sendTemplate": "템플릿 보내기",
-      "aiNotConfigured": "AI가 아직 설정되지 않았습니다 — 설정 → AI 어시스턴트에서 활성화하세요.",
+      "aiNotConfigured": "AI가 아직 설정되지 않았습니다 — Automation → AI agents → 설정에서 활성화하세요.",
       "draftFailed": "답장 초안을 작성하지 못했습니다.",
       "draftEmpty": "어시스턴트가 답장을 반환하지 않았습니다.",
       "aiUnreachable": "AI 어시스턴트에 연결할 수 없습니다.",
@@ -2766,7 +2766,33 @@
     "rowDescriptionPlaceholder": "설명 (선택)",
     "addRow": "행 추가",
     "addSection": "섹션 추가",
-    "defaultListButton": "메뉴"
+    "defaultListButton": "메뉴",
+    "errors": {
+      "payloadRequired": "대화형 메시지 내용을 입력하세요.",
+      "bodyRequired": "본문 텍스트를 입력하세요.",
+      "bodyTooLong": "본문 텍스트가 {max}자 제한을 초과합니다.",
+      "headerTooLong": "헤더가 {max}자 제한을 초과합니다.",
+      "footerTooLong": "푸터가 {max}자 제한을 초과합니다.",
+      "buttonsRequired": "답장 버튼을 하나 이상 추가하세요.",
+      "tooManyButtons": "답장 버튼 메시지는 최대 {max}개의 버튼만 허용됩니다.",
+      "buttonIdRequired": "모든 버튼에 ID가 필요합니다.",
+      "duplicateButtonId": "버튼 ID \"{id}\"가 두 번 이상 사용되었습니다.",
+      "buttonLabelRequired": "모든 버튼에 라벨이 필요합니다.",
+      "buttonLabelTooLong": "버튼 라벨 \"{label}\"이(가) {max}자 제한을 초과합니다.",
+      "listButtonLabelRequired": "목록에 버튼 라벨이 필요합니다.",
+      "listButtonLabelTooLong": "목록 버튼 라벨이 {max}자 제한을 초과합니다.",
+      "sectionsRequired": "목록 섹션을 하나 이상 추가하세요.",
+      "tooManySections": "목록은 최대 {max}개의 섹션만 허용됩니다.",
+      "sectionRowsRequired": "모든 목록 섹션에 행이 필요합니다.",
+      "rowIdRequired": "모든 목록 행에 ID가 필요합니다.",
+      "duplicateRowId": "행 ID \"{id}\"가 두 번 이상 사용되었습니다.",
+      "rowTitleRequired": "모든 목록 행에 제목이 필요합니다.",
+      "rowTitleTooLong": "행 제목 \"{title}\"이(가) {max}자 제한을 초과합니다.",
+      "rowDescriptionTooLong": "행 설명이 {max}자 제한을 초과합니다.",
+      "rowsRequired": "목록 행을 하나 이상 추가하세요.",
+      "tooManyRows": "목록은 총 최대 {max}개의 행만 허용됩니다.",
+      "invalidKind": "답장 버튼 또는 목록을 선택하세요."
+    }
   },
   "DashboardShell": {
     "loading": "불러오는 중..."
@@ -3199,7 +3225,7 @@
       "deleteConfigFailed": "AI 설정을 삭제하지 못했습니다",
       "conversationIdRequired": "conversation_id는 필수입니다",
       "storedKeyUndecryptable": "저장된 API 키를 복호화할 수 없습니다.",
-      "notConfigured": "AI 어시스턴트가 설정되지 않았습니다. 설정 → AI 어시스턴트에서 활성화하세요.",
+      "notConfigured": "AI 어시스턴트가 설정되지 않았습니다. Automation → AI agents → 설정에서 활성화하세요.",
       "noMessages": "아직 초안을 작성할 메시지가 없습니다.",
       "messagesRequired": "messages는 필수입니다",
       "sendMessageToTest": "에이전트를 테스트하려면 메시지를 보내세요.",
@@ -3218,7 +3244,7 @@
         "updatedKeywordOnly": "키워드 검색만으로 업데이트되었습니다 — 임베딩 키를 복호화할 수 없습니다(ENCRYPTION_KEY를 확인한 후 키를 다시 입력하세요).",
         "deleteDocFailed": "문서를 삭제하지 못했습니다",
         "loadDocsFailed": "문서 목록을 불러오지 못했습니다",
-        "reindexKeyCorrupt": "임베딩 키를 복호화할 수 없습니다(ENCRYPTION_KEY를 확인한 후 설정 → AI 어시스턴트에서 키를 다시 입력하세요). 재색인된 항목이 없습니다.",
+        "reindexKeyCorrupt": "임베딩 키를 복호화할 수 없습니다(ENCRYPTION_KEY를 확인한 후 Automation → AI agents → 설정에서 키를 다시 입력하세요). 재색인된 항목이 없습니다.",
         "loadKbFailed": "지식베이스를 불러오지 못했습니다",
         "titleContentRequired": "제목과 내용은 필수입니다",
         "saveDocFailed": "문서를 저장하지 못했습니다",
@@ -3359,6 +3385,10 @@
       "invalid_filters": "Invalid filters.",
       "limit": "At most {max} saved views per user.",
       "duplicate": "A view with this name already exists."
+    },
+    "inbox": {
+      "agentIdRequired": "agent_id는 상담원 ID 또는 null이어야 합니다.",
+      "assignFailed": "담당자를 변경하지 못했습니다."
     }
   },
   "Billing": {

@@ -1,7 +1,8 @@
-import { NextResponse } from 'next/server'
+import { NextResponse, after } from 'next/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
 import { getT } from '@/lib/i18n/translate'
+import { fireConversationAssigned } from '@/lib/automations/assignment-trigger'
 
 const t = getT('Api')
 
@@ -16,8 +17,9 @@ type Params = { params: Promise<{ conversationId: string }> }
  * Body: { paused: boolean, assign_to_me?: boolean }
  *   - paused: true  → pause the bot here (a human is taking over). When
  *                     `assign_to_me` is set, also assign the thread to the
- *                     caller (the usual "Take over" flow). Assignment
- *                     fires the `on_conversation_assigned` trigger.
+ *                     caller (the usual "Take over" flow). A new
+ *                     assignee runs the `conversation_assigned`
+ *                     automations.
  *   - paused: false → hand the thread back to the bot: clear the pause,
  *                     reset the per-conversation reply count so it gets
  *                     fresh slots, and clear the handoff note. If the
@@ -50,7 +52,7 @@ export async function POST(request: Request, { params }: Params) {
     // Confirm the conversation is in the caller's account before writing.
     const { data: conv, error: convErr } = await supabase
       .from('conversations')
-      .select('id')
+      .select('id, assigned_agent_id')
       .eq('id', conversationId)
       .eq('account_id', accountId)
       .maybeSingle()
@@ -96,6 +98,12 @@ export async function POST(request: Request, { params }: Params) {
       return NextResponse.json(
         { error: t('ai.updateConversationFailed') },
         { status: 500 },
+      )
+    }
+
+    if (paused && assignToMe && conv.assigned_agent_id !== userId) {
+      after(() =>
+        fireConversationAssigned({ accountId, conversationId, agentId: userId }),
       )
     }
 
