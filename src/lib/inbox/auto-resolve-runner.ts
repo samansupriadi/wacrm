@@ -20,6 +20,7 @@ import {
   serviceWindowOpen,
 } from './csat';
 import { runAssignment } from './auto-assign-runner';
+import { fireConversationAssigned } from '@/lib/automations/assignment-trigger';
 
 type Db = ReturnType<typeof supabaseAdmin>;
 
@@ -37,7 +38,7 @@ export async function runInboxCron(db: Db = supabaseAdmin(), now = Date.now()): 
   const idleClosed = await autoResolveIdle(db, now);
   const surveys = await sendPendingSurveys(db, now, idleClosed);
   // Assignment failures are logged per account and never fail the cron.
-  const assignment = await runAssignment(db, now).catch((err) => {
+  const assignment = await runAssignment(db, now, fireConversationAssigned).catch((err) => {
     console.error('[inbox cron] assignment step failed:', err instanceof Error ? err.message : err);
     return { assigned: 0, reassigned: 0 };
   });

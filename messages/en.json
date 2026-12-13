@@ -482,7 +482,7 @@
       "document": "Document",
       "voiceNote": "Voice note",
       "sendTemplate": "Send template",
-      "aiNotConfigured": "AI isn't set up yet — enable it in Settings → AI Assistant.",
+      "aiNotConfigured": "AI isn't set up yet — enable it in Automation → AI agents → Setup.",
       "draftFailed": "Couldn't draft a reply.",
       "draftEmpty": "The assistant didn't return a reply.",
       "aiUnreachable": "Couldn't reach the AI assistant.",
@@ -2766,7 +2766,33 @@
     "rowDescriptionPlaceholder": "Description (optional)",
     "addRow": "Add row",
     "addSection": "Add section",
-    "defaultListButton": "Menu"
+    "defaultListButton": "Menu",
+    "errors": {
+      "payloadRequired": "Interactive message content is required.",
+      "bodyRequired": "Body text is required.",
+      "bodyTooLong": "Body text exceeds the {max}-character limit.",
+      "headerTooLong": "Header exceeds the {max}-character limit.",
+      "footerTooLong": "Footer exceeds the {max}-character limit.",
+      "buttonsRequired": "Add at least one reply button.",
+      "tooManyButtons": "A reply-button message allows at most {max} buttons.",
+      "buttonIdRequired": "Every button needs an ID.",
+      "duplicateButtonId": "Button ID \"{id}\" is used more than once.",
+      "buttonLabelRequired": "Every button needs a label.",
+      "buttonLabelTooLong": "Button label \"{label}\" exceeds the {max}-character limit.",
+      "listButtonLabelRequired": "The list needs a button label.",
+      "listButtonLabelTooLong": "List button label exceeds the {max}-character limit.",
+      "sectionsRequired": "Add at least one list section.",
+      "tooManySections": "A list allows at most {max} sections.",
+      "sectionRowsRequired": "Every list section needs rows.",
+      "rowIdRequired": "Every list row needs an ID.",
+      "duplicateRowId": "Row ID \"{id}\" is used more than once.",
+      "rowTitleRequired": "Every list row needs a title.",
+      "rowTitleTooLong": "Row title \"{title}\" exceeds the {max}-character limit.",
+      "rowDescriptionTooLong": "Row description exceeds the {max}-character limit.",
+      "rowsRequired": "Add at least one list row.",
+      "tooManyRows": "A list allows at most {max} rows in total.",
+      "invalidKind": "Choose reply buttons or a list."
+    }
   },
   "DashboardShell": {
     "loading": "Loading..."
@@ -3199,7 +3225,7 @@
       "deleteConfigFailed": "Failed to delete AI configuration",
       "conversationIdRequired": "conversation_id is required",
       "storedKeyUndecryptable": "Stored API key could not be decrypted.",
-      "notConfigured": "AI assistant is not set up. Enable it in Settings → AI Assistant.",
+      "notConfigured": "AI assistant is not set up. Enable it in Automation → AI agents → Setup.",
       "noMessages": "No messages to draft from yet.",
       "messagesRequired": "messages is required",
       "sendMessageToTest": "Send a message to test the agent.",
@@ -3218,7 +3244,7 @@
         "updatedKeywordOnly": "Updated with keyword search only — your embeddings key could not be decrypted (check ENCRYPTION_KEY, then re-enter the key).",
         "deleteDocFailed": "Failed to delete document",
         "loadDocsFailed": "Failed to load documents",
-        "reindexKeyCorrupt": "Your embeddings key could not be decrypted (check ENCRYPTION_KEY, then re-enter the key in Settings → AI Assistant). Nothing was reindexed.",
+        "reindexKeyCorrupt": "Your embeddings key could not be decrypted (check ENCRYPTION_KEY, then re-enter the key in Automation → AI agents → Setup). Nothing was reindexed.",
         "loadKbFailed": "Failed to load knowledge base",
         "titleContentRequired": "title and content are required",
         "saveDocFailed": "Failed to save document",
@@ -3359,6 +3385,10 @@
       "invalid_filters": "Invalid filters.",
       "limit": "At most {max} saved views per user.",
       "duplicate": "A view with this name already exists."
+    },
+    "inbox": {
+      "agentIdRequired": "agent_id must be an agent id or null.",
+      "assignFailed": "Could not update the assignment."
     }
   },
   "Billing": {

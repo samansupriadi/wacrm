@@ -482,7 +482,7 @@
       "document": "Documento",
       "voiceNote": "Nota de voz",
       "sendTemplate": "Enviar plantilla",
-      "aiNotConfigured": "La IA aún no está configurada; actívala en Configuración → Asistente de IA.",
+      "aiNotConfigured": "La IA aún no está configurada; actívala en Automation → AI agents → Configuración.",
       "draftFailed": "No se pudo redactar una respuesta.",
       "draftEmpty": "El asistente no devolvió una respuesta.",
       "aiUnreachable": "No se pudo conectar con el asistente de IA.",
@@ -2766,7 +2766,33 @@
     "rowDescriptionPlaceholder": "Descripción (opcional)",
     "addRow": "Agregar fila",
     "addSection": "Agregar sección",
-    "defaultListButton": "Menú"
+    "defaultListButton": "Menú",
+    "errors": {
+      "payloadRequired": "El contenido del mensaje interactivo es obligatorio.",
+      "bodyRequired": "El texto del cuerpo es obligatorio.",
+      "bodyTooLong": "El texto del cuerpo supera el límite de {max} caracteres.",
+      "headerTooLong": "El encabezado supera el límite de {max} caracteres.",
+      "footerTooLong": "El pie supera el límite de {max} caracteres.",
+      "buttonsRequired": "Añade al menos un botón de respuesta.",
+      "tooManyButtons": "Un mensaje con botones permite como máximo {max} botones.",
+      "buttonIdRequired": "Cada botón necesita un ID.",
+      "duplicateButtonId": "El ID de botón \"{id}\" se usa más de una vez.",
+      "buttonLabelRequired": "Cada botón necesita una etiqueta.",
+      "buttonLabelTooLong": "La etiqueta \"{label}\" supera el límite de {max} caracteres.",
+      "listButtonLabelRequired": "La lista necesita una etiqueta de botón.",
+      "listButtonLabelTooLong": "La etiqueta del botón de la lista supera el límite de {max} caracteres.",
+      "sectionsRequired": "Añade al menos una sección a la lista.",
+      "tooManySections": "Una lista permite como máximo {max} secciones.",
+      "sectionRowsRequired": "Cada sección de la lista necesita filas.",
+      "rowIdRequired": "Cada fila de la lista necesita un ID.",
+      "duplicateRowId": "El ID de fila \"{id}\" se usa más de una vez.",
+      "rowTitleRequired": "Cada fila de la lista necesita un título.",
+      "rowTitleTooLong": "El título de fila \"{title}\" supera el límite de {max} caracteres.",
+      "rowDescriptionTooLong": "La descripción de la fila supera el límite de {max} caracteres.",
+      "rowsRequired": "Añade al menos una fila a la lista.",
+      "tooManyRows": "Una lista permite como máximo {max} filas en total.",
+      "invalidKind": "Elige botones de respuesta o una lista."
+    }
   },
   "DashboardShell": {
     "loading": "Cargando..."
@@ -3199,7 +3225,7 @@
       "deleteConfigFailed": "Error al eliminar la configuración de IA",
       "conversationIdRequired": "conversation_id es obligatorio",
       "storedKeyUndecryptable": "No se pudo descifrar la clave de API guardada.",
-      "notConfigured": "El asistente de IA no está configurado. Actívalo en Configuración → Asistente de IA.",
+      "notConfigured": "El asistente de IA no está configurado. Actívalo en Automation → AI agents → Configuración.",
       "noMessages": "Aún no hay mensajes para generar un borrador.",
       "messagesRequired": "messages es obligatorio",
       "sendMessageToTest": "Envía un mensaje para probar el agente.",
@@ -3218,7 +3244,7 @@
         "updatedKeywordOnly": "Actualizado solo con búsqueda por palabras clave: no se pudo descifrar tu clave de embeddings (revisa ENCRYPTION_KEY y vuelve a ingresar la clave).",
         "deleteDocFailed": "Error al eliminar el documento",
         "loadDocsFailed": "Error al cargar los documentos",
-        "reindexKeyCorrupt": "No se pudo descifrar tu clave de embeddings (revisa ENCRYPTION_KEY y vuelve a ingresar la clave en Configuración → Asistente de IA). No se reindexó nada.",
+        "reindexKeyCorrupt": "No se pudo descifrar tu clave de embeddings (revisa ENCRYPTION_KEY y vuelve a ingresar la clave en Automation → AI agents → Configuración). No se reindexó nada.",
         "loadKbFailed": "Error al cargar la base de conocimiento",
         "titleContentRequired": "El título y el contenido son obligatorios",
         "saveDocFailed": "Error al guardar el documento",
@@ -3359,6 +3385,10 @@
       "invalid_filters": "Invalid filters.",
       "limit": "At most {max} saved views per user.",
       "duplicate": "A view with this name already exists."
+    },
+    "inbox": {
+      "agentIdRequired": "agent_id debe ser un ID de agente o null.",
+      "assignFailed": "No se pudo actualizar la asignación."
     }
   },
   "Billing": {

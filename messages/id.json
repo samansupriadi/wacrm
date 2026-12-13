@@ -482,7 +482,7 @@
       "document": "Dokumen",
       "voiceNote": "Pesan suara",
       "sendTemplate": "Kirim template",
-      "aiNotConfigured": "AI belum disiapkan — aktifkan di Pengaturan → Asisten AI.",
+      "aiNotConfigured": "AI belum disiapkan — aktifkan di Otomasi → Agen AI → Penyiapan.",
       "draftFailed": "Tidak dapat membuat draf balasan.",
       "draftEmpty": "Asisten tidak memberikan balasan.",
       "aiUnreachable": "Tidak dapat menghubungi asisten AI.",
@@ -2766,7 +2766,33 @@
     "rowDescriptionPlaceholder": "Deskripsi (opsional)",
     "addRow": "Tambah baris",
     "addSection": "Tambah bagian",
-    "defaultListButton": "Menu"
+    "defaultListButton": "Menu",
+    "errors": {
+      "payloadRequired": "Isi pesan interaktif wajib diisi.",
+      "bodyRequired": "Teks isi pesan wajib diisi.",
+      "bodyTooLong": "Teks isi melebihi batas {max} karakter.",
+      "headerTooLong": "Header melebihi batas {max} karakter.",
+      "footerTooLong": "Footer melebihi batas {max} karakter.",
+      "buttonsRequired": "Tambahkan minimal satu tombol balasan.",
+      "tooManyButtons": "Pesan tombol balasan maksimal {max} tombol.",
+      "buttonIdRequired": "Setiap tombol wajib punya ID.",
+      "duplicateButtonId": "ID tombol \"{id}\" dipakai lebih dari sekali.",
+      "buttonLabelRequired": "Setiap tombol wajib punya label.",
+      "buttonLabelTooLong": "Label tombol \"{label}\" melebihi batas {max} karakter.",
+      "listButtonLabelRequired": "Daftar wajib punya label tombol.",
+      "listButtonLabelTooLong": "Label tombol daftar melebihi batas {max} karakter.",
+      "sectionsRequired": "Tambahkan minimal satu bagian daftar.",
+      "tooManySections": "Daftar maksimal {max} bagian.",
+      "sectionRowsRequired": "Setiap bagian daftar wajib punya baris.",
+      "rowIdRequired": "Setiap baris daftar wajib punya ID.",
+      "duplicateRowId": "ID baris \"{id}\" dipakai lebih dari sekali.",
+      "rowTitleRequired": "Setiap baris daftar wajib punya judul.",
+      "rowTitleTooLong": "Judul baris \"{title}\" melebihi batas {max} karakter.",
+      "rowDescriptionTooLong": "Deskripsi baris melebihi batas {max} karakter.",
+      "rowsRequired": "Tambahkan minimal satu baris daftar.",
+      "tooManyRows": "Daftar maksimal {max} baris secara total.",
+      "invalidKind": "Pilih tombol balasan atau daftar."
+    }
   },
   "DashboardShell": {
     "loading": "Memuat..."
@@ -3199,7 +3225,7 @@
       "deleteConfigFailed": "Gagal menghapus konfigurasi AI",
       "conversationIdRequired": "conversation_id wajib diisi",
       "storedKeyUndecryptable": "API key yang tersimpan tidak dapat didekripsi.",
-      "notConfigured": "Asisten AI belum disiapkan. Aktifkan di Pengaturan → Asisten AI.",
+      "notConfigured": "Asisten AI belum disiapkan. Aktifkan di Otomasi → Agen AI → Penyiapan.",
       "noMessages": "Belum ada pesan untuk dijadikan dasar draf.",
       "messagesRequired": "messages wajib diisi",
       "sendMessageToTest": "Kirim pesan untuk menguji agen.",
@@ -3218,7 +3244,7 @@
         "updatedKeywordOnly": "Diperbarui hanya dengan pencarian kata kunci — key embeddings Anda tidak dapat didekripsi (periksa ENCRYPTION_KEY, lalu masukkan ulang key).",
         "deleteDocFailed": "Gagal menghapus dokumen",
         "loadDocsFailed": "Gagal memuat dokumen",
-        "reindexKeyCorrupt": "Key embeddings Anda tidak dapat didekripsi (periksa ENCRYPTION_KEY, lalu masukkan ulang key di Pengaturan → Asisten AI). Tidak ada yang diindeks ulang.",
+        "reindexKeyCorrupt": "Key embeddings Anda tidak dapat didekripsi (periksa ENCRYPTION_KEY, lalu masukkan ulang key di Otomasi → Agen AI → Penyiapan). Tidak ada yang diindeks ulang.",
         "loadKbFailed": "Gagal memuat basis pengetahuan",
         "titleContentRequired": "judul dan konten wajib diisi",
         "saveDocFailed": "Gagal menyimpan dokumen",
@@ -3359,6 +3385,10 @@
       "invalid_filters": "Filter tidak valid.",
       "limit": "Maksimal {max} tampilan tersimpan per pengguna.",
       "duplicate": "Sudah ada tampilan dengan nama ini."
+    },
+    "inbox": {
+      "agentIdRequired": "agent_id harus berupa ID agen atau null.",
+      "assignFailed": "Gagal mengubah penugasan."
     }
   },
   "Billing": {

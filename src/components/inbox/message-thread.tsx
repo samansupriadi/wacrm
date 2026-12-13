@@ -977,15 +977,21 @@ export function MessageThread({
     async (agentId: string | null) => {
       if (!conversation) return;
 
-      const supabase = createClient();
-      const { data, error } = await supabase
-        .from("conversations")
-        .update({ assigned_agent_id: agentId })
-        .eq("id", conversation.id)
-        .select("assigned_agent_id")
-        .single();
-
-      if (error) {
+      // Through the API rather than a direct row update, so a new
+      // assignee also runs the "Conversation assigned" automations.
+      let data: { assigned_agent_id?: string | null } | null = null;
+      try {
+        const res = await fetch(
+          `/api/inbox/conversations/${conversation.id}/assign`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ agent_id: agentId }),
+          },
+        );
+        data = await res.json().catch(() => null);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      } catch (error) {
         console.error("Failed to update assignment:", error);
         toast.error(t("assignmentUpdateFailed"));
         return;

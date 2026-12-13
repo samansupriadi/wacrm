@@ -18,6 +18,7 @@ import {
   type InteractiveMessagePayload,
 } from "@/lib/whatsapp/interactive";
 import { InteractivePreview } from "./interactive-preview";
+import { useInteractiveErrorText } from "./use-interactive-error-text";
 
 // ------------------------------------------------------------
 // Blank payload factories — used to seed a fresh builder and to
@@ -76,6 +77,7 @@ export function InteractiveBuilder({
   const t = useTranslations("Interactive");
   const [advanced, setAdvanced] = useState(false);
   const validation = validateInteractivePayload(value);
+  const errorText = useInteractiveErrorText();
 
   const setField = (patch: Partial<InteractiveMessagePayload>) =>
     onChange({ ...value, ...patch } as InteractiveMessagePayload);
@@ -167,7 +169,7 @@ export function InteractiveBuilder({
           </label>
 
           {!validation.ok && (
-            <p className="text-xs text-red-400">{validation.error}</p>
+            <p className="text-xs text-red-400">{errorText(validation)}</p>
           )}
         </div>
 

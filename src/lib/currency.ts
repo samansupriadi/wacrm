@@ -10,6 +10,7 @@
  * nothing is known.
  */
 
+import { appLocale } from "@/lib/app-locale";
 import { getT } from "@/lib/i18n/translate";
 
 /** App-wide fallback when no account/deal currency is available. */
@@ -62,6 +63,10 @@ export const CURRENCIES: CurrencyOption[] = [
  * rows, imports, or hand-edited data can hold malformed values like
  * "United States". We never let that crash a render — on a bad code
  * we fall back to "CODE 1,234".
+ *
+ * Grouping and symbol follow the UI language (`<html lang>`), not the
+ * browser's: an Indonesian UI shows "Rp 2.500.000" even in an English
+ * browser, instead of "IDR 2,500,000".
  */
 export function formatCurrency(
   value: number,
@@ -70,7 +75,7 @@ export function formatCurrency(
   const code = (currency || DEFAULT_CURRENCY).trim();
   const amount = Number(value) || 0;
   try {
-    return new Intl.NumberFormat(undefined, {
+    return new Intl.NumberFormat(appLocale(), {
       style: "currency",
       currency: code,
       minimumFractionDigits: 0,
@@ -79,7 +84,7 @@ export function formatCurrency(
   } catch {
     // Invalid ISO code — show the raw code + grouped number so the
     // value is still legible instead of throwing.
-    return `${code} ${new Intl.NumberFormat(undefined, {
+    return `${code} ${new Intl.NumberFormat(appLocale(), {
       maximumFractionDigits: 0,
     }).format(amount)}`;
   }
