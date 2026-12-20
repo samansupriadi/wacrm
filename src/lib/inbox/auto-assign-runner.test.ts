@@ -111,6 +111,36 @@ describe('runAssignment', () => {
     expect((await runAssignment(fakeDb(t), NOW + 60_000)).reassigned).toBe(0);
   });
 
+  it('reports each assignment and reassignment to onAssigned', async () => {
+    const t = base();
+    t.conversations = [
+      conv('new', { last_inbound_at: ago(10) }),
+      conv('idle', { assigned_agent_id: 'a1', last_inbound_at: ago(20) }),
+    ];
+    const events: { conversationId: string; agentId: string }[] = [];
+    const res = await runAssignment(fakeDb(t), NOW, (e) => {
+      expect(e.accountId).toBe(ACC);
+      events.push({ conversationId: e.conversationId, agentId: e.agentId });
+    });
+    expect(res).toEqual({ assigned: 1, reassigned: 1 });
+    const by = Object.fromEntries(t.conversations.map((c) => [c.id, c.assigned_agent_id]));
+    expect(events).toContainEqual({ conversationId: 'new', agentId: by.new });
+    expect(events).toContainEqual({ conversationId: 'idle', agentId: 'a2' });
+    expect(events).toHaveLength(2);
+  });
+
+  it('keeps sweeping when onAssigned throws', async () => {
+    const t = base();
+    t.conversations = [
+      conv('c1', { last_inbound_at: ago(10) }),
+      conv('c2', { last_inbound_at: ago(9) }),
+    ];
+    const res = await runAssignment(fakeDb(t), NOW, () => {
+      throw new Error('boom');
+    });
+    expect(res.assigned).toBe(2);
+  });
+
   it('skips conversations the AI bot is answering', async () => {
     const t = base();
     t.ai_configs = [{ account_id: ACC, is_active: true, auto_reply_enabled: true }];

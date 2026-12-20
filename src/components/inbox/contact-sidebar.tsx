@@ -37,7 +37,7 @@ import { contactHandle } from "@/lib/whatsapp/wa-identity";
 import { useContactMask } from "@/hooks/use-contact-mask";
 import { CampaignHistory } from "@/components/contacts/campaign-history";
 import { addContactTag, deleteContactTag } from "@/lib/contacts/tag-api";
-import { formatNumber } from '@/lib/app-locale';
+import { formatCurrency } from '@/lib/currency';
 
 interface ContactSidebarProps {
   contact: Contact | null;
@@ -339,8 +339,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                     </p>
                     <div className="mt-1 flex items-center justify-between text-xs text-muted-foreground">
                       <span>
-                        {deal.currency ?? "$"}
-                        {formatNumber(deal.value)}
+                        {formatCurrency(deal.value, deal.currency)}
                       </span>
                       {deal.stage && (
                         <span

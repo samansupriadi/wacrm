@@ -9,6 +9,7 @@ import { buildHandoffSummary } from './handoff'
 import { logAiUsage } from './usage'
 import { latestUserMessage } from './query'
 import type { ChatMessage } from './types'
+import { fireConversationAssigned } from '@/lib/automations/assignment-trigger'
 import {
   engineSendText,
   loadAccountMetaCredentials,
@@ -241,7 +242,7 @@ const MAX_QUESTION_LEN = 2000
  * question as unanswered (migration 076) so the knowledge base can be
  * improved. The pause is conditional on the bot still being on, so two
  * racing inbounds hand off (and log) once. Assigning fires the
- * `on_conversation_assigned` trigger, which notifies the agent.
+ * `conversation_assigned` automations; the database notifies the agent.
  */
 async function handOffToHuman(
   db: ReturnType<typeof supabaseAdmin>,
@@ -269,11 +270,19 @@ async function handOffToHuman(
   // Only set the assignee when a target is configured AND the thread
   // isn't already owned — never stomp an existing human assignment.
   if (args.handoffAgentId) {
-    await db
+    const { data: assigned } = await db
       .from('conversations')
       .update({ assigned_agent_id: args.handoffAgentId })
       .eq('id', args.conversationId)
       .is('assigned_agent_id', null)
+      .select('id')
+    if (assigned && assigned.length > 0) {
+      await fireConversationAssigned({
+        accountId: args.accountId,
+        conversationId: args.conversationId,
+        agentId: args.handoffAgentId,
+      })
+    }
   }
 
   const question = latestUserMessage(args.messages).trim()

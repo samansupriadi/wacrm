@@ -37,7 +37,23 @@ interface AccountRow {
   idle_reassign_minutes: number | null;
 }
 
-export async function runAssignment(db: Db = supabaseAdmin(), now = Date.now()): Promise<AssignmentResult> {
+/** A conversation the runner just gave to an agent. */
+export interface AssignedEvent {
+  accountId: string;
+  conversationId: string;
+  agentId: string;
+}
+
+/**
+ * `onAssigned` runs after each successful (re)assignment — the cron
+ * passes the `conversation_assigned` automation dispatch. Errors in it
+ * are logged and never stop the sweep.
+ */
+export async function runAssignment(
+  db: Db = supabaseAdmin(),
+  now = Date.now(),
+  onAssigned?: (event: AssignedEvent) => Promise<void> | void,
+): Promise<AssignmentResult> {
   const result: AssignmentResult = { assigned: 0, reassigned: 0 };
   const { data: accounts, error } = await db
     .from('accounts')
@@ -47,7 +63,7 @@ export async function runAssignment(db: Db = supabaseAdmin(), now = Date.now()):
 
   for (const account of (accounts ?? []) as AccountRow[]) {
     try {
-      const r = await runForAccount(db, account, now);
+      const r = await runForAccount(db, account, now, onAssigned);
       result.assigned += r.assigned;
       result.reassigned += r.reassigned;
     } catch (err) {
@@ -114,7 +130,20 @@ function bump(candidates: AgentCandidate[], userId: string, delta: number) {
   if (c) c.load += delta;
 }
 
-async function runForAccount(db: Db, account: AccountRow, now: number): Promise<AssignmentResult> {
+async function runForAccount(
+  db: Db,
+  account: AccountRow,
+  now: number,
+  onAssigned?: (event: AssignedEvent) => Promise<void> | void,
+): Promise<AssignmentResult> {
+  const notify = async (conversationId: string, agentId: string) => {
+    if (!onAssigned) return;
+    try {
+      await onAssigned({ accountId: account.id, conversationId, agentId });
+    } catch (err) {
+      console.error('[inbox cron] onAssigned failed:', conversationId, err instanceof Error ? err.message : err);
+    }
+  };
   const result: AssignmentResult = { assigned: 0, reassigned: 0 };
   const candidates = await loadCandidates(db, account.id, now);
   if (!candidates.some((c) => c.online)) return result;
@@ -152,6 +181,7 @@ async function runForAccount(db: Db, account: AccountRow, now: number): Promise<
       if (done && done.length > 0) {
         bump(candidates, agentId, 1);
         result.assigned++;
+        await notify(conv.id as string, agentId);
       }
     }
   }
@@ -192,6 +222,7 @@ async function runForAccount(db: Db, account: AccountRow, now: number): Promise<
         bump(candidates, agentId, 1);
         bump(candidates, from, -1);
         result.reassigned++;
+        await notify(conv.id as string, agentId);
       }
     }
   }

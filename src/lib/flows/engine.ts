@@ -41,6 +41,7 @@ import {
 } from "./meta-send";
 import { decideFallback, resolveFallbackPolicy } from "./fallback";
 import { addContactTagAndDispatch } from "@/lib/contacts/tag-events";
+import { fireConversationAssigned } from "@/lib/automations/assignment-trigger";
 import { removeContactTag } from "@/lib/contacts/tag-write";
 import { checkRunTimeout, markRunTimedOut, type RunTimeoutCheck } from "./timeout";
 import {
@@ -504,10 +505,26 @@ async function executeHandoff(
   };
   if (cfg.assign_to) convUpdate.assigned_agent_id = cfg.assign_to;
   if (run.conversation_id) {
+    let previousAgent: string | null = null;
+    if (cfg.assign_to) {
+      const { data: prev } = await db
+        .from("conversations")
+        .select("assigned_agent_id")
+        .eq("id", run.conversation_id)
+        .maybeSingle();
+      previousAgent = (prev?.assigned_agent_id as string | null) ?? null;
+    }
     await db
       .from("conversations")
       .update(convUpdate)
       .eq("id", run.conversation_id);
+    if (cfg.assign_to && cfg.assign_to !== previousAgent) {
+      await fireConversationAssigned({
+        accountId: run.account_id,
+        conversationId: run.conversation_id,
+        agentId: cfg.assign_to,
+      });
+    }
   }
   await logEvent(db, run.id, "handoff", node.node_key, {
     note: cfg.note ?? null,
