@@ -96,7 +96,7 @@ function SettingsPageInner() {
       {/* On desktop the module panel lists the sections; phones keep the
           horizontal section strip. */}
       <div className="lg:hidden">
-        <h1 className="text-xl font-medium text-foreground">{t('pageTitle')}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">{t('pageTitle')}</h1>
         <div className="mt-4">
           <SettingsRail active={section} onSelect={go} hints={hints} />
         </div>
