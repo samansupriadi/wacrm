@@ -95,8 +95,10 @@ function SettingsPageInner() {
     <div className="mx-auto max-w-5xl">
       {/* On desktop the module panel lists the sections; phones keep the
           horizontal section strip. */}
+      {/* On desktop the module panel already names the page, so the
+          title is kept for screen readers only. */}
+      <h1 className="text-2xl font-semibold tracking-tight text-foreground lg:sr-only">{t('pageTitle')}</h1>
       <div className="lg:hidden">
-        <h1 className="text-xl font-medium text-foreground">{t('pageTitle')}</h1>
         <div className="mt-4">
           <SettingsRail active={section} onSelect={go} hints={hints} />
         </div>

@@ -899,7 +899,9 @@
         "proposalSent": "Proposal Terkirim",
         "negotiation": "Negosiasi",
         "won": "Menang"
-      }
+      },
+      "title": "Pipeline",
+      "subtitle": "Pantau deal dari kontak pertama sampai menang."
     },
     "board": {
       "dropDealHere": "Letakkan deal di sini",
@@ -4414,8 +4416,8 @@
         "currency": "Mata uang",
         "category": {
           "Marketing": "Marketing",
-          "Utility": "Utility",
-          "Authentication": "Authentication"
+          "Utility": "Utilitas",
+          "Authentication": "Autentikasi"
         },
         "hint": "Default: tarif Meta untuk Indonesia. Sesuaikan dengan tarif BSP Anda.",
         "cancel": "Batal",
@@ -4663,5 +4665,10 @@
       "flows": "Flow",
       "agents": "Agen AI"
     }
+  },
+  "NotFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman yang Anda cari tidak ada atau sudah dipindahkan.",
+    "home": "Kembali ke dasbor"
   }
 }

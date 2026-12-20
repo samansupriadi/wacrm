@@ -174,7 +174,7 @@ export function QuickRepliesManager() {
                   variant="ghost"
                   size="icon-sm"
                   onClick={() => remove(qr.id)}
-                  className="text-red-400 hover:bg-red-500/10 hover:text-red-300"
+                  className="text-red-700 dark:text-red-400 hover:bg-red-500/10 hover:text-red-700 dark:hover:text-red-300"
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>
@@ -197,7 +197,7 @@ export function QuickRepliesManager() {
                   value={draft.title}
                   onChange={(e) => setDraft({ ...draft, title: e.target.value })}
                   placeholder={t("namePlaceholder")}
-                  className="bg-muted text-foreground"
+                  className="text-foreground"
                 />
               </div>
               <div className="flex gap-2">
@@ -217,7 +217,7 @@ export function QuickRepliesManager() {
                   value={draft.content_text}
                   onChange={(e) => setDraft({ ...draft, content_text: e.target.value })}
                   placeholder={t("textPlaceholder")}
-                  className="min-h-28 bg-muted text-foreground"
+                  className="min-h-28 text-foreground"
                 />
               ) : (
                 <InteractiveBuilder

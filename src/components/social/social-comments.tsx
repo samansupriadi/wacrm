@@ -182,7 +182,7 @@ export function SocialComments() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-foreground text-xl font-medium">
+          <h1 className="text-foreground text-2xl font-semibold tracking-tight">
             {t('title')}
           </h1>
           <p className="text-muted-foreground mt-1 text-sm">

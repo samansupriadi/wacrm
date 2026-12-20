@@ -98,7 +98,7 @@ export default function RecipientListsPage() {
             <ArrowLeft className="h-3 w-3" />
             {t('backToBroadcasts')}
           </Link>
-          <h1 className="text-xl font-medium text-foreground">{t('title')}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">{t('title')}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{t('subtitle')}</p>
         </div>
         <GatedButton
@@ -118,7 +118,7 @@ export default function RecipientListsPage() {
         </div>
       ) : error ? (
         <div className="flex h-48 flex-col items-center justify-center gap-2">
-          <p className="text-sm text-red-400">{error}</p>
+          <p className="text-sm text-red-700 dark:text-red-400">{error}</p>
           <Button variant="outline" size="sm" onClick={() => void load()}>
             {t('retry')}
           </Button>
@@ -149,7 +149,11 @@ export default function RecipientListsPage() {
                 <TableRow
                   key={list.id}
                   className="cursor-pointer"
+                  tabIndex={0}
                   onClick={() => router.push(`/broadcasts/lists/${list.id}`)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") router.push(`/broadcasts/lists/${list.id}`);
+                  }}
                 >
                   <TableCell>
                     <p className="font-medium text-foreground">{list.name}</p>

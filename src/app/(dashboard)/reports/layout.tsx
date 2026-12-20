@@ -22,7 +22,7 @@ export default function ReportsLayout({ children }: { children: React.ReactNode 
     <div className="mx-auto max-w-[1440px] space-y-6">
       {/* The module panel lists the report pages on desktop; the page
           title names the one that's open. */}
-      <h1 className="text-xl font-medium text-foreground">
+      <h1 className="text-2xl font-semibold tracking-tight text-foreground">
         {current ? t(`tabs.${current.key}`) : t('title')}
       </h1>
       <nav className="-mb-px flex gap-1 overflow-x-auto border-b border-border lg:hidden" aria-label={t('title')}>

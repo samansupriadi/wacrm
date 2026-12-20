@@ -899,7 +899,9 @@
         "proposalSent": "Propuesta enviada",
         "negotiation": "Negociación",
         "won": "Ganado"
-      }
+      },
+      "title": "Pipeline",
+      "subtitle": "Sigue los negocios desde el primer contacto hasta el cierre."
     },
     "board": {
       "dropDealHere": "Suelta un negocio aquí",
@@ -4414,8 +4416,8 @@
         "currency": "Currency",
         "category": {
           "Marketing": "Marketing",
-          "Utility": "Utility",
-          "Authentication": "Authentication"
+          "Utility": "Utilidad",
+          "Authentication": "Autenticación"
         },
         "hint": "Defaults: Meta's rates for Indonesia. Adjust to your BSP's rates.",
         "cancel": "Cancel",
@@ -4663,5 +4665,10 @@
       "flows": "Flows",
       "agents": "AI agents"
     }
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "body": "La página que buscas no existe o se ha movido.",
+    "home": "Volver al panel"
   }
 }

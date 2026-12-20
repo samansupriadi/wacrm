@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Building2, Gift, LifeBuoy, X } from "lucide-react";
+import { Building2, Gift, LifeBuoy, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/use-auth";
@@ -18,6 +18,9 @@ import {
   type ModuleItem,
   type NavModule,
 } from "./nav-config";
+
+/** Desktop rail state; the sidebar only renders client-side (after auth). */
+const COLLAPSED_KEY = "wacrm:sidebar-collapsed";
 
 interface SidebarProps {
   /** Mobile drawer state, driven by the top bar's menu button. Ignored on lg+. */
@@ -48,6 +51,25 @@ function SidebarInner({ open = false, onClose }: SidebarProps) {
   // One subscription for the whole sidebar: the hook opens a named
   // realtime channel, and a second instance would collide with it.
   const totalUnread = useTotalUnread();
+  // Desktop only: shrink the sidebar to an icon rail, e.g. to give the
+  // inbox's three panes room on a laptop screen. Remembered per browser.
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return window.localStorage.getItem(COLLAPSED_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const toggleCollapsed = () => {
+    setCollapsed((c) => {
+      try {
+        window.localStorage.setItem(COLLAPSED_KEY, c ? "0" : "1");
+      } catch {
+        /* private mode: keep it for this page only */
+      }
+      return !c;
+    });
+  };
 
   // Close the drawer after navigating.
   useEffect(() => {
@@ -69,9 +91,12 @@ function SidebarInner({ open = false, onClose }: SidebarProps) {
     };
   }, [open, onClose]);
 
-  const list = (
+  const list = (compact: boolean) => (
     <>
-      <nav aria-label={t("primary")} className="flex-1 overflow-y-auto px-3 py-3">
+      <nav
+        aria-label={t("primary")}
+        className={cn("flex-1 overflow-y-auto py-3", compact ? "px-2" : "px-3")}
+      >
         <ul className="flex flex-col gap-0.5">
           {NAV_MODULES.map((m) => (
             <ModuleEntry
@@ -81,12 +106,13 @@ function SidebarInner({ open = false, onClose }: SidebarProps) {
               pathname={pathname}
               params={params}
               totalUnread={totalUnread}
+              compact={compact}
             />
           ))}
         </ul>
       </nav>
-      <div className="shrink-0 border-t border-border px-3 py-3">
-        <ExtraLinks />
+      <div className={cn("shrink-0 border-t border-border py-3", compact ? "px-2" : "px-3")}>
+        <ExtraLinks compact={compact} />
       </div>
     </>
   );
@@ -94,8 +120,35 @@ function SidebarInner({ open = false, onClose }: SidebarProps) {
   return (
     <>
       {/* Desktop */}
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-sidebar lg:flex">
-        {list}
+      <aside
+        className={cn(
+          "hidden shrink-0 flex-col border-r border-border bg-sidebar transition-[width] duration-200 lg:flex",
+          collapsed ? "w-16" : "w-60",
+        )}
+      >
+        {list(collapsed)}
+        <div className={cn("shrink-0 pb-3", collapsed ? "px-2" : "px-3")}>
+          <button
+            type="button"
+            onClick={toggleCollapsed}
+            aria-label={collapsed ? t("expandPanel") : t("collapsePanel")}
+            aria-expanded={!collapsed}
+            title={collapsed ? t("expandPanel") : t("collapsePanel")}
+            className={cn(
+              "flex h-9 w-full items-center gap-3 rounded-md text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+              collapsed ? "justify-center" : "px-2.5",
+            )}
+          >
+            {collapsed ? (
+              <PanelLeftOpen className="size-[18px]" strokeWidth={1.75} />
+            ) : (
+              <>
+                <PanelLeftClose className="size-[18px]" strokeWidth={1.75} />
+                <span className="truncate">{t("collapsePanel")}</span>
+              </>
+            )}
+          </button>
+        </div>
       </aside>
 
       {/* Mobile drawer */}
@@ -125,7 +178,7 @@ function SidebarInner({ open = false, onClose }: SidebarProps) {
             <X className="size-5" />
           </button>
         </div>
-        {list}
+        {list(false)}
       </aside>
     </>
   );
@@ -144,12 +197,15 @@ function ModuleEntry({
   pathname,
   params,
   totalUnread,
+  compact = false,
 }: {
   module: NavModule;
   active: boolean;
   pathname: string;
   params: URLSearchParams;
   totalUnread: number;
+  /** Icon-only rail: no labels, no sub-pages. */
+  compact?: boolean;
 }) {
   const t = useTranslations("Nav");
   const ts = useTranslations("Settings");
@@ -157,6 +213,35 @@ function ModuleEntry({
   // A module whose only page is itself is highlighted as a page; one
   // with sub-pages highlights the page inside it instead.
   const hasPages = !!module.groups?.length;
+  const name = t(`modules.${module.id}`);
+  const unread = module.id === "inbox" && totalUnread > 0;
+
+  if (compact) {
+    return (
+      <li>
+        <Link
+          href={module.href}
+          aria-label={unread ? `${name} (${t("unreadConversations", { count: totalUnread })})` : name}
+          aria-current={active ? "page" : undefined}
+          title={name}
+          className={cn(
+            "relative flex h-10 items-center justify-center rounded-md transition-colors",
+            active
+              ? "bg-primary-soft text-primary"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground",
+          )}
+        >
+          <module.icon className="size-5" strokeWidth={1.75} />
+          {unread ? (
+            <span
+              aria-hidden
+              className="absolute right-1.5 top-1.5 size-2 rounded-full bg-primary ring-2 ring-sidebar"
+            />
+          ) : null}
+        </Link>
+      </li>
+    );
+  }
 
   return (
     <li>
@@ -229,7 +314,7 @@ function ModuleEntry({
 }
 
 /** Help, affiliate (owners/admins) and platform admin (operator only). */
-function ExtraLinks() {
+function ExtraLinks({ compact = false }: { compact?: boolean }) {
   const t = useTranslations("Nav");
   const pathname = usePathname();
   const { canEditSettings } = useAuth();
@@ -249,15 +334,18 @@ function ExtraLinks() {
             <Link
               href={l.href}
               aria-current={active ? "page" : undefined}
+              aria-label={compact ? l.label : undefined}
+              title={compact ? l.label : undefined}
               className={cn(
-                "flex h-9 items-center gap-3 rounded-md px-2.5 text-sm transition-colors",
+                "flex h-9 items-center gap-3 rounded-md text-sm transition-colors",
+                compact ? "justify-center" : "px-2.5",
                 active
                   ? "bg-primary-soft font-medium text-foreground"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
               <l.icon className={cn("size-[18px]", active && "text-primary")} strokeWidth={1.75} />
-              {l.label}
+              {compact ? null : l.label}
             </Link>
           </li>
         );
