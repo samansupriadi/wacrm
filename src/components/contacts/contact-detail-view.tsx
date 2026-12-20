@@ -520,7 +520,7 @@ export function ContactDetailView({
                     <Input
                       value={editName}
                       onChange={(e) => setEditName(e.target.value)}
-                      className="bg-muted border-border text-foreground h-8 text-sm"
+                      className="text-foreground h-8 text-sm"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -531,7 +531,7 @@ export function ContactDetailView({
                       value={masked ? maskedPhone(editPhone) : editPhone}
                       readOnly={masked}
                       onChange={(e) => setEditPhone(e.target.value)}
-                      className="bg-muted border-border text-foreground h-8 text-sm"
+                      className="text-foreground h-8 text-sm"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -539,7 +539,7 @@ export function ContactDetailView({
                     <Input
                       value={editEmail}
                       onChange={(e) => setEditEmail(e.target.value)}
-                      className="bg-muted border-border text-foreground h-8 text-sm"
+                      className="text-foreground h-8 text-sm"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -547,7 +547,7 @@ export function ContactDetailView({
                     <Input
                       value={editCompany}
                       onChange={(e) => setEditCompany(e.target.value)}
-                      className="bg-muted border-border text-foreground h-8 text-sm"
+                      className="text-foreground h-8 text-sm"
                     />
                   </div>
                   <Button
@@ -608,7 +608,7 @@ export function ContactDetailView({
                     value={newNote}
                     onChange={(e) => setNewNote(e.target.value)}
                     placeholder={t('notesTab.placeholder')}
-                    className="bg-muted border-border text-foreground placeholder:text-muted-foreground min-h-[60px] text-sm resize-none"
+                    className="text-foreground placeholder:text-muted-foreground min-h-[60px] text-sm resize-none"
                   />
                   <Button
                     onClick={addNote}
@@ -692,7 +692,7 @@ export function ContactDetailView({
                             }))
                           }
                           placeholder={t('enterCustomField', { name: field.field_name })}
-                          className="bg-muted border-border text-foreground h-8 text-sm placeholder:text-muted-foreground"
+                          className="text-foreground h-8 text-sm placeholder:text-muted-foreground"
                         />
                       </div>
                     ))}

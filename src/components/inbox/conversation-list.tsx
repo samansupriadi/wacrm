@@ -285,7 +285,7 @@ export function ConversationList({
             value={search}
             onChange={handleSearchChange}
             placeholder={t("searchPlaceholder")}
-            className="h-9 border-border bg-background pl-9 text-sm text-foreground placeholder-muted-foreground"
+            className="h-9 pl-9 text-sm text-foreground placeholder-muted-foreground"
           />
         </div>
 
