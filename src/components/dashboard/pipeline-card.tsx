@@ -75,7 +75,7 @@ export function PipelineCard({
         ) : (
           <ul className="space-y-2.5">
             {stages.map((s) => (
-              <li key={s.id} className="grid grid-cols-[6.5rem_minmax(0,1fr)_auto] items-center gap-3 text-sm">
+              <li key={s.id} className="grid grid-cols-[8rem_minmax(0,1fr)_auto] items-center gap-3 text-sm">
                 <div className="min-w-0">
                   <p className="truncate text-foreground">{s.name}</p>
                   <p className="text-xs text-muted-foreground">{t('deals', { count: s.dealCount })}</p>

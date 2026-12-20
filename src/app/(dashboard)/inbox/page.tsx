@@ -32,6 +32,11 @@ const CONTACT_PANEL_STORAGE_KEY = "wacrm:inbox:contact-panel-open";
 // `lg:` prefix on its wrapper below (Tailwind's `lg` is 64rem). Kept next to
 // the wrapper's breakpoint so the two can't quietly drift apart.
 const CONTACT_PANEL_MEDIA_QUERY = "(min-width: 64rem)";
+/**
+ * Below this pane width (list 304px + contact panel 272px + a thread of
+ * at least ~500px) the contact panel overlays the thread instead.
+ */
+const PANES_MIN_WIDTH_FOR_PANEL = 1080;
 
 // `useSearchParams` (the `?c=<id>` deep link below) requires a Suspense
 // boundary or the production build bails to CSR and errors out. Thin
@@ -125,7 +130,36 @@ function InboxPageInner() {
     return () => mq.removeEventListener?.("change", apply);
   }, []);
 
+  // When the three panes don't fit side by side (a laptop screen with the
+  // full sidebar), the contact panel slides over the thread instead of
+  // squeezing it to an unreadable column. That overlay only opens on
+  // request and isn't persisted.
+  const panesRef = useRef<HTMLDivElement>(null);
+  const [panelOverlays, setPanelOverlays] = useState(false);
+  const [overlayOpen, setOverlayOpen] = useState(false);
+  useEffect(() => {
+    const el = panesRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([entry]) => {
+      setPanelOverlays(entry.contentRect.width < PANES_MIN_WIDTH_FOR_PANEL);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!overlayOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOverlayOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [overlayOpen]);
+
   const handleToggleContactPanel = useCallback(() => {
+    if (panelOverlays) {
+      setOverlayOpen((o) => !o);
+      return;
+    }
     setContactPanelOpen((prev) => {
       const next = !prev;
       try {
@@ -135,7 +169,7 @@ function InboxPageInner() {
       }
       return next;
     });
-  }, []);
+  }, [panelOverlays]);
 
   // Fire the deep-link auto-select exactly once per URL — subsequent
   // list refreshes (realtime, manual refetch) must not snap the user
@@ -651,7 +685,7 @@ function InboxPageInner() {
         </div>
       )}
 
-      <div className="flex flex-1 overflow-hidden">
+      <div ref={panesRef} className="relative flex flex-1 overflow-hidden">
         {/* Left panel: Conversation list.
             Hidden on mobile when a conversation is selected so the
             thread can occupy the full width. Always visible on lg+. */}
@@ -702,7 +736,7 @@ function InboxPageInner() {
             onBack={handleCloseConversation}
             resyncToken={resyncToken}
             onRefresh={handleManualRefresh}
-            contactPanelOpen={contactPanelOpen}
+            contactPanelOpen={panelOverlays ? overlayOpen : contactPanelOpen}
             onToggleContactPanel={handleToggleContactPanel}
           />
         </div>
@@ -711,8 +745,13 @@ function InboxPageInner() {
             agent hasn't collapsed it via the thread-header toggle (#258).
             Below `lg` it isn't rendered at all (`panelFits`), so the
             toggle — which is itself desktop-only — never affects it. */}
-        {contactPanelOpen && panelFits && (
+        {panelFits && !panelOverlays && contactPanelOpen && (
           <div className="hidden lg:block">
+            <ContactSidebar contact={activeContact} />
+          </div>
+        )}
+        {panelFits && panelOverlays && overlayOpen && (
+          <div className="absolute inset-y-0 right-0 z-20 hidden shadow-xl lg:block">
             <ContactSidebar contact={activeContact} />
           </div>
         )}

@@ -144,7 +144,7 @@ function SidebarInner({ open = false, onClose }: SidebarProps) {
             ) : (
               <>
                 <PanelLeftClose className="size-[18px]" strokeWidth={1.75} />
-                <span>{t("collapsePanel")}</span>
+                <span className="truncate">{t("collapsePanel")}</span>
               </>
             )}
           </button>

@@ -51,7 +51,7 @@ export function TeamCard({ data, now }: { data: DashboardOverview | null; now: n
         {!data ? (
           <Skeleton className="mx-2 h-40" />
         ) : (
-          <Table>
+          <Table className="[&_td]:px-2 [&_th]:h-auto [&_th]:px-2 [&_th]:py-2 [&_th]:whitespace-normal">
             <TableHeader>
               <TableRow>
                 <TableHead>{t('member')}</TableHead>
@@ -80,7 +80,7 @@ export function TeamCard({ data, now }: { data: DashboardOverview | null; now: n
                     <TableCell className="text-right tabular-nums">
                       <span className="inline-flex items-center gap-2">
                         {format.number(m.open)}
-                        <span className="hidden h-1.5 w-10 overflow-hidden rounded-full bg-muted sm:inline-block">
+                        <span className="hidden h-1.5 w-10 overflow-hidden rounded-full bg-muted 2xl:inline-block">
                           <span
                             className="block h-full rounded-full bg-foreground/60"
                             style={{ width: `${(m.open / maxOpen) * 100}%` }}
