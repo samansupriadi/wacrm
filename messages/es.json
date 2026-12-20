@@ -4665,5 +4665,10 @@
       "flows": "Flows",
       "agents": "AI agents"
     }
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "body": "La página que buscas no existe o se ha movido.",
+    "home": "Volver al panel"
   }
 }

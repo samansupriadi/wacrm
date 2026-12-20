@@ -4665,5 +4665,10 @@
       "flows": "Flow",
       "agents": "Agen AI"
     }
+  },
+  "NotFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman yang Anda cari tidak ada atau sudah dipindahkan.",
+    "home": "Kembali ke dasbor"
   }
 }
