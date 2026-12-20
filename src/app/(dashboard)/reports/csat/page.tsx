@@ -270,7 +270,7 @@ export default function CsatReportPage() {
                       <TableCell className="text-sm">
                         {r.score !== null ? (
                           <span className="inline-flex items-center gap-1 font-medium text-foreground">
-                            {r.score} <Star className="h-3 w-3 fill-amber-400 text-amber-400" aria-hidden />
+                            {r.score} <Star className="h-3 w-3 fill-amber-400 text-amber-700 dark:text-amber-400" aria-hidden />
                           </span>
                         ) : r.send_error ? (
                           <span className="text-red-600 dark:text-red-400" title={r.send_error}>{t('status.failed')}</span>

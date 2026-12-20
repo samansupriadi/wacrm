@@ -899,7 +899,9 @@
         "proposalSent": "제안서 발송",
         "negotiation": "협상",
         "won": "성사"
-      }
+      },
+      "title": "파이프라인",
+      "subtitle": "첫 연락부터 성사까지 거래를 추적하세요."
     },
     "board": {
       "dropDealHere": "여기에 딜을 놓으세요",
@@ -4413,9 +4415,9 @@
         "description": "Used to estimate campaign cost per delivered message.",
         "currency": "Currency",
         "category": {
-          "Marketing": "Marketing",
-          "Utility": "Utility",
-          "Authentication": "Authentication"
+          "Marketing": "마케팅",
+          "Utility": "유틸리티",
+          "Authentication": "인증"
         },
         "hint": "Defaults: Meta's rates for Indonesia. Adjust to your BSP's rates.",
         "cancel": "Cancel",

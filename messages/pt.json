@@ -899,7 +899,9 @@
         "proposalSent": "Proposta enviada",
         "negotiation": "Negociação",
         "won": "Ganho"
-      }
+      },
+      "title": "Pipeline",
+      "subtitle": "Acompanhe os negócios do primeiro contato até o fechamento."
     },
     "board": {
       "dropDealHere": "Solte um negócio aqui",
@@ -4414,8 +4416,8 @@
         "currency": "Currency",
         "category": {
           "Marketing": "Marketing",
-          "Utility": "Utility",
-          "Authentication": "Authentication"
+          "Utility": "Utilidade",
+          "Authentication": "Autenticação"
         },
         "hint": "Defaults: Meta's rates for Indonesia. Adjust to your BSP's rates.",
         "cancel": "Cancel",

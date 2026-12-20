@@ -281,6 +281,19 @@ html[data-theme="rose"] {
   .recharts-cartesian-axis-tick-value {
     fill: var(--muted-foreground);
   }
+  /* Native scrollbars and form controls follow the app mode, not the
+   * OS theme (dark scrollbars on a light page looked broken). */
+  html[data-mode="light"],
+  :root:not([data-mode]) {
+    color-scheme: light;
+  }
+  html[data-mode="dark"] {
+    color-scheme: dark;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 35%, transparent) transparent;
+  }
   html {
     @apply font-sans;
     font-feature-settings: "cv11", "ss01";

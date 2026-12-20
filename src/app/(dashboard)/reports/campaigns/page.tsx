@@ -151,7 +151,7 @@ export default function CampaignReportPage() {
           <div className="grid gap-3 md:grid-cols-3">
             {(['Marketing', 'Utility', 'Authentication'] as TemplateCategory[]).map((category) => (
               <div key={category} className="rounded-xl border border-border bg-card p-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                   <p className="text-sm font-medium text-foreground">{t(`rates.category.${category}`)}</p>
                   <p className="text-xs text-muted-foreground">
                     {t('perMessage', { rate: formatMoney(rates[category], rates.currency, 2, locale) })}
